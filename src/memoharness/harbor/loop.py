@@ -2355,6 +2355,10 @@ class HarborTrainingLoop:
             env_updates[_HARBOR_CODEX_WIRE_API_ENV] = (
                 wire_api or _DEFAULT_HARBOR_CODEX_WIRE_API
             )
+            # All our model providers are reached through the logging proxy,
+            # which serves HTTP only — force Codex off the Responses websocket
+            # (Mirror of MemoHarnessCodexAgent._configured_supports_websockets).
+            env_updates["MEMOHARNESS_CODEX_SUPPORTS_WEBSOCKETS"] = "0"
 
         verifier_overrides = self._build_verifier_env_overrides()
         if verifier_overrides:
@@ -3670,6 +3674,20 @@ class HarborTrainingLoop:
             RuntimeError: if the dataset cannot be found in the registry or
                 the network request fails.
         """
+        # Local-dataset mode: "<name>@local" resolves tasks from ./harbor-tasks/.
+        # (borden_source_inversion pilot — avoids the public Harbor registry.)
+        if self.dataset.endswith("@local"):
+            local_root = _REPO_ROOT / "harbor-tasks"
+            tasks = sorted(
+                task_dir.name
+                for task_dir in local_root.iterdir()
+                if task_dir.is_dir() and (task_dir / "task.toml").exists()
+            )
+            if not tasks:
+                raise RuntimeError(f"No local tasks found under {local_root}.")
+            logger.info("Local dataset mode: %d task(s) from %s.", len(tasks), local_root)
+            return tasks
+
         # Hardcoded: matches the default registry used by the harbor CLI (v0.1.32).
         # Using requests directly so callers can control the network context
         # (e.g. opt out of sandbox allowlist when running inside Daytona).
@@ -3865,13 +3883,24 @@ class HarborTrainingLoop:
 
         cmd = [
             "harbor", "run",
-            "-d", self.dataset,
             "--agent-import-path", self.agent_import_path,
             "--job-name", full_job_name,
             "--n-concurrent", str(n_concurrent if n_concurrent is not None else self.n_concurrent),
-        ] + harbor_extra_args
-        for task in task_names:
-            cmd += [task_filter_flag, task]
+        ]
+        if self.dataset.endswith("@local"):
+            # Local dataset mode: point Harbor at the local task directory(ies).
+            local_root = _REPO_ROOT / "harbor-tasks"
+            if len(task_names) == 1:
+                cmd += ["--path", str(local_root / task_names[0])]
+            else:
+                cmd += ["--path", str(local_root)]
+                for task in task_names:
+                    cmd += [task_filter_flag, task]
+        else:
+            cmd = ["harbor", "run", "-d", self.dataset] + cmd[1:]
+            for task in task_names:
+                cmd += [task_filter_flag, task]
+        cmd += harbor_extra_args
 
         job_dir.mkdir(parents=True, exist_ok=True)
         combined_log_path = job_dir / _HARBOR_COMBINED_LOG_NAME

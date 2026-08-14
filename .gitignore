@@ -82,3 +82,10 @@ jobs1/
 /baseline/
 pytest-of-jackw/
 docs/CHANGES-20260728.md
+
+# Generated experiment artifacts (regenerate via setups/generate_setups.py / run_matrix.sh)
+/artifacts/
+/jobs/
+/logs/
+/setups/setup-*/
+/setups/tasks-patched/
