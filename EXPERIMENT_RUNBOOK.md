@@ -59,6 +59,10 @@ Experiment matrix (outer = controller model, inner = agent model):
   - `nvidia/nemotron-3-super-120b-a12b`
   - `nvidia/nemotron-3-ultra-550b-a55b`
 - Rate limit is typically **40 RPM** → run **at most 2 setups in parallel**.
+  > ⚠️ **2026-08-15 field correction:** measured on this key it is ~6–8 RPM
+  > (≈40/10-min windowed), NOT 40. Use the proxy throttle
+  > (`--rate-limit 2 --burst 1` per agent, `--rate-limit 1 --burst 1` controller)
+  > and run ONE setup at a time. Full forensics: `results/SUMMARY.md`.
 
 ### Software (installed below)
 - Git, Python ≥ 3.10 (3.12 tested), Docker Engine / Docker Desktop (Windows: use WSL2 backend),

@@ -157,6 +157,7 @@ class _TeeTextStream:
 
 def _atomic_write_text(path: Path, content: str, encoding: str = "utf-8") -> None:
     """Write *content* to *path* atomically via a sibling temp file + os.replace."""
+    path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=path.parent, suffix=".tmp")
     try:
         with os.fdopen(fd, "w", encoding=encoding) as fh:
@@ -172,6 +173,7 @@ def _atomic_write_text(path: Path, content: str, encoding: str = "utf-8") -> Non
 
 def _atomic_write_bytes(path: Path, content: bytes) -> None:
     """Write *content* to *path* atomically via a sibling temp file + os.replace."""
+    path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=path.parent, suffix=".tmp")
     try:
         with os.fdopen(fd, "wb") as fh:

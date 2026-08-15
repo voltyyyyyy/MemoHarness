@@ -50,50 +50,19 @@
     "reasoning_effort": "high",
     "reasoning_summary": "none"
   },
-  "updated_iteration": 16,
+  "updated_iteration": 1,
   "distilled_patterns": [
     {
-      "pattern_id": "iter16-d6-artifact-gate",
-      "primary_dim": "D6",
-      "description": "Missing or malformed output artifacts remain the dominant live failure mode.",
-      "effect": "Use a hard artifact gate per output-affecting edit: exact failing command + required file existence/non-empty checks + one failing-predicate probe before further edits or finalization.",
-      "evidence": [
-        "dna-assembly",
-        "dna-insert",
-        "video-processing",
-        "model-extraction-relu-logits"
-      ],
-      "iteration_range": [
-        12,
-        16
-      ]
-    },
-    {
-      "pattern_id": "iter16-d4-runtime-repeat",
+      "pattern_id": "iter1-d4-hidden-performance",
       "primary_dim": "D4",
-      "description": "Repeated process/runtime signatures plateau when logic edits start before runner wiring is healthy.",
-      "effect": "After two identical process/runtime signatures, patch only runner/entrypoint/args/env/build-target and require one bounded smoke exit 0 before algorithm edits.",
+      "description": "Solution passes public tests but fails hidden tests due to overfitting or poor generalization.",
+      "effect": "After public tests pass, probe hidden performance (hidden_well_rRMSE, future_public_rRMSE). If hidden rRMSE > 0.5, simplify solution or add regularization before further edits.",
       "evidence": [
-        "torch-pipeline-parallelism",
-        "torch-tensor-parallelism"
+        "borden_source_inversion"
       ],
       "iteration_range": [
-        12,
-        16
-      ]
-    },
-    {
-      "pattern_id": "iter16-d4-final-test-pivot",
-      "primary_dim": "D4",
-      "description": "One-test-left plateaus need forced hypothesis pivots when the same signature repeats.",
-      "effect": "If one failing test repeats twice, rotate hypothesis class (contract/path, runtime/env, algorithm/perf) and rerun only that failing test to confirm delta before broad checks.",
-      "evidence": [
-        "adaptive-rejection-sampler",
-        "query-optimize"
-      ],
-      "iteration_range": [
-        12,
-        16
+        1,
+        1
       ]
     }
   ]

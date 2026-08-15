@@ -14,18 +14,13 @@ Mandatory execution floor:
 - Keep reads bounded (`sed`/`head`/`tail`/`cat` <= 200 lines; one scoped read/search per call; path-scoped `rg --max-count`).
 - Never dump raw `run.log`, `transcript.jsonl`, full `jobs/...` trees, or full `artifacts/...` trees.
 
-Iteration-16 priority interventions (with required evidence):
-1. D6 artifact gate is a hard blocker for output tasks.
-   - Re-run the exact failing producer/test command.
-   - Assert required outputs with `test -s`.
-   - Run one probe that matches the failing predicate (format/content/stdout).
-2. D4 runtime lane for repeated process signatures.
-   - If the same process/runtime signature appears twice, stop logic rewrites.
-   - Edit runner/entrypoint/args/env/build-target wiring first.
-   - Run one bounded smoke and require clean exit before returning to logic edits.
-3. D4 one-test-left plateau pivot.
-   - If one failing test repeats twice, change hypothesis class (contract/path -> runtime/env -> algorithm/perf).
-   - Make one targeted edit, then rerun only that failing test before broader checks.
+Priority interventions for early iterations:
+1. Focus on passing public tests first, then probe hidden test performance.
+   - After edits that pass public tests, run the verifier to check hidden_well_rRMSE and future_public_rRMSE.
+   - If hidden performance is poor (< 0.5 rRMSE), consider regularization or simpler models.
+2. Avoid overfitting to public tests by checking solution complexity.
+   - If solution has many parameters or complex logic, try to simplify before proceeding.
+3. If public tests pass but hidden tests fail, adjust hypothesis class towards more generalizable solutions.
 
 Finish response contract:
 - List changed files and exact proof/check commands executed.

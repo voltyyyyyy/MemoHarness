@@ -90,6 +90,9 @@ def build_config(setup_id: str, inner_key: str, outer_key: str, port: int) -> di
     cfg["harness"]["controller_timeout_seconds"] = 1800.0  # cap each codex exec attempt (~30 min)
     cfg["harness"]["controller_recent_iterations"] = 2
     cfg["harness"]["judge_model"] = SUPER                 # unused by borden's deterministic verifier
+    # Point the controller at THIS setup's private bundle copy — concurrent
+    # setups must never share one edit target (configs/harness_codex).
+    cfg["harness"]["codex_bundle_path"] = f"setups/{setup_id}/harness_codex"
 
     # --- experiment (local borden dataset, 8h budget per config) --------------
     exp = cfg["experiment"]

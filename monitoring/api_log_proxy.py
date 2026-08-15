@@ -40,6 +40,39 @@ LOG_LOCK = threading.Lock()
 WS_GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11"
 
 
+class TokenBucket:
+    """Rate limiter for upstream requests (NVIDIA keys are ~40 RPM).
+
+    Bursts get queued here instead of 429ing: codex clients retry 429s
+    aggressively, and each retry burns another RPM slot, which saturates
+    the limit and starves the agent (observed: super agents burst-firing).
+    """
+
+    def __init__(self, rate_per_min: float = 30.0, burst: int = 10) -> None:
+        self.rate = rate_per_min / 60.0
+        self.burst = float(burst)
+        self.tokens = self.burst
+        self.lock = threading.Lock()
+        self.last = time.monotonic()
+
+    def acquire(self, timeout: float = 45.0) -> bool:
+        deadline = time.monotonic() + timeout
+        while True:
+            with self.lock:
+                now = time.monotonic()
+                self.tokens = min(self.burst, self.tokens + (now - self.last) * self.rate)
+                self.last = now
+                if self.tokens >= 1.0:
+                    self.tokens -= 1.0
+                    return True
+            if time.monotonic() >= deadline:
+                return False  # fail-open: let it through rather than drop the call
+            time.sleep(0.2)
+
+
+UPSTREAM_BUCKET = TokenBucket(rate_per_min=25.0, burst=5)  # overridden in main() via --rate-limit
+
+
 def ts_iso() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
 
@@ -56,6 +89,7 @@ def open_conn(target: str) -> tuple[str, str, int, http.client.HTTPConnection | 
 
 
 def forward(method: str, path: str, body: bytes, target: str, headers: dict) -> tuple[int, bytes, dict]:
+    UPSTREAM_BUCKET.acquire()
     _, host, port, conn = open_conn(target)
     fwd_headers = {k: v for k, v in headers.items() if k.lower() not in ("host", "content-length", "accept-encoding")}
     fwd_headers["Content-Length"] = str(len(body))
@@ -415,6 +449,7 @@ class ProxyHandler(BaseHTTPRequestHandler):
 
     # ---- shared upstream streaming used by both HTTP-SSE and WS transports ----
     def _upstream_stream(self, chat_req: dict) -> tuple[object, dict]:
+        UPSTREAM_BUCKET.acquire()
         _, host, port, conn = open_conn(self.server.openai_target)
         fwd_headers = {k: v for k, v in self.headers.items()
                        if k.lower() not in ("host", "content-length", "accept-encoding", "accept", "upgrade", "connection", "sec-websocket-key", "sec-websocket-version", "sec-websocket-extensions")}
@@ -697,7 +732,15 @@ def main() -> None:
     ap.add_argument("--openai-target", default="https://integrate.api.nvidia.com/v1")
     ap.add_argument("--anthropic-target", default="https://integrate.api.nvidia.com/anthropic")
     ap.add_argument("--log-dir", default="logs/api")
+    ap.add_argument("--rate-limit", type=float, default=25.0,
+                    help="max upstream requests/min (NVIDIA account limit is ~5 RPM on this key; "
+                         "run 1-2 setups at 2-3 RPM each and the controller at ~1.5)")
+    ap.add_argument("--burst", type=float, default=5.0,
+                    help="token-bucket burst size")
     args = ap.parse_args()
+
+    global UPSTREAM_BUCKET
+    UPSTREAM_BUCKET = TokenBucket(rate_per_min=args.rate_limit, burst=args.burst)
 
     log_dir = Path(args.log_dir)
     log_dir.mkdir(parents=True, exist_ok=True)
