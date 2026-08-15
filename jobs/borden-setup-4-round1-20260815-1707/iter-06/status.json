@@ -1,0 +1,14 @@
+{
+  "iteration": 6,
+  "job_name": "iter-06",
+  "task_names": [
+    "borden_source_inversion"
+  ],
+  "log_file": "harbor.console.log",
+  "phase": "running harbor",
+  "started_at": "2026-08-15T14:29:01.804648",
+  "last_update_at": "2026-08-15T14:29:04.854844",
+  "elapsed_seconds": 3.1,
+  "returncode": 1,
+  "detail": "total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0"
+}

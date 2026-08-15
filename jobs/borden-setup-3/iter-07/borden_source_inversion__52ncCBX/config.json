@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "C:\\Users\\Mingchen\\MemoHarness\\harbor-tasks\\borden_source_inversion"
+    },
+    "trial_name": "borden_source_inversion__52ncCBX",
+    "trials_dir": "jobs\\borden-setup-3\\iter-07",
+    "agent": {
+        "import_path": "memoharness.harbor.codex_agent:MemoHarnessCodexAgent",
+        "model_name": "nvidia/nemotron-3-ultra-550b-a55b"
+    },
+    "job_id": "aad7aa51-7f3a-4f5f-9be8-44dd6db91b0c"
+}

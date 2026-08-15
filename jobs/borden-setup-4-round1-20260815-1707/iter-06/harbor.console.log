@@ -1,0 +1,161 @@
+--agent-import-path is deprecated; use --agent instead.
+  1/1 Mean: 0.000 ---------------------------------------- 0:29:48 0:00:00
+adhoc • memoharness-codex • nemotron-3-super-120b-a12b
+┌────────┬────────────┬───────┐
+│ Trials │ Exceptions │  Mean │
+├────────┼────────────┼───────┤
+│      0 │          1 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┌───────────────────┬───────┐
+│ Exception         │ Count │
+├───────────────────┼───────┤
+│ ApiRateLimitError │     1 │
+└───────────────────┴───────┘
+
+Job Info
+Total runtime: 29m 48s
+Results written to jobs\borden-setup-4\iter-06\result.json
+Inspect results by running `harbor view jobs\borden-setup-4`
+Share results by running `harbor upload jobs\borden-setup-4\iter-06`
+
+                                 │
+│   1615 │   if export_traces:                                                │
+│   1616 │   │   from harbor.utils.traces_utils import export_traces as       │
+│        _export_traces                                                       │
+│                                                                             │
+│ C:\Users\Mingchen\MemoHarness\.venv\Lib\site-packages\harbor\cli\utils.py:6 │
+│ 1 in run_async                                                              │
+│                                                                             │
+│    58 │   Requires Python 3.12+ (which is the minimum version for this      │
+│       project).                                                             │
+│    59 │   """                                                               │
+│    60 │   if sys.platform == "win32":                                       │
+│ >  61 │   │   return asyncio.run(coro,                                      │
+│       loop_factory=asyncio.ProactorEventLoop)                               │
+│    62 │   return asyncio.run(coro)                                          │
+│    63                                                                       │
+│    64                                                                       │
+│                                                                             │
+│ C:\Program                                                                  │
+│ Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz │
+│ 5n2kfra8p0\Lib\asyncio\runners.py:196 in run                                │
+│                                                                             │
+│   193 │   │   │   "asyncio.run() cannot be called from a running event      │
+│       loop")                                                                │
+│   194 │                                                                     │
+│   195 │   with Runner(debug=debug, loop_factory=loop_factory) as runner:    │
+│ > 196 │   │   return runner.run(main)                                       │
+│   197                                                                       │
+│   198                                                                       │
+│   199 def _cancel_all_tasks(loop):                                          │
+│                                                                             │
+│ C:\Program                                                                  │
+│ Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz │
+│ 5n2kfra8p0\Lib\asyncio\runners.py:119 in run                                │
+│                                                                             │
+│   116 │   │                                                                 │
+│   117 │   │   self._interrupt_count = 0                                     │
+│   118 │   │   try:                                                          │
+│ > 119 │   │   │   return self._loop.run_until_complete(task)                │
+│   120 │   │   except exceptions.CancelledError:                             │
+│   121 │   │   │   if self._interrupt_count > 0:                             │
+│   122 │   │   │   │   uncancel = getattr(task, "uncancel", None)            │
+│                                                                             │
+│ C:\Program                                                                  │
+│ Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz │
+│ 5n2kfra8p0\Lib\asyncio\base_events.py:725 in run_until_complete             │
+│                                                                             │
+│    722 │   │   if not future.done():                                        │
+│    723 │   │   │   raise RuntimeError('Event loop stopped before Future     │
+│        completed.')                                                         │
+│    724 │   │                                                                │
+│ >  725 │   │   return future.result()                                       │
+│    726 │                                                                    │
+│    727 │   def stop(self):                                                  │
+│    728 │   │   """Stop running the event loop.                              │
+│                                                                             │
+│ C:\Users\Mingchen\MemoHarness\.venv\Lib\site-packages\harbor\cli\jobs.py:15 │
+│ 40 in _run_job                                                              │
+│                                                                             │
+│   1537 │   │   │   if upload                                                │
+│   1538 │   │   │   else False                                               │
+│   1539 │   │   )                                                            │
+│ > 1540 │   │   job = await Job.create(config)                               │
+│   1541 │   │   _confirm_host_env_access(                                    │
+│   1542 │   │   │   job,                                                     │
+│   1543 │   │   │   console,                                                 │
+│                                                                             │
+│ C:\Users\Mingchen\MemoHarness\.venv\Lib\site-packages\harbor\job.py:158 in  │
+│ create                                                                      │
+│                                                                             │
+│    155 │   │   │   │   for source_job in config.source_jobs                 │
+│    156 │   │   │   ]                                                        │
+│    157 │   │                                                                │
+│ >  158 │   │   return cls(                                                  │
+│    159 │   │   │   config,                                                  │
+│    160 │   │   │   _task_configs=task_configs,                              │
+│    161 │   │   │   _metrics=metrics,                                        │
+│                                                                             │
+│ C:\Users\Mingchen\MemoHarness\.venv\Lib\site-packages\harbor\job.py:121 in  │
+│ __init__                                                                    │
+│                                                                             │
+│    118 │   │   self._console_handler: logging.Handler | None = None         │
+│    119 │   │   self._init_logger()                                          │
+│    120 │   │                                                                │
+│ >  121 │   │   self._maybe_init_existing_job()                              │
+│    122 │   │   self._seed_hub_source_trial_caches()                         │
+│    123 │   │   self._init_progress_tracking()                               │
+│    124                                                                      │
+│                                                                             │
+│ C:\Users\Mingchen\MemoHarness\.venv\Lib\site-packages\harbor\job.py:259 in  │
+│ _maybe_init_existing_job                                                    │
+│                                                                             │
+│    256 │   │   │   trial_paths = TrialPaths(trial_dir)                      │
+│    257 │   │   │                                                            │
+│    258 │   │   │   if not trial_paths.result_path.exists():                 │
+│ >  259 │   │   │   │   shutil.rmtree(trial_paths.trial_dir)                 │
+│    260 │   │   │   │   continue                                             │
+│    261 │   │   │                                                            │
+│    262 │   │   │   try:                                                     │
+│                                                                             │
+│ C:\Program                                                                  │
+│ Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz │
+│ 5n2kfra8p0\Lib\shutil.py:790 in rmtree                                      │
+│                                                                             │
+│    787 │   │   │   onexc(os.path.islink, path, err)                         │
+│    788 │   │   │   # can't continue even if onexc hook returns              │
+│    789 │   │   │   return                                                   │
+│ >  790 │   │   return _rmtree_unsafe(path, onexc)                           │
+│    791                                                                      │
+│    792 # Allow introspection of whether or not the hardening against        │
+│        symlink                                                              │
+│    793 # attacks is supported on the current platform                       │
+│                                                                             │
+│ C:\Program                                                                  │
+│ Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz │
+│ 5n2kfra8p0\Lib\shutil.py:629 in _rmtree_unsafe                              │
+│                                                                             │
+│    626 │   │   │   except FileNotFoundError:                                │
+│    627 │   │   │   │   continue                                             │
+│    628 │   │   │   except OSError as err:                                   │
+│ >  629 │   │   │   │   onexc(os.unlink, fullname, err)                      │
+│    630 │   try:                                                             │
+│    631 │   │   os.rmdir(path)                                               │
+│    632 │   except FileNotFoundError:                                        │
+│                                                                             │
+│ C:\Program                                                                  │
+│ Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz │
+│ 5n2kfra8p0\Lib\shutil.py:625 in _rmtree_unsafe                              │
+│                                                                             │
+│    622 │   │   for name in filenames:                                       │
+│    623 │   │   │   fullname = os.path.join(dirpath, name)                   │
+│    624 │   │   │   try:                                                     │
+│ >  625 │   │   │   │   os.unlink(fullname)                                  │
+│    626 │   │   │   except FileNotFoundError:                                │
+│    627 │   │   │   │   continue                                             │
+│    628 │   │   │   except OSError as err:                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+PermissionError: [WinError 32] The process cannot access the file because it is
+being used by another process: 
+'jobs\\borden-setup-4\\iter-06\\borden_source_inversion__za59BS5\\trial.log'

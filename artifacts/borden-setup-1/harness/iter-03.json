@@ -1,0 +1,50 @@
+{
+  "iteration": 3,
+  "mean_reward": 0.0701,
+  "total_tokens": 0,
+  "cases_run": 1,
+  "cases_succeeded": 0,
+  "perfect_success_count": 0,
+  "config": {
+    "D1": {
+      "structured_instruction": true,
+      "compression": "light",
+      "strategy": "Extract the verifier contract before edits: required files/paths, exact output format/order, numeric bounds, and stdout/text predicates."
+    },
+    "D2": {
+      "tool_access": "bash",
+      "retrieval_mode": "repo_local",
+      "top_k": 4,
+      "tool_protocol": "native",
+      "strategy": "First response includes a real tool call. Before first edit: inspect likely solution file, inspect one failing verifier/test clue, run one minimal reproducer. Keep reads path-scoped and <=200 lines. FORCE hidden metric check after public-passing edits (see D4)."
+    },
+    "D3": {
+      "temperature": 0.0,
+      "max_tokens": 2048,
+      "top_p": 1.0,
+      "candidate_count": 1,
+      "codex_model": "gpt-5.4",
+      "reasoning_effort": "high",
+      "reasoning_summary": "none"
+    },
+    "D4": {
+      "workflow": "agentic_loop",
+      "stop_rule": "repo_checks_pass",
+      "strategy": "Contract->reproduce->edit->proof. Capture exact failing signature first. If one signature repeats twice, pivot hypothesis class. For repeated process/runtime signatures, freeze logic edits and patch runner/entrypoint/args/env/build-target first, then require one bounded smoke exit 0 before returning to logic edits. MANDATORY: after public-passing edit, run verifier and assert hidden_well_rRMSE < 1.0 AND future_public_rRMSE < 1.0. If violated, simplify model/reduce params before next edit."
+    },
+    "D5": {
+      "memory_policy": "summary_buffer",
+      "history_keep": 6,
+      "strategy": "Keep memory to recurring verifier signatures plus one proven guardrail per failure class. Drop duplicates, stale speculation, and disproved hypotheses after two unchanged signatures."
+    },
+    "D6": {
+      "postprocess": "final_message",
+      "validator": "repo_checks",
+      "fallback": "last_observation",
+      "strategy": "After each output-affecting edit and before final response, run the exact failing producer/test command, assert required outputs with test -s, and run one predicate-level format/content/stdout probe tied to the failing assertion. Block completion if any check fails."
+    }
+  },
+  "controller_canary_enabled": false,
+  "controller_canary_task_count": 0,
+  "controller_selection_note": "selected controller update (canary disabled)"
+}

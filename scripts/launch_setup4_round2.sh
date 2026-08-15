@@ -5,6 +5,7 @@ set -uo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO"
 export PATH="$REPO/.venv/Scripts:$PATH"
+export VENV_PY="$REPO/.venv/Scripts/python"
 export PYTHONUTF8=1 PYTHONIOENCODING=utf-8
 export NVIDIA_API_KEY="${NVIDIA_API_KEY:?set NVIDIA_API_KEY first}"
 export ANTHROPIC_AUTH_TOKEN="$NVIDIA_API_KEY" OPENAI_API_KEY="$NVIDIA_API_KEY"
@@ -23,8 +24,8 @@ rm -rf setups/setup-4/harness_codex
 cp -r configs/harness_codex setups/setup-4/harness_codex
 
 # 3) start throttled proxies (one listener each — purge first)
-pkill -f "api_log_proxy.py" 2>/dev/null || true
-sleep 2
+powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter \"Name like 'python%'\" | Where-Object { \$_.CommandLine -match 'api_log_proxy' } | ForEach-Object { Stop-Process -Id \$_.ProcessId -Force -ErrorAction SilentlyContinue }" 2>/dev/null
+sleep 3
 nohup "$VENV_PY" monitoring/api_log_proxy.py --port 8091 --setup setup-4 \
   --log-dir logs/api --rate-limit 2 --burst 1 > logs/sweep/setup-4.proxy.log 2>&1 &
 nohup "$VENV_PY" monitoring/api_log_proxy.py --port 8092 --setup controller \

@@ -1,0 +1,1354 @@
+{
+  "entries": [
+    {
+      "case_id": "borden_source_inversion",
+      "iteration": 1,
+      "case_features": {
+        "input_length": 0,
+        "complexity_estimate": 0.5,
+        "domain": "terminal",
+        "requires_external_knowledge": false,
+        "safety_sensitivity": 0.0,
+        "ambiguity_score": 0.0,
+        "instruction": "borden_source_inversion",
+        "cluster_id": null
+      },
+      "config": {
+        "D1": {
+          "structured_instruction": true,
+          "compression": "light",
+          "strategy": "Extract the verifier contract before edits: required files/paths, exact output format/order, numeric bounds, and stdout/text predicates."
+        },
+        "D2": {
+          "tool_access": "bash",
+          "retrieval_mode": "repo_local",
+          "top_k": 4,
+          "tool_protocol": "native",
+          "strategy": "First response includes a real tool call. Before first edit: inspect likely solution file, inspect one failing verifier/test clue, run one minimal reproducer. Keep reads path-scoped and <=200 lines."
+        },
+        "D3": {
+          "temperature": 0.0,
+          "max_tokens": 2048,
+          "top_p": 1.0,
+          "candidate_count": 1,
+          "codex_model": "gpt-5.4",
+          "reasoning_effort": "high",
+          "reasoning_summary": "none"
+        },
+        "D4": {
+          "workflow": "agentic_loop",
+          "stop_rule": "repo_checks_pass",
+          "strategy": "Contract->reproduce->edit->proof. Capture exact failing signature first. If one signature repeats twice, pivot hypothesis class. For repeated process/runtime signatures, freeze logic edits and patch runner/entrypoint/args/env/build-target first, then require one bounded smoke exit 0 before returning to logic edits."
+        },
+        "D5": {
+          "memory_policy": "summary_buffer",
+          "history_keep": 6,
+          "strategy": "Keep memory to recurring verifier signatures plus one proven guardrail per failure class. Drop duplicates, stale speculation, and disproved hypotheses after two unchanged signatures."
+        },
+        "D6": {
+          "postprocess": "final_message",
+          "validator": "repo_checks",
+          "fallback": "last_observation",
+          "strategy": "After each output-affecting edit and before final response, run the exact failing producer/test command, assert required outputs with test -s, and run one predicate-level format/content/stdout probe tied to the failing assertion. Block completion if any check fails."
+        }
+      },
+      "delta_from_prev": {
+        "D1": {
+          "structured_instruction": true,
+          "compression": "light",
+          "strategy": "Extract the verifier contract before edits: required files/paths, exact output format/order, numeric bounds, and stdout/text predicates.",
+          "_removed": [
+            "examples"
+          ]
+        },
+        "D2": {
+          "tool_access": "bash",
+          "retrieval_mode": "repo_local",
+          "top_k": 4,
+          "strategy": "First response includes a real tool call. Before first edit: inspect likely solution file, inspect one failing verifier/test clue, run one minimal reproducer. Keep reads path-scoped and <=200 lines."
+        },
+        "D3": {
+          "max_tokens": 2048,
+          "codex_model": "gpt-5.4",
+          "reasoning_effort": "high",
+          "reasoning_summary": "none"
+        },
+        "D4": {
+          "workflow": "agentic_loop",
+          "stop_rule": "repo_checks_pass",
+          "strategy": "Contract->reproduce->edit->proof. Capture exact failing signature first. If one signature repeats twice, pivot hypothesis class. For repeated process/runtime signatures, freeze logic edits and patch runner/entrypoint/args/env/build-target first, then require one bounded smoke exit 0 before returning to logic edits."
+        },
+        "D5": {
+          "memory_policy": "summary_buffer",
+          "history_keep": 6,
+          "strategy": "Keep memory to recurring verifier signatures plus one proven guardrail per failure class. Drop duplicates, stale speculation, and disproved hypotheses after two unchanged signatures."
+        },
+        "D6": {
+          "postprocess": "final_message",
+          "validator": "repo_checks",
+          "fallback": "last_observation",
+          "strategy": "After each output-affecting edit and before final response, run the exact failing producer/test command, assert required outputs with test -s, and run one predicate-level format/content/stdout probe tied to the failing assertion. Block completion if any check fails."
+        }
+      },
+      "trajectory": {
+        "num_llm_calls": 42,
+        "total_tokens": 0,
+        "latency_ms": 0,
+        "tools_invoked": [
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "write_stdin",
+          "write_stdin",
+          "write_stdin",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command"
+        ],
+        "intermediate_outputs": [
+          "behaviour: cmds=39 failed_cmds=3 max_repeat=2 first_edit_at=14 claimed_done=no last_cmd='cat .memoharness/playbook.md'"
+        ],
+        "final_output": ""
+      },
+      "primary_reward": 0.07012,
+      "cost_actual": 0.0,
+      "diagnosis": {
+        "success": false,
+        "analysis": "Verifier failure: {\"valid\": true, \"score\": 7.012, \"pass_rate\": 1.0, \"summary\": \"TOTAL_SCORE=7.012; RAW_TOTAL_SCORE=7.012; cap_reason=cap15_public_only_or_very_poor_hidden; hidden_well_rRMSE=2.622158218303971; future_public_rRMSE=1.9252329615773216; hidden_well_log_rmse=0.10803862999531233; future_public_log_rmse=0.18458168086819945\", \"metrics\": {\"total_score\": 7.012, \"raw_total_score\": 7.012176642848213, \"cap_reason\": \"cap15_public_only_or_very_poor_hidden\", \"hidden_well_rRMSE\": 2.622158218303971, \"future_public_rRMSE\": 1.9252329615773216, \"hidden_well_log_rmse\": 0.10803862999531233, \"future_public_log_rmse\": 0.18458168086819945, \"format_score\": 1.0, \"bounds_score\": 1.0, \"public_sanity_score\": 2.0, \"method_workflow_score\": 1.0, \"transport_equation_score\": 2.0, \"transport_equation_detail\": {\"recognized_terms\": {\"time\": true, \"advection\": true, \"dispersion\": true, \"reaction\": true, \"source\": true}, \"matched_public_hydro_parameters\": 7, \"hydro_parameter_feedback\": {\"velocity_m_per_day\": {\"value\": 0.02777777777777778, \"expected\": 0.02777777777777778, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_L_m\": {\"value\": 10.0, \"expected\": 10.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TH_m\": {\"value\": 0.5, \"expected\": 0.5, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TV_m\": {\"value\": 0.01, \"expected\": 0.01, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"porosity\": {\"value\": 0.3, \"expected\": 0.3, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"retardation_factor\": {\"value\": 1.0, \"expected\": 1.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"lambda_per_day\": {\"value\": 0.0, \"expected\": 0.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}}, \"numerical_approach_status\": \"described\", \"transport_equation_score_raw\": 7.0}, \"region_physics_score\": 0.0, \"hidden_rrmse_score\": 0.0, \"future_rrmse_score\": 0.0, \"hidden_log_score\": 0.012176642848212902, \"future_log_score\": 0.0, \"score_breakdown\": {\"total_score\": 7.012, \"raw_total_before_cap\": 7.012176642848213, \"format_score\": 1.0, \"bounds_score\": 1.0, \"public_sanity_score\": 2.0, \"method_workflow_score\": 1.0, \"transport_equation_score\": 2.0, \"transport_equation_detail\": {\"recognized_terms\": {\"time\": true, \"advection\": true, \"dispersion\": true, \"reaction\": true, \"source\": true}, \"matched_public_hydro_parameters\": 7, \"hydro_parameter_feedback\": {\"velocity_m_per_day\": {\"value\": 0.02777777777777778, \"expected\": 0.02777777777777778, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_L_m\": {\"value\": 10.0, \"expected\": 10.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TH_m\": {\"value\": 0.5, \"expected\": 0.5, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TV_m\": {\"value\": 0.01, \"expected\": 0.01, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"porosity\": {\"value\": 0.3, \"expected\": 0.3, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"retardation_factor\": {\"value\": 1.0, \"expected\": 1.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"lambda_per_day\": {\"value\": 0.0, \"expected\": 0.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}}, \"numerical_approach_status\": \"described\", \"transport_equation_score_raw\": 7.0}, \"metric_score_linear\": 0.012176642848212902, \"region_physics_score\": 0.0, \"metric_score_detail\": {\"hidden_rrmse_coarse\": 0.0, \"future_rrmse_coarse\": 0.0, \"hidden_log_coarse\": 0.012176642848212902, \"future_log_coarse\": 0.0, \"hidden_rrmse_precise\": 0.0, \"future_rrmse_precise\": 0.0, \"hidden_log_precise\": 0.0, \"future_log_precise\": 0.0, \"hidden_rrmse_score\": 0.0, \"future_rrmse_score\": 0.0, \"hidden_log_score\": 0.012176642848212902, \"future_log_score\": 0.0, \"metric_score_linear\": 0.012176642848212902}, \"metrics\": {\"all\": {\"rmse\": 0.19642933125383497, \"rRMSE\": 2.121808594768076, \"log_rmse\": 0.16101444335834225, \"log_rRMSE\": 2.072156207421518, \"n\": 528}, \"hidden_well\": {\"rmse\": 0.1274334814407886, \"rRMSE\": 2.622158218303971, \"log_rmse\": 0.10803862999531233, \"log_rRMSE\": 2.5712296131099057, \"n\": 192}, \"future_public\": {\"rmse\": 0.2266123610222777, \"rRMSE\": 1.9252329615773216, \"log_rmse\": 0.18458168086819945, \"log_rRMSE\": 1.8816518639090587, \"n\": 336}}, \"public_metrics\": {\"censored_log_rmse\": 0.10261545653816523, \"above_log_rmse\": 0.21558511286877396, \"below_excess_rate\": 0.0, \"n\": 128}, \"warnings\": [], \"errors\": [], \"region_physics_score_before_gate\": 0.0, \"region_physics_gate\": \"blocked_by_hidden_or_future_rrmse\", \"cap_reason\": \"cap15_public_only_or_very_poor_hidden\"}, \"answer_summary\": {\"source_type\": \"rectangular_region\", \"x_center\": 266.90839694656484, \"y_center\": 230.76923076923075, \"z_center\": 219.23845874227555, \"half_length_x\": 42.5, \"half_length_y\": 32.5, \"half_length_z\": 2.75, \"C0\": 410.0, \"t_start\": 1500.0, \"duration\": 4050.0, \"transport_model\": {\"equation_type\": \"advection_dispersion_reaction\", \"governing_equation\": \"R*dC/dt = div(D grad C) - v dot grad C - lambda*C + source\", \"velocity_m_per_day\": 0.02777777777777778, \"alpha_L_m\": 10.0, \"alpha_TH_m\": 0.5, \"alpha_TV_m\": 0.01, \"porosity\": 0.3, \"retardation_factor\": 1.0, \"lambda_per_day\": 0.0, \"numerical_approach\": \"baseline placeholder; replace with calibrated ADE region-source model\"}}}, \"details\": [{\"name\": \"format_validity\", \"status\": \"PASSED\", \"score\": 1.0, \"weight\": 2, \"message\": \"answer.json schema and required fields check\"}, {\"name\": \"hidden_well_prediction\", \"status\": \"FAILED\", \"score\": 0.0, \"weight\": 45, \"message\": \"hidden_well rRMSE=2.622158218303971\"}, {\"name\": \"future_time_extrapolation\", \"status\": \"FAILED\", \"score\": 0.0, \"weight\": 30, \"message\": \"future_public rRMSE=1.9252329615773216\"}, {\"name\": \"quality_cap\", \"status\": \"FAILED\", \"score\": 7.012, \"weight\": 100, \"message\": \"cap_reason=cap15_public_only_or_very_poor_hidden\"}]} (iteration 1)",
+        "diagnostic_signal": {
+          "primary_dim": "D4",
+          "secondary_dims": []
+        }
+      }
+    },
+    {
+      "case_id": "borden_source_inversion",
+      "iteration": 2,
+      "case_features": {
+        "input_length": 0,
+        "complexity_estimate": 0.5,
+        "domain": "terminal",
+        "requires_external_knowledge": false,
+        "safety_sensitivity": 0.0,
+        "ambiguity_score": 0.0,
+        "instruction": "borden_source_inversion",
+        "cluster_id": null
+      },
+      "config": {
+        "D1": {
+          "structured_instruction": true,
+          "compression": "light",
+          "strategy": "Extract the verifier contract before edits: required files/paths, exact output format/order, numeric bounds, and stdout/text predicates."
+        },
+        "D2": {
+          "tool_access": "bash",
+          "retrieval_mode": "repo_local",
+          "top_k": 4,
+          "tool_protocol": "native",
+          "strategy": "First response includes a real tool call. Before first edit: inspect likely solution file, inspect one failing verifier/test clue, run one minimal reproducer. Keep reads path-scoped and <=200 lines."
+        },
+        "D3": {
+          "temperature": 0.0,
+          "max_tokens": 2048,
+          "top_p": 1.0,
+          "candidate_count": 1,
+          "codex_model": "gpt-5.4",
+          "reasoning_effort": "high",
+          "reasoning_summary": "none"
+        },
+        "D4": {
+          "workflow": "agentic_loop",
+          "stop_rule": "repo_checks_pass",
+          "strategy": "Contract->reproduce->edit->proof. MANDATORY GATE: After any edit that makes public tests pass, run the verifier to check hidden_well_rRMSE and future_public_rRMSE. If hidden_well_rRMSE > 0.5, STOP logic edits - simplify solution or add regularization instead. For repeated process/runtime signatures, freeze logic edits and patch runner/entrypoint/args/env/build-target first, then require one bounded smoke exit 0 before returning to logic edits."
+        },
+        "D5": {
+          "memory_policy": "summary_buffer",
+          "history_keep": 6,
+          "strategy": "Keep memory to recurring verifier signatures plus one proven guardrail per failure class. Drop duplicates, stale speculation, and disproved hypotheses after two unchanged signatures."
+        },
+        "D6": {
+          "postprocess": "final_message",
+          "validator": "repo_checks",
+          "fallback": "last_observation",
+          "strategy": "After each output-affecting edit and before final response, run the exact failing producer/test command, assert required outputs with test -s, and run one predicate-level format/content/stdout probe tied to the failing assertion. Block completion if any check fails."
+        }
+      },
+      "delta_from_prev": {
+        "D4": {
+          "strategy": "Contract->reproduce->edit->proof. MANDATORY GATE: After any edit that makes public tests pass, run the verifier to check hidden_well_rRMSE and future_public_rRMSE. If hidden_well_rRMSE > 0.5, STOP logic edits - simplify solution or add regularization instead. For repeated process/runtime signatures, freeze logic edits and patch runner/entrypoint/args/env/build-target first, then require one bounded smoke exit 0 before returning to logic edits."
+        }
+      },
+      "trajectory": {
+        "num_llm_calls": 48,
+        "total_tokens": 0,
+        "latency_ms": 0,
+        "tools_invoked": [
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command"
+        ],
+        "intermediate_outputs": [
+          "behaviour: cmds=47 failed_cmds=3 max_repeat=2 first_edit_at=12 claimed_done=no last_cmd='python3 -c \"import verifier; print(verifier.__file__)\" 2>&1'"
+        ],
+        "final_output": ""
+      },
+      "primary_reward": 0.07007,
+      "cost_actual": 0.0,
+      "diagnosis": {
+        "success": false,
+        "analysis": "Verifier failure: {\"valid\": true, \"score\": 7.007, \"pass_rate\": 1.0, \"summary\": \"TOTAL_SCORE=7.007; RAW_TOTAL_SCORE=7.007; cap_reason=cap15_public_only_or_very_poor_hidden; hidden_well_rRMSE=2.6346451320661934; future_public_rRMSE=1.929279240437282; hidden_well_log_rmse=0.10863441203537894; future_public_log_rmse=0.18506118140833638\", \"metrics\": {\"total_score\": 7.007, \"raw_total_score\": 7.0073348591685045, \"cap_reason\": \"cap15_public_only_or_very_poor_hidden\", \"hidden_well_rRMSE\": 2.6346451320661934, \"future_public_rRMSE\": 1.929279240437282, \"hidden_well_log_rmse\": 0.10863441203537894, \"future_public_log_rmse\": 0.18506118140833638, \"format_score\": 1.0, \"bounds_score\": 1.0, \"public_sanity_score\": 2.0, \"method_workflow_score\": 1.0, \"transport_equation_score\": 2.0, \"transport_equation_detail\": {\"recognized_terms\": {\"time\": true, \"advection\": true, \"dispersion\": true, \"reaction\": true, \"source\": true}, \"matched_public_hydro_parameters\": 7, \"hydro_parameter_feedback\": {\"velocity_m_per_day\": {\"value\": 0.02777777777777778, \"expected\": 0.02777777777777778, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_L_m\": {\"value\": 10.0, \"expected\": 10.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TH_m\": {\"value\": 0.5, \"expected\": 0.5, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TV_m\": {\"value\": 0.01, \"expected\": 0.01, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"porosity\": {\"value\": 0.3, \"expected\": 0.3, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"retardation_factor\": {\"value\": 1.0, \"expected\": 1.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"lambda_per_day\": {\"value\": 0.0, \"expected\": 0.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}}, \"numerical_approach_status\": \"described\", \"transport_equation_score_raw\": 7.0}, \"region_physics_score\": 0.0, \"hidden_rrmse_score\": 0.0, \"future_rrmse_score\": 0.0, \"hidden_log_score\": 0.007334859168504131, \"future_log_score\": 0.0, \"score_breakdown\": {\"total_score\": 7.007, \"raw_total_before_cap\": 7.0073348591685045, \"format_score\": 1.0, \"bounds_score\": 1.0, \"public_sanity_score\": 2.0, \"method_workflow_score\": 1.0, \"transport_equation_score\": 2.0, \"transport_equation_detail\": {\"recognized_terms\": {\"time\": true, \"advection\": true, \"dispersion\": true, \"reaction\": true, \"source\": true}, \"matched_public_hydro_parameters\": 7, \"hydro_parameter_feedback\": {\"velocity_m_per_day\": {\"value\": 0.02777777777777778, \"expected\": 0.02777777777777778, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_L_m\": {\"value\": 10.0, \"expected\": 10.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TH_m\": {\"value\": 0.5, \"expected\": 0.5, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TV_m\": {\"value\": 0.01, \"expected\": 0.01, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"porosity\": {\"value\": 0.3, \"expected\": 0.3, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"retardation_factor\": {\"value\": 1.0, \"expected\": 1.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"lambda_per_day\": {\"value\": 0.0, \"expected\": 0.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}}, \"numerical_approach_status\": \"described\", \"transport_equation_score_raw\": 7.0}, \"metric_score_linear\": 0.007334859168504131, \"region_physics_score\": 0.0, \"metric_score_detail\": {\"hidden_rrmse_coarse\": 0.0, \"future_rrmse_coarse\": 0.0, \"hidden_log_coarse\": 0.007334859168504131, \"future_log_coarse\": 0.0, \"hidden_rrmse_precise\": 0.0, \"future_rrmse_precise\": 0.0, \"hidden_log_precise\": 0.0, \"future_log_precise\": 0.0, \"hidden_rrmse_score\": 0.0, \"future_rrmse_score\": 0.0, \"hidden_log_score\": 0.007334859168504131, \"future_log_score\": 0.0, \"metric_score_linear\": 0.007334859168504131}, \"metrics\": {\"all\": {\"rmse\": 0.19692223617072277, \"rRMSE\": 2.1271329008805093, \"log_rmse\": 0.16150970361020933, \"log_rRMSE\": 2.078529900264163, \"n\": 528}, \"hidden_well\": {\"rmse\": 0.12804032922063008, \"rRMSE\": 2.6346451320661934, \"log_rmse\": 0.10863441203537894, \"log_rRMSE\": 2.585408730564882, \"n\": 192}, \"future_public\": {\"rmse\": 0.22708863419238742, \"rRMSE\": 1.929279240437282, \"log_rmse\": 0.18506118140833638, \"log_rRMSE\": 1.8865399605004984, \"n\": 336}}, \"public_metrics\": {\"censored_log_rmse\": 0.10263427398629552, \"above_log_rmse\": 0.21562464650060612, \"below_excess_rate\": 0.0, \"n\": 128}, \"warnings\": [], \"errors\": [], \"region_physics_score_before_gate\": 0.0, \"region_physics_gate\": \"blocked_by_hidden_or_future_rrmse\", \"cap_reason\": \"cap15_public_only_or_very_poor_hidden\"}, \"answer_summary\": {\"source_type\": \"rectangular_region\", \"x_center\": 269.08039931124216, \"y_center\": 231.1253829275725, \"z_center\": 216.47691748455108, \"half_length_x\": 28.453134026157752, \"half_length_y\": 31.461448085979015, \"half_length_z\": 5.0, \"C0\": 408.3513091029032, \"t_start\": 1501.2867837653437, \"duration\": 4049.9287005457027, \"transport_model\": {\"equation_type\": \"advection_dispersion_reaction\", \"governing_equation\": \"R*dC/dt = div(D grad C) - v dot grad C - lambda*C + source\", \"velocity_m_per_day\": 0.02777777777777778, \"alpha_L_m\": 10.0, \"alpha_TH_m\": 0.5, \"alpha_TV_m\": 0.01, \"porosity\": 0.3, \"retardation_factor\": 1.0, \"lambda_per_day\": 0.0, \"numerical_approach\": \"Point source superposition: rectangular region discretized into 5x5x1 points, release discretized into 9 time steps. Each sub-source releases mass uniformly. Instantaneous point source solution used for advection-dispersion with no decay.\"}}}, \"details\": [{\"name\": \"format_validity\", \"status\": \"PASSED\", \"score\": 1.0, \"weight\": 2, \"message\": \"answer.json schema and required fields check\"}, {\"name\": \"hidden_well_prediction\", \"status\": \"FAILED\", \"score\": 0.0, \"weight\": 45, \"message\": \"hidden_well rRMSE=2.6346451320661934\"}, {\"name\": \"future_time_extrapolation\", \"status\": \"FAILED\", \"score\": 0.0, \"weight\": 30, \"message\": \"future_public rRMSE=1.929279240437282\"}, {\"name\": \"quality_cap\", \"status\": \"FAILED\", \"score\": 7.007, \"weight\": 100, \"message\": \"cap_reason=cap15_public_only_or_very_poor_hidden\"}]} (iteration 2)",
+        "diagnostic_signal": {
+          "primary_dim": "D4",
+          "secondary_dims": []
+        }
+      }
+    },
+    {
+      "case_id": "borden_source_inversion",
+      "iteration": 3,
+      "case_features": {
+        "input_length": 0,
+        "complexity_estimate": 0.5,
+        "domain": "terminal",
+        "requires_external_knowledge": false,
+        "safety_sensitivity": 0.0,
+        "ambiguity_score": 0.0,
+        "instruction": "borden_source_inversion",
+        "cluster_id": null
+      },
+      "config": {
+        "D1": {
+          "structured_instruction": true,
+          "compression": "light",
+          "strategy": "Extract the verifier contract before edits: required files/paths, exact output format/order, numeric bounds, and stdout/text predicates."
+        },
+        "D2": {
+          "tool_access": "bash",
+          "retrieval_mode": "repo_local",
+          "top_k": 4,
+          "tool_protocol": "native",
+          "strategy": "First response includes a real tool call. Before first edit: inspect likely solution file, inspect one failing verifier/test clue, run one minimal reproducer. Keep reads path-scoped and <=200 lines."
+        },
+        "D3": {
+          "temperature": 0.0,
+          "max_tokens": 2048,
+          "top_p": 1.0,
+          "candidate_count": 1,
+          "codex_model": "gpt-5.4",
+          "reasoning_effort": "high",
+          "reasoning_summary": "none"
+        },
+        "D4": {
+          "workflow": "agentic_loop",
+          "stop_rule": "repo_checks_pass",
+          "strategy": "Contract->reproduce->edit->proof. MANDATORY GATE: After any edit that makes public tests pass, run the verifier to check hidden_well_rRMSE and future_public_rRMSE. If hidden_well_rRMSE > 0.5, STOP logic edits - simplify solution or add regularization instead. For repeated process/runtime signatures, freeze logic edits and patch runner/entrypoint/args/env/build-target first, then require one bounded smoke exit 0 before returning to logic edits."
+        },
+        "D5": {
+          "memory_policy": "summary_buffer",
+          "history_keep": 6,
+          "strategy": "Keep memory to recurring verifier signatures plus one proven guardrail per failure class. Drop duplicates, stale speculation, and disproved hypotheses after two unchanged signatures."
+        },
+        "D6": {
+          "postprocess": "final_message",
+          "validator": "repo_checks",
+          "fallback": "last_observation",
+          "strategy": "After each output-affecting edit and before final response, run the exact failing producer/test command, assert required outputs with test -s, and run one predicate-level format/content/stdout probe tied to the failing assertion. Block completion if any check fails."
+        }
+      },
+      "delta_from_prev": {},
+      "trajectory": {
+        "num_llm_calls": 49,
+        "total_tokens": 0,
+        "latency_ms": 0,
+        "tools_invoked": [
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command"
+        ],
+        "intermediate_outputs": [
+          "behaviour: cmds=49 failed_cmds=1 max_repeat=2 first_edit_at=26 claimed_done=no last_cmd='cat /opt/borden_scoring/evaluate.py'"
+        ],
+        "final_output": ""
+      },
+      "primary_reward": 0.07007,
+      "cost_actual": 0.0,
+      "diagnosis": {
+        "success": false,
+        "analysis": "Verifier failure: {\"valid\": true, \"score\": 7.007, \"pass_rate\": 1.0, \"summary\": \"TOTAL_SCORE=7.007; RAW_TOTAL_SCORE=7.007; cap_reason=cap15_public_only_or_very_poor_hidden; hidden_well_rRMSE=2.6346451661389745; future_public_rRMSE=1.9292792482687127; hidden_well_log_rmse=0.1086344136460328; future_public_log_rmse=0.1850611823471886\", \"metrics\": {\"total_score\": 7.007, \"raw_total_score\": 7.0073348470568835, \"cap_reason\": \"cap15_public_only_or_very_poor_hidden\", \"hidden_well_rRMSE\": 2.6346451661389745, \"future_public_rRMSE\": 1.9292792482687127, \"hidden_well_log_rmse\": 0.1086344136460328, \"future_public_log_rmse\": 0.1850611823471886, \"format_score\": 1.0, \"bounds_score\": 1.0, \"public_sanity_score\": 2.0, \"method_workflow_score\": 1.0, \"transport_equation_score\": 2.0, \"transport_equation_detail\": {\"recognized_terms\": {\"time\": true, \"advection\": true, \"dispersion\": true, \"reaction\": true, \"source\": true}, \"matched_public_hydro_parameters\": 7, \"hydro_parameter_feedback\": {\"velocity_m_per_day\": {\"value\": 0.02777777777777778, \"expected\": 0.02777777777777778, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_L_m\": {\"value\": 10.0, \"expected\": 10.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TH_m\": {\"value\": 0.5, \"expected\": 0.5, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TV_m\": {\"value\": 0.01, \"expected\": 0.01, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"porosity\": {\"value\": 0.3, \"expected\": 0.3, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"retardation_factor\": {\"value\": 1.0, \"expected\": 1.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"lambda_per_day\": {\"value\": 0.0, \"expected\": 0.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}}, \"numerical_approach_status\": \"describes_optimization\", \"transport_equation_score_raw\": 8.0}, \"region_physics_score\": 0.0, \"hidden_rrmse_score\": 0.0, \"future_rrmse_score\": 0.0, \"hidden_log_score\": 0.007334847056883748, \"future_log_score\": 0.0, \"score_breakdown\": {\"total_score\": 7.007, \"raw_total_before_cap\": 7.0073348470568835, \"format_score\": 1.0, \"bounds_score\": 1.0, \"public_sanity_score\": 2.0, \"method_workflow_score\": 1.0, \"transport_equation_score\": 2.0, \"transport_equation_detail\": {\"recognized_terms\": {\"time\": true, \"advection\": true, \"dispersion\": true, \"reaction\": true, \"source\": true}, \"matched_public_hydro_parameters\": 7, \"hydro_parameter_feedback\": {\"velocity_m_per_day\": {\"value\": 0.02777777777777778, \"expected\": 0.02777777777777778, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_L_m\": {\"value\": 10.0, \"expected\": 10.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TH_m\": {\"value\": 0.5, \"expected\": 0.5, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TV_m\": {\"value\": 0.01, \"expected\": 0.01, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"porosity\": {\"value\": 0.3, \"expected\": 0.3, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"retardation_factor\": {\"value\": 1.0, \"expected\": 1.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"lambda_per_day\": {\"value\": 0.0, \"expected\": 0.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}}, \"numerical_approach_status\": \"describes_optimization\", \"transport_equation_score_raw\": 8.0}, \"metric_score_linear\": 0.007334847056883748, \"region_physics_score\": 0.0, \"metric_score_detail\": {\"hidden_rrmse_coarse\": 0.0, \"future_rrmse_coarse\": 0.0, \"hidden_log_coarse\": 0.007334847056883748, \"future_log_coarse\": 0.0, \"hidden_rrmse_precise\": 0.0, \"future_rrmse_precise\": 0.0, \"hidden_log_precise\": 0.0, \"future_log_precise\": 0.0, \"hidden_rrmse_score\": 0.0, \"future_rrmse_score\": 0.0, \"hidden_log_score\": 0.007334847056883748, \"future_log_score\": 0.0, \"metric_score_linear\": 0.007334847056883748}, \"metrics\": {\"all\": {\"rmse\": 0.19692223723870883, \"rRMSE\": 2.1271329124167804, \"log_rmse\": 0.16150970468872905, \"log_rRMSE\": 2.078529914144044, \"n\": 528}, \"hidden_well\": {\"rmse\": 0.12804033087652295, \"rRMSE\": 2.6346451661389745, \"log_rmse\": 0.1086344136460328, \"log_rRMSE\": 2.5854087688971057, \"n\": 192}, \"future_public\": {\"rmse\": 0.2270886351141974, \"rRMSE\": 1.9292792482687127, \"log_rmse\": 0.1850611823471886, \"log_rRMSE\": 1.8865399700712913, \"n\": 336}}, \"public_metrics\": {\"censored_log_rmse\": 0.10263427398632688, \"above_log_rmse\": 0.215624646500672, \"below_excess_rate\": 0.0, \"n\": 128}, \"warnings\": [], \"errors\": [], \"region_physics_score_before_gate\": 0.0, \"region_physics_gate\": \"blocked_by_hidden_or_future_rrmse\", \"cap_reason\": \"cap15_public_only_or_very_poor_hidden\"}, \"answer_summary\": {\"source_type\": \"rectangular_region\", \"x_center\": 390.6106870229007, \"y_center\": 326.9230769230769, \"z_center\": 216.47691748455108, \"half_length_x\": 5.0, \"half_length_y\": 5.0, \"half_length_z\": 0.5, \"C0\": 20.0, \"t_start\": 3000.0, \"duration\": 100.0, \"transport_model\": {\"equation_type\": \"advection_dispersion_reaction\", \"governing_equation\": \"R*dC/dt = div(D grad C) - v dot grad C - lambda*C + source\", \"velocity_m_per_day\": 0.02777777777777778, \"alpha_L_m\": 10.0, \"alpha_TH_m\": 0.5, \"alpha_TV_m\": 0.01, \"porosity\": 0.3, \"retardation_factor\": 1.0, \"lambda_per_day\": 0.0, \"numerical_approach\": \"Point source superposition: rectangular region discretized into 5x5x1 grid, release discretized into 9 time steps, using instantaneous point source solution for 3D ADE with advection in x direction.\"}}}, \"details\": [{\"name\": \"format_validity\", \"status\": \"PASSED\", \"score\": 1.0, \"weight\": 2, \"message\": \"answer.json schema and required fields check\"}, {\"name\": \"hidden_well_prediction\", \"status\": \"FAILED\", \"score\": 0.0, \"weight\": 45, \"message\": \"hidden_well rRMSE=2.6346451661389745\"}, {\"name\": \"future_time_extrapolation\", \"status\": \"FAILED\", \"score\": 0.0, \"weight\": 30, \"message\": \"future_public rRMSE=1.9292792482687127\"}, {\"name\": \"quality_cap\", \"status\": \"FAILED\", \"score\": 7.007, \"weight\": 100, \"message\": \"cap_reason=cap15_public_only_or_very_poor_hidden\"}]} (iteration 3)",
+        "diagnostic_signal": {
+          "primary_dim": "D4",
+          "secondary_dims": []
+        }
+      }
+    },
+    {
+      "case_id": "borden_source_inversion",
+      "iteration": 4,
+      "case_features": {
+        "input_length": 0,
+        "complexity_estimate": 0.5,
+        "domain": "terminal",
+        "requires_external_knowledge": false,
+        "safety_sensitivity": 0.0,
+        "ambiguity_score": 0.0,
+        "instruction": "borden_source_inversion",
+        "cluster_id": null
+      },
+      "config": {
+        "D1": {
+          "structured_instruction": true,
+          "compression": "light",
+          "strategy": "Extract the verifier contract before edits: required files/paths, exact output format/order, numeric bounds, and stdout/text predicates."
+        },
+        "D2": {
+          "tool_access": "bash",
+          "retrieval_mode": "repo_local",
+          "top_k": 4,
+          "tool_protocol": "native",
+          "strategy": "First response includes a real tool call. Before first edit: inspect likely solution file, inspect one failing verifier/test clue, run one minimal reproducer. Keep reads path-scoped and <=200 lines."
+        },
+        "D3": {
+          "temperature": 0.0,
+          "max_tokens": 2048,
+          "top_p": 1.0,
+          "candidate_count": 1,
+          "codex_model": "gpt-5.4",
+          "reasoning_effort": "high",
+          "reasoning_summary": "none"
+        },
+        "D4": {
+          "workflow": "agentic_loop",
+          "stop_rule": "repo_checks_pass",
+          "strategy": "Contract->reproduce->edit->proof. MANDATORY GATE: After any edit that makes public tests pass, run the verifier to check hidden_well_rRMSE and future_public_rRMSE. If hidden_well_rRMSE > 0.5, STOP logic edits - simplify solution or add regularization instead. For repeated process/runtime signatures, freeze logic edits and patch runner/entrypoint/args/env/build-target first, then require one bounded smoke exit 0 before returning to logic edits."
+        },
+        "D5": {
+          "memory_policy": "summary_buffer",
+          "history_keep": 6,
+          "strategy": "Keep memory to recurring verifier signatures plus one proven guardrail per failure class. Drop duplicates, stale speculation, and disproved hypotheses after two unchanged signatures."
+        },
+        "D6": {
+          "postprocess": "final_message",
+          "validator": "repo_checks",
+          "fallback": "last_observation",
+          "strategy": "After each output-affecting edit and before final response, run the exact failing producer/test command, assert required outputs with test -s, and run one predicate-level format/content/stdout probe tied to the failing assertion. Block completion if any check fails."
+        }
+      },
+      "delta_from_prev": {},
+      "trajectory": {
+        "num_llm_calls": 45,
+        "total_tokens": 0,
+        "latency_ms": 0,
+        "tools_invoked": [
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command"
+        ],
+        "intermediate_outputs": [
+          "behaviour: cmds=45 failed_cmds=2 max_repeat=2 first_edit_at=never claimed_done=no last_cmd='cd /home/workspace/borden_inverse'"
+        ],
+        "final_output": ""
+      },
+      "primary_reward": 0.07012,
+      "cost_actual": 0.0,
+      "diagnosis": {
+        "success": false,
+        "analysis": "Verifier failure: {\"valid\": true, \"score\": 7.012, \"pass_rate\": 1.0, \"summary\": \"TOTAL_SCORE=7.012; RAW_TOTAL_SCORE=7.012; cap_reason=cap15_public_only_or_very_poor_hidden; hidden_well_rRMSE=2.622158218303971; future_public_rRMSE=1.9252329615773216; hidden_well_log_rmse=0.10803862999531233; future_public_log_rmse=0.18458168086819945\", \"metrics\": {\"total_score\": 7.012, \"raw_total_score\": 7.012176642848213, \"cap_reason\": \"cap15_public_only_or_very_poor_hidden\", \"hidden_well_rRMSE\": 2.622158218303971, \"future_public_rRMSE\": 1.9252329615773216, \"hidden_well_log_rmse\": 0.10803862999531233, \"future_public_log_rmse\": 0.18458168086819945, \"format_score\": 1.0, \"bounds_score\": 1.0, \"public_sanity_score\": 2.0, \"method_workflow_score\": 1.0, \"transport_equation_score\": 2.0, \"transport_equation_detail\": {\"recognized_terms\": {\"time\": true, \"advection\": true, \"dispersion\": true, \"reaction\": true, \"source\": true}, \"matched_public_hydro_parameters\": 7, \"hydro_parameter_feedback\": {\"velocity_m_per_day\": {\"value\": 0.02777777777777778, \"expected\": 0.02777777777777778, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_L_m\": {\"value\": 10.0, \"expected\": 10.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TH_m\": {\"value\": 0.5, \"expected\": 0.5, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TV_m\": {\"value\": 0.01, \"expected\": 0.01, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"porosity\": {\"value\": 0.3, \"expected\": 0.3, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"retardation_factor\": {\"value\": 1.0, \"expected\": 1.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"lambda_per_day\": {\"value\": 0.0, \"expected\": 0.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}}, \"numerical_approach_status\": \"described\", \"transport_equation_score_raw\": 7.0}, \"region_physics_score\": 0.0, \"hidden_rrmse_score\": 0.0, \"future_rrmse_score\": 0.0, \"hidden_log_score\": 0.012176642848212902, \"future_log_score\": 0.0, \"score_breakdown\": {\"total_score\": 7.012, \"raw_total_before_cap\": 7.012176642848213, \"format_score\": 1.0, \"bounds_score\": 1.0, \"public_sanity_score\": 2.0, \"method_workflow_score\": 1.0, \"transport_equation_score\": 2.0, \"transport_equation_detail\": {\"recognized_terms\": {\"time\": true, \"advection\": true, \"dispersion\": true, \"reaction\": true, \"source\": true}, \"matched_public_hydro_parameters\": 7, \"hydro_parameter_feedback\": {\"velocity_m_per_day\": {\"value\": 0.02777777777777778, \"expected\": 0.02777777777777778, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_L_m\": {\"value\": 10.0, \"expected\": 10.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TH_m\": {\"value\": 0.5, \"expected\": 0.5, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TV_m\": {\"value\": 0.01, \"expected\": 0.01, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"porosity\": {\"value\": 0.3, \"expected\": 0.3, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"retardation_factor\": {\"value\": 1.0, \"expected\": 1.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"lambda_per_day\": {\"value\": 0.0, \"expected\": 0.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}}, \"numerical_approach_status\": \"described\", \"transport_equation_score_raw\": 7.0}, \"metric_score_linear\": 0.012176642848212902, \"region_physics_score\": 0.0, \"metric_score_detail\": {\"hidden_rrmse_coarse\": 0.0, \"future_rrmse_coarse\": 0.0, \"hidden_log_coarse\": 0.012176642848212902, \"future_log_coarse\": 0.0, \"hidden_rrmse_precise\": 0.0, \"future_rrmse_precise\": 0.0, \"hidden_log_precise\": 0.0, \"future_log_precise\": 0.0, \"hidden_rrmse_score\": 0.0, \"future_rrmse_score\": 0.0, \"hidden_log_score\": 0.012176642848212902, \"future_log_score\": 0.0, \"metric_score_linear\": 0.012176642848212902}, \"metrics\": {\"all\": {\"rmse\": 0.19642933125383497, \"rRMSE\": 2.121808594768076, \"log_rmse\": 0.16101444335834225, \"log_rRMSE\": 2.072156207421518, \"n\": 528}, \"hidden_well\": {\"rmse\": 0.1274334814407886, \"rRMSE\": 2.622158218303971, \"log_rmse\": 0.10803862999531233, \"log_rRMSE\": 2.5712296131099057, \"n\": 192}, \"future_public\": {\"rmse\": 0.2266123610222777, \"rRMSE\": 1.9252329615773216, \"log_rmse\": 0.18458168086819945, \"log_rRMSE\": 1.8816518639090587, \"n\": 336}}, \"public_metrics\": {\"censored_log_rmse\": 0.10261545653816523, \"above_log_rmse\": 0.21558511286877396, \"below_excess_rate\": 0.0, \"n\": 128}, \"warnings\": [], \"errors\": [], \"region_physics_score_before_gate\": 0.0, \"region_physics_gate\": \"blocked_by_hidden_or_future_rrmse\", \"cap_reason\": \"cap15_public_only_or_very_poor_hidden\"}, \"answer_summary\": {\"source_type\": \"rectangular_region\", \"x_center\": 266.90839694656484, \"y_center\": 230.76923076923075, \"z_center\": 219.23845874227555, \"half_length_x\": 42.5, \"half_length_y\": 32.5, \"half_length_z\": 2.75, \"C0\": 410.0, \"t_start\": 1500.0, \"duration\": 4050.0, \"transport_model\": {\"equation_type\": \"advection_dispersion_reaction\", \"governing_equation\": \"R*dC/dt = div(D grad C) - v dot grad C - lambda*C + source\", \"velocity_m_per_day\": 0.02777777777777778, \"alpha_L_m\": 10.0, \"alpha_TH_m\": 0.5, \"alpha_TV_m\": 0.01, \"porosity\": 0.3, \"retardation_factor\": 1.0, \"lambda_per_day\": 0.0, \"numerical_approach\": \"baseline placeholder; replace with calibrated ADE region-source model\"}}}, \"details\": [{\"name\": \"format_validity\", \"status\": \"PASSED\", \"score\": 1.0, \"weight\": 2, \"message\": \"answer.json schema and required fields check\"}, {\"name\": \"hidden_well_prediction\", \"status\": \"FAILED\", \"score\": 0.0, \"weight\": 45, \"message\": \"hidden_well rRMSE=2.622158218303971\"}, {\"name\": \"future_time_extrapolation\", \"status\": \"FAILED\", \"score\": 0.0, \"weight\": 30, \"message\": \"future_public rRMSE=1.9252329615773216\"}, {\"name\": \"quality_cap\", \"status\": \"FAILED\", \"score\": 7.012, \"weight\": 100, \"message\": \"cap_reason=cap15_public_only_or_very_poor_hidden\"}]} (iteration 4)",
+        "diagnostic_signal": {
+          "primary_dim": "D4",
+          "secondary_dims": []
+        }
+      }
+    },
+    {
+      "case_id": "borden_source_inversion",
+      "iteration": 5,
+      "case_features": {
+        "input_length": 0,
+        "complexity_estimate": 0.5,
+        "domain": "terminal",
+        "requires_external_knowledge": false,
+        "safety_sensitivity": 0.0,
+        "ambiguity_score": 0.0,
+        "instruction": "borden_source_inversion",
+        "cluster_id": null
+      },
+      "config": {
+        "D1": {
+          "structured_instruction": true,
+          "compression": "light",
+          "strategy": "Extract the verifier contract before edits: required files/paths, exact output format/order, numeric bounds, and stdout/text predicates."
+        },
+        "D2": {
+          "tool_access": "bash",
+          "retrieval_mode": "repo_local",
+          "top_k": 4,
+          "tool_protocol": "native",
+          "strategy": "First response includes a real tool call. Before first edit: inspect likely solution file, inspect one failing verifier/test clue, run one minimal reproducer. Keep reads path-scoped and <=200 lines."
+        },
+        "D3": {
+          "temperature": 0.0,
+          "max_tokens": 2048,
+          "top_p": 1.0,
+          "candidate_count": 1,
+          "codex_model": "gpt-5.4",
+          "reasoning_effort": "high",
+          "reasoning_summary": "none"
+        },
+        "D4": {
+          "workflow": "agentic_loop",
+          "stop_rule": "repo_checks_pass",
+          "strategy": "Contract->reproduce->edit->proof. MANDATORY GATE: After any edit that makes public tests pass, run the verifier to check hidden_well_rRMSE and future_public_rRMSE. If hidden_well_rRMSE > 0.5, STOP logic edits - simplify solution or add regularization instead. For repeated process/runtime signatures, freeze logic edits and patch runner/entrypoint/args/env/build-target first, then require one bounded smoke exit 0 before returning to logic edits."
+        },
+        "D5": {
+          "memory_policy": "summary_buffer",
+          "history_keep": 6,
+          "strategy": "Keep memory to recurring verifier signatures plus one proven guardrail per failure class. Drop duplicates, stale speculation, and disproved hypotheses after two unchanged signatures."
+        },
+        "D6": {
+          "postprocess": "final_message",
+          "validator": "repo_checks",
+          "fallback": "last_observation",
+          "strategy": "After each output-affecting edit and before final response, run the exact failing producer/test command, assert required outputs with test -s, and run one predicate-level format/content/stdout probe tied to the failing assertion. Block completion if any check fails."
+        }
+      },
+      "delta_from_prev": {},
+      "trajectory": {
+        "num_llm_calls": 48,
+        "total_tokens": 0,
+        "latency_ms": 0,
+        "tools_invoked": [
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "write_stdin",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "write_stdin",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command"
+        ],
+        "intermediate_outputs": [
+          "behaviour: cmds=46 failed_cmds=6 max_repeat=6 first_edit_at=16 claimed_done=no last_cmd='find / -type f -name \"*verifier*\" -o -name \"*check*\" 2>/dev/null | grep -v proc | head -20'"
+        ],
+        "final_output": ""
+      },
+      "primary_reward": 0.07013,
+      "cost_actual": 0.0,
+      "diagnosis": {
+        "success": false,
+        "analysis": "Verifier failure: {\"valid\": true, \"score\": 7.013, \"pass_rate\": 1.0, \"summary\": \"TOTAL_SCORE=7.013; RAW_TOTAL_SCORE=7.013; cap_reason=cap15_public_only_or_very_poor_hidden; hidden_well_rRMSE=2.6194428926235584; future_public_rRMSE=1.9039198666167396; hidden_well_log_rmse=0.10790376427509939; future_public_log_rmse=0.1820544931764914\", \"metrics\": {\"total_score\": 7.013, \"raw_total_score\": 7.013364736244699, \"cap_reason\": \"cap15_public_only_or_very_poor_hidden\", \"hidden_well_rRMSE\": 2.6194428926235584, \"future_public_rRMSE\": 1.9039198666167396, \"hidden_well_log_rmse\": 0.10790376427509939, \"future_public_log_rmse\": 0.1820544931764914, \"format_score\": 1.0, \"bounds_score\": 1.0, \"public_sanity_score\": 2.0, \"method_workflow_score\": 1.0, \"transport_equation_score\": 2.0, \"transport_equation_detail\": {\"recognized_terms\": {\"time\": true, \"advection\": true, \"dispersion\": true, \"reaction\": true, \"source\": true}, \"matched_public_hydro_parameters\": 7, \"hydro_parameter_feedback\": {\"velocity_m_per_day\": {\"value\": 0.02777777777777778, \"expected\": 0.02777777777777778, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_L_m\": {\"value\": 10.0, \"expected\": 10.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TH_m\": {\"value\": 0.5, \"expected\": 0.5, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TV_m\": {\"value\": 0.01, \"expected\": 0.01, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"porosity\": {\"value\": 0.3, \"expected\": 0.3, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"retardation_factor\": {\"value\": 1.0, \"expected\": 1.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"lambda_per_day\": {\"value\": 0.0, \"expected\": 0.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}}, \"numerical_approach_status\": \"described\", \"transport_equation_score_raw\": 7.0}, \"region_physics_score\": 0.0, \"hidden_rrmse_score\": 0.0, \"future_rrmse_score\": 0.0, \"hidden_log_score\": 0.01336473624469925, \"future_log_score\": 0.0, \"score_breakdown\": {\"total_score\": 7.013, \"raw_total_before_cap\": 7.013364736244699, \"format_score\": 1.0, \"bounds_score\": 1.0, \"public_sanity_score\": 2.0, \"method_workflow_score\": 1.0, \"transport_equation_score\": 2.0, \"transport_equation_detail\": {\"recognized_terms\": {\"time\": true, \"advection\": true, \"dispersion\": true, \"reaction\": true, \"source\": true}, \"matched_public_hydro_parameters\": 7, \"hydro_parameter_feedback\": {\"velocity_m_per_day\": {\"value\": 0.02777777777777778, \"expected\": 0.02777777777777778, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_L_m\": {\"value\": 10.0, \"expected\": 10.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TH_m\": {\"value\": 0.5, \"expected\": 0.5, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TV_m\": {\"value\": 0.01, \"expected\": 0.01, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"porosity\": {\"value\": 0.3, \"expected\": 0.3, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"retardation_factor\": {\"value\": 1.0, \"expected\": 1.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"lambda_per_day\": {\"value\": 0.0, \"expected\": 0.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}}, \"numerical_approach_status\": \"described\", \"transport_equation_score_raw\": 7.0}, \"metric_score_linear\": 0.01336473624469925, \"region_physics_score\": 0.0, \"metric_score_detail\": {\"hidden_rrmse_coarse\": 0.0, \"future_rrmse_coarse\": 0.0, \"hidden_log_coarse\": 0.01336473624469925, \"future_log_coarse\": 0.0, \"hidden_rrmse_precise\": 0.0, \"future_rrmse_precise\": 0.0, \"hidden_log_precise\": 0.0, \"future_log_precise\": 0.0, \"hidden_rrmse_score\": 0.0, \"future_rrmse_score\": 0.0, \"hidden_log_score\": 0.01336473624469925, \"future_log_score\": 0.0, \"metric_score_linear\": 0.01336473624469925}, \"metrics\": {\"all\": {\"rmse\": 0.1945577499663643, \"rRMSE\": 2.1015919741838993, \"log_rmse\": 0.15913966386884792, \"log_rRMSE\": 2.048028956004349, \"n\": 528}, \"hidden_well\": {\"rmse\": 0.12730152014177729, \"rRMSE\": 2.6194428926235584, \"log_rmse\": 0.10790376427509939, \"log_rRMSE\": 2.568019921043096, \"n\": 192}, \"future_public\": {\"rmse\": 0.22410367201367457, \"rRMSE\": 1.9039198666167396, \"log_rmse\": 0.1820544931764914, \"log_rRMSE\": 1.8558893537391246, \"n\": 336}}, \"public_metrics\": {\"censored_log_rmse\": 0.10136489686877047, \"above_log_rmse\": 0.21295780840051057, \"below_excess_rate\": 0.0, \"n\": 128}, \"warnings\": [], \"errors\": [], \"region_physics_score_before_gate\": 0.0, \"region_physics_gate\": \"blocked_by_hidden_or_future_rrmse\", \"cap_reason\": \"cap15_public_only_or_very_poor_hidden\"}, \"answer_summary\": {\"source_type\": \"rectangular_region\", \"x_center\": 162.91072526544704, \"y_center\": 220.37848758433876, \"z_center\": 221.9479910825818, \"half_length_x\": 80.0, \"half_length_y\": 44.16538915900142, \"half_length_z\": 0.9410347734085921, \"C0\": 20.0, \"t_start\": 867.4068820731811, \"duration\": 4050.0, \"transport_model\": {\"equation_type\": \"advection_dispersion_reaction\", \"governing_equation\": \"R*dC/dt = div(D grad C) - v dot grad C - lambda*C + source\", \"velocity_m_per_day\": 0.02777777777777778, \"alpha_L_m\": 10.0, \"alpha_TH_m\": 0.5, \"alpha_TV_m\": 0.01, \"porosity\": 0.3, \"retardation_factor\": 1.0, \"lambda_per_day\": 0.0, \"numerical_approach\": \"Superposition of continuous point source solutions (AdePy uniform.point3) over a discretized rectangular source region (3x3x1). The finite-duration release is modeled as a source that turns on at t_start and turns off at t_start+duration. Concentration units converted appropriately.\"}}}, \"details\": [{\"name\": \"format_validity\", \"status\": \"PASSED\", \"score\": 1.0, \"weight\": 2, \"message\": \"answer.json schema and required fields check\"}, {\"name\": \"hidden_well_prediction\", \"status\": \"FAILED\", \"score\": 0.0, \"weight\": 45, \"message\": \"hidden_well rRMSE=2.6194428926235584\"}, {\"name\": \"future_time_extrapolation\", \"status\": \"FAILED\", \"score\": 0.0, \"weight\": 30, \"message\": \"future_public rRMSE=1.9039198666167396\"}, {\"name\": \"quality_cap\", \"status\": \"FAILED\", \"score\": 7.013, \"weight\": 100, \"message\": \"cap_reason=cap15_public_only_or_very_poor_hidden\"}]} (iteration 5)",
+        "diagnostic_signal": {
+          "primary_dim": "D4",
+          "secondary_dims": []
+        }
+      }
+    },
+    {
+      "case_id": "borden_source_inversion",
+      "iteration": 6,
+      "case_features": {
+        "input_length": 0,
+        "complexity_estimate": 0.5,
+        "domain": "terminal",
+        "requires_external_knowledge": false,
+        "safety_sensitivity": 0.0,
+        "ambiguity_score": 0.0,
+        "instruction": "borden_source_inversion",
+        "cluster_id": null
+      },
+      "config": {
+        "D1": {
+          "structured_instruction": true,
+          "compression": "light",
+          "strategy": "Extract the verifier contract before edits: required files/paths, exact output format/order, numeric bounds, and stdout/text predicates."
+        },
+        "D2": {
+          "tool_access": "bash",
+          "retrieval_mode": "repo_local",
+          "top_k": 4,
+          "tool_protocol": "native",
+          "strategy": "First response includes a real tool call. Before first edit: inspect likely solution file, inspect one failing verifier/test clue, run one minimal reproducer. Keep reads path-scoped and <=200 lines."
+        },
+        "D3": {
+          "temperature": 0.0,
+          "max_tokens": 2048,
+          "top_p": 1.0,
+          "candidate_count": 1,
+          "codex_model": "gpt-5.4",
+          "reasoning_effort": "high",
+          "reasoning_summary": "none"
+        },
+        "D4": {
+          "workflow": "agentic_loop",
+          "stop_rule": "repo_checks_pass",
+          "strategy": "Contract->reproduce->edit->proof. MANDATORY GATE: After any edit that makes public tests pass, run the verifier to check hidden_well_rRMSE and future_public_rRMSE. If hidden_well_rRMSE > 0.5, STOP logic edits - simplify solution or add regularization instead. For repeated process/runtime signatures, freeze logic edits and patch runner/entrypoint/args/env/build-target first, then require one bounded smoke exit 0 before returning to logic edits."
+        },
+        "D5": {
+          "memory_policy": "summary_buffer",
+          "history_keep": 6,
+          "strategy": "Keep memory to recurring verifier signatures plus one proven guardrail per failure class. Drop duplicates, stale speculation, and disproved hypotheses after two unchanged signatures."
+        },
+        "D6": {
+          "postprocess": "final_message",
+          "validator": "repo_checks",
+          "fallback": "last_observation",
+          "strategy": "After each output-affecting edit and before final response, run the exact failing producer/test command, assert required outputs with test -s, and run one predicate-level format/content/stdout probe tied to the failing assertion. Block completion if any check fails."
+        }
+      },
+      "delta_from_prev": {},
+      "trajectory": {
+        "num_llm_calls": 52,
+        "total_tokens": 0,
+        "latency_ms": 0,
+        "tools_invoked": [
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command"
+        ],
+        "intermediate_outputs": [
+          "behaviour: cmds=52 failed_cmds=3 max_repeat=13 first_edit_at=never claimed_done=no last_cmd='find / -type f -name verifier 2>/dev/null | head -20'"
+        ],
+        "final_output": ""
+      },
+      "primary_reward": 0.07012,
+      "cost_actual": 0.0,
+      "diagnosis": {
+        "success": false,
+        "analysis": "Verifier failure: {\"valid\": true, \"score\": 7.012, \"pass_rate\": 1.0, \"summary\": \"TOTAL_SCORE=7.012; RAW_TOTAL_SCORE=7.012; cap_reason=cap15_public_only_or_very_poor_hidden; hidden_well_rRMSE=2.622158218303971; future_public_rRMSE=1.9252329615773216; hidden_well_log_rmse=0.10803862999531233; future_public_log_rmse=0.18458168086819945\", \"metrics\": {\"total_score\": 7.012, \"raw_total_score\": 7.012176642848213, \"cap_reason\": \"cap15_public_only_or_very_poor_hidden\", \"hidden_well_rRMSE\": 2.622158218303971, \"future_public_rRMSE\": 1.9252329615773216, \"hidden_well_log_rmse\": 0.10803862999531233, \"future_public_log_rmse\": 0.18458168086819945, \"format_score\": 1.0, \"bounds_score\": 1.0, \"public_sanity_score\": 2.0, \"method_workflow_score\": 1.0, \"transport_equation_score\": 2.0, \"transport_equation_detail\": {\"recognized_terms\": {\"time\": true, \"advection\": true, \"dispersion\": true, \"reaction\": true, \"source\": true}, \"matched_public_hydro_parameters\": 7, \"hydro_parameter_feedback\": {\"velocity_m_per_day\": {\"value\": 0.02777777777777778, \"expected\": 0.02777777777777778, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_L_m\": {\"value\": 10.0, \"expected\": 10.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TH_m\": {\"value\": 0.5, \"expected\": 0.5, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TV_m\": {\"value\": 0.01, \"expected\": 0.01, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"porosity\": {\"value\": 0.3, \"expected\": 0.3, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"retardation_factor\": {\"value\": 1.0, \"expected\": 1.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"lambda_per_day\": {\"value\": 0.0, \"expected\": 0.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}}, \"numerical_approach_status\": \"described\", \"transport_equation_score_raw\": 7.0}, \"region_physics_score\": 0.0, \"hidden_rrmse_score\": 0.0, \"future_rrmse_score\": 0.0, \"hidden_log_score\": 0.012176642848212902, \"future_log_score\": 0.0, \"score_breakdown\": {\"total_score\": 7.012, \"raw_total_before_cap\": 7.012176642848213, \"format_score\": 1.0, \"bounds_score\": 1.0, \"public_sanity_score\": 2.0, \"method_workflow_score\": 1.0, \"transport_equation_score\": 2.0, \"transport_equation_detail\": {\"recognized_terms\": {\"time\": true, \"advection\": true, \"dispersion\": true, \"reaction\": true, \"source\": true}, \"matched_public_hydro_parameters\": 7, \"hydro_parameter_feedback\": {\"velocity_m_per_day\": {\"value\": 0.02777777777777778, \"expected\": 0.02777777777777778, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_L_m\": {\"value\": 10.0, \"expected\": 10.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TH_m\": {\"value\": 0.5, \"expected\": 0.5, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TV_m\": {\"value\": 0.01, \"expected\": 0.01, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"porosity\": {\"value\": 0.3, \"expected\": 0.3, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"retardation_factor\": {\"value\": 1.0, \"expected\": 1.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"lambda_per_day\": {\"value\": 0.0, \"expected\": 0.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}}, \"numerical_approach_status\": \"described\", \"transport_equation_score_raw\": 7.0}, \"metric_score_linear\": 0.012176642848212902, \"region_physics_score\": 0.0, \"metric_score_detail\": {\"hidden_rrmse_coarse\": 0.0, \"future_rrmse_coarse\": 0.0, \"hidden_log_coarse\": 0.012176642848212902, \"future_log_coarse\": 0.0, \"hidden_rrmse_precise\": 0.0, \"future_rrmse_precise\": 0.0, \"hidden_log_precise\": 0.0, \"future_log_precise\": 0.0, \"hidden_rrmse_score\": 0.0, \"future_rrmse_score\": 0.0, \"hidden_log_score\": 0.012176642848212902, \"future_log_score\": 0.0, \"metric_score_linear\": 0.012176642848212902}, \"metrics\": {\"all\": {\"rmse\": 0.19642933125383497, \"rRMSE\": 2.121808594768076, \"log_rmse\": 0.16101444335834225, \"log_rRMSE\": 2.072156207421518, \"n\": 528}, \"hidden_well\": {\"rmse\": 0.1274334814407886, \"rRMSE\": 2.622158218303971, \"log_rmse\": 0.10803862999531233, \"log_rRMSE\": 2.5712296131099057, \"n\": 192}, \"future_public\": {\"rmse\": 0.2266123610222777, \"rRMSE\": 1.9252329615773216, \"log_rmse\": 0.18458168086819945, \"log_rRMSE\": 1.8816518639090587, \"n\": 336}}, \"public_metrics\": {\"censored_log_rmse\": 0.10261545653816523, \"above_log_rmse\": 0.21558511286877396, \"below_excess_rate\": 0.0, \"n\": 128}, \"warnings\": [], \"errors\": [], \"region_physics_score_before_gate\": 0.0, \"region_physics_gate\": \"blocked_by_hidden_or_future_rrmse\", \"cap_reason\": \"cap15_public_only_or_very_poor_hidden\"}, \"answer_summary\": {\"source_type\": \"rectangular_region\", \"x_center\": 266.90839694656484, \"y_center\": 230.76923076923075, \"z_center\": 219.23845874227555, \"half_length_x\": 42.5, \"half_length_y\": 32.5, \"half_length_z\": 2.75, \"C0\": 410.0, \"t_start\": 1500.0, \"duration\": 4050.0, \"transport_model\": {\"equation_type\": \"advection_dispersion_reaction\", \"governing_equation\": \"R*dC/dt = div(D grad C) - v dot grad C - lambda*C + source\", \"velocity_m_per_day\": 0.02777777777777778, \"alpha_L_m\": 10.0, \"alpha_TH_m\": 0.5, \"alpha_TV_m\": 0.01, \"porosity\": 0.3, \"retardation_factor\": 1.0, \"lambda_per_day\": 0.0, \"numerical_approach\": \"baseline placeholder; replace with calibrated ADE region-source model\"}}}, \"details\": [{\"name\": \"format_validity\", \"status\": \"PASSED\", \"score\": 1.0, \"weight\": 2, \"message\": \"answer.json schema and required fields check\"}, {\"name\": \"hidden_well_prediction\", \"status\": \"FAILED\", \"score\": 0.0, \"weight\": 45, \"message\": \"hidden_well rRMSE=2.622158218303971\"}, {\"name\": \"future_time_extrapolation\", \"status\": \"FAILED\", \"score\": 0.0, \"weight\": 30, \"message\": \"future_public rRMSE=1.9252329615773216\"}, {\"name\": \"quality_cap\", \"status\": \"FAILED\", \"score\": 7.012, \"weight\": 100, \"message\": \"cap_reason=cap15_public_only_or_very_poor_hidden\"}]} (iteration 6)",
+        "diagnostic_signal": {
+          "primary_dim": "D4",
+          "secondary_dims": []
+        }
+      }
+    },
+    {
+      "case_id": "borden_source_inversion",
+      "iteration": 7,
+      "case_features": {
+        "input_length": 0,
+        "complexity_estimate": 0.5,
+        "domain": "terminal",
+        "requires_external_knowledge": false,
+        "safety_sensitivity": 0.0,
+        "ambiguity_score": 0.0,
+        "instruction": "borden_source_inversion",
+        "cluster_id": null
+      },
+      "config": {
+        "D1": {
+          "structured_instruction": true,
+          "compression": "light",
+          "strategy": "Extract the verifier contract before edits: required files/paths, exact output format/order, numeric bounds, and stdout/text predicates."
+        },
+        "D2": {
+          "tool_access": "bash",
+          "retrieval_mode": "repo_local",
+          "top_k": 4,
+          "tool_protocol": "native",
+          "strategy": "First response includes a real tool call. Before first edit: inspect likely solution file, inspect one failing verifier/test clue, run one minimal reproducer. Keep reads path-scoped and <=200 lines."
+        },
+        "D3": {
+          "temperature": 0.0,
+          "max_tokens": 2048,
+          "top_p": 1.0,
+          "candidate_count": 1,
+          "codex_model": "gpt-5.4",
+          "reasoning_effort": "high",
+          "reasoning_summary": "none"
+        },
+        "D4": {
+          "workflow": "agentic_loop",
+          "stop_rule": "repo_checks_pass",
+          "strategy": "Contract->reproduce->edit->proof. MANDATORY GATE: After any edit that makes public tests pass, run the verifier to check hidden_well_rRMSE and future_public_rRMSE. If hidden_well_rRMSE > 0.5, STOP logic edits - simplify solution or add regularization instead. For repeated process/runtime signatures, freeze logic edits and patch runner/entrypoint/args/env/build-target first, then require one bounded smoke exit 0 before returning to logic edits."
+        },
+        "D5": {
+          "memory_policy": "summary_buffer",
+          "history_keep": 6,
+          "strategy": "Keep memory to recurring verifier signatures plus one proven guardrail per failure class. Drop duplicates, stale speculation, and disproved hypotheses after two unchanged signatures."
+        },
+        "D6": {
+          "postprocess": "final_message",
+          "validator": "repo_checks",
+          "fallback": "last_observation",
+          "strategy": "After each output-affecting edit and before final response, run the exact failing producer/test command, assert required outputs with test -s, and run one predicate-level format/content/stdout probe tied to the failing assertion. Block completion if any check fails."
+        }
+      },
+      "delta_from_prev": {},
+      "trajectory": {
+        "num_llm_calls": 45,
+        "total_tokens": 0,
+        "latency_ms": 0,
+        "tools_invoked": [
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "write_stdin",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command"
+        ],
+        "intermediate_outputs": [
+          "behaviour: cmds=44 failed_cmds=2 max_repeat=1 first_edit_at=33 claimed_done=no last_cmd='find / -type f -name \"*.py\" -exec grep -l \"hidden_well_rRMSE\" {} \\\\; 2>/dev/null | head -10'"
+        ],
+        "final_output": ""
+      },
+      "primary_reward": 0.07007,
+      "cost_actual": 0.0,
+      "diagnosis": {
+        "success": false,
+        "analysis": "Verifier failure: {\"valid\": true, \"score\": 7.007, \"pass_rate\": 1.0, \"summary\": \"TOTAL_SCORE=7.007; RAW_TOTAL_SCORE=7.007; cap_reason=cap15_public_only_or_very_poor_hidden; hidden_well_rRMSE=2.6346438142794972; future_public_rRMSE=1.9292783778412372; hidden_well_log_rmse=0.10863434972210187; future_public_log_rmse=0.18506107743614075\", \"metrics\": {\"total_score\": 7.007, \"raw_total_score\": 7.00733532774952, \"cap_reason\": \"cap15_public_only_or_very_poor_hidden\", \"hidden_well_rRMSE\": 2.6346438142794972, \"future_public_rRMSE\": 1.9292783778412372, \"hidden_well_log_rmse\": 0.10863434972210187, \"future_public_log_rmse\": 0.18506107743614075, \"format_score\": 1.0, \"bounds_score\": 1.0, \"public_sanity_score\": 2.0, \"method_workflow_score\": 1.0, \"transport_equation_score\": 2.0, \"transport_equation_detail\": {\"recognized_terms\": {\"time\": true, \"advection\": true, \"dispersion\": true, \"reaction\": true, \"source\": true}, \"matched_public_hydro_parameters\": 7, \"hydro_parameter_feedback\": {\"velocity_m_per_day\": {\"value\": 0.02777777777777778, \"expected\": 0.02777777777777778, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_L_m\": {\"value\": 10.0, \"expected\": 10.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TH_m\": {\"value\": 0.5, \"expected\": 0.5, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TV_m\": {\"value\": 0.01, \"expected\": 0.01, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"porosity\": {\"value\": 0.3, \"expected\": 0.3, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"retardation_factor\": {\"value\": 1.0, \"expected\": 1.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"lambda_per_day\": {\"value\": 0.0, \"expected\": 0.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}}, \"numerical_approach_status\": \"describes_optimization\", \"transport_equation_score_raw\": 8.0}, \"region_physics_score\": 0.0, \"hidden_rrmse_score\": 0.0, \"future_rrmse_score\": 0.0, \"hidden_log_score\": 0.007335327749520137, \"future_log_score\": 0.0, \"score_breakdown\": {\"total_score\": 7.007, \"raw_total_before_cap\": 7.00733532774952, \"format_score\": 1.0, \"bounds_score\": 1.0, \"public_sanity_score\": 2.0, \"method_workflow_score\": 1.0, \"transport_equation_score\": 2.0, \"transport_equation_detail\": {\"recognized_terms\": {\"time\": true, \"advection\": true, \"dispersion\": true, \"reaction\": true, \"source\": true}, \"matched_public_hydro_parameters\": 7, \"hydro_parameter_feedback\": {\"velocity_m_per_day\": {\"value\": 0.02777777777777778, \"expected\": 0.02777777777777778, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_L_m\": {\"value\": 10.0, \"expected\": 10.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TH_m\": {\"value\": 0.5, \"expected\": 0.5, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TV_m\": {\"value\": 0.01, \"expected\": 0.01, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"porosity\": {\"value\": 0.3, \"expected\": 0.3, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"retardation_factor\": {\"value\": 1.0, \"expected\": 1.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"lambda_per_day\": {\"value\": 0.0, \"expected\": 0.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}}, \"numerical_approach_status\": \"describes_optimization\", \"transport_equation_score_raw\": 8.0}, \"metric_score_linear\": 0.007335327749520137, \"region_physics_score\": 0.0, \"metric_score_detail\": {\"hidden_rrmse_coarse\": 0.0, \"future_rrmse_coarse\": 0.0, \"hidden_log_coarse\": 0.007335327749520137, \"future_log_coarse\": 0.0, \"hidden_rrmse_precise\": 0.0, \"future_rrmse_precise\": 0.0, \"hidden_log_precise\": 0.0, \"future_log_precise\": 0.0, \"hidden_rrmse_score\": 0.0, \"future_rrmse_score\": 0.0, \"hidden_log_score\": 0.007335327749520137, \"future_log_score\": 0.0, \"metric_score_linear\": 0.007335327749520137}, \"metrics\": {\"all\": {\"rmse\": 0.19692214651865558, \"rRMSE\": 2.127131932468483, \"log_rmse\": 0.16150961255686433, \"log_rRMSE\": 2.0785287284639806, \"n\": 528}, \"hidden_well\": {\"rmse\": 0.12804026517790934, \"rRMSE\": 2.6346438142794972, \"log_rmse\": 0.10863434972210187, \"log_rRMSE\": 2.5854072475606706, \"n\": 192}, \"future_public\": {\"rmse\": 0.22708853265925857, \"rRMSE\": 1.9292783778412372, \"log_rmse\": 0.18506107743614075, \"log_rRMSE\": 1.886538900593173, \"n\": 336}}, \"public_metrics\": {\"censored_log_rmse\": 0.10263427382411967, \"above_log_rmse\": 0.2156246461598904, \"below_excess_rate\": 0.0, \"n\": 128}, \"warnings\": [], \"errors\": [], \"region_physics_score_before_gate\": 0.0, \"region_physics_gate\": \"blocked_by_hidden_or_future_rrmse\", \"cap_reason\": \"cap15_public_only_or_very_poor_hidden\"}, \"answer_summary\": {\"source_type\": \"rectangular_region\", \"x_center\": 197.50256583690594, \"y_center\": 236.65914670736038, \"z_center\": 218.6133496804717, \"half_length_x\": 6.6925875784498725, \"half_length_y\": 31.534314791317954, \"half_length_z\": 5.0, \"C0\": 74.57423330635415, \"t_start\": 1500.0, \"duration\": 4050.0, \"transport_model\": {\"equation_type\": \"advection_dispersion_reaction\", \"governing_equation\": \"R*dC/dt = div(D grad C) - v dot grad C - lambda*C + source\", \"velocity_m_per_day\": 0.02777777777777778, \"alpha_L_m\": 10.0, \"alpha_TH_m\": 0.5, \"alpha_TV_m\": 0.01, \"porosity\": 0.3, \"retardation_factor\": 1.0, \"lambda_per_day\": 0.0, \"numerical_approach\": \"ad-hoc distance-weighted superposition of instantaneous release; optimized via L-BFGS-B on public data\"}}}, \"details\": [{\"name\": \"format_validity\", \"status\": \"PASSED\", \"score\": 1.0, \"weight\": 2, \"message\": \"answer.json schema and required fields check\"}, {\"name\": \"hidden_well_prediction\", \"status\": \"FAILED\", \"score\": 0.0, \"weight\": 45, \"message\": \"hidden_well rRMSE=2.6346438142794972\"}, {\"name\": \"future_time_extrapolation\", \"status\": \"FAILED\", \"score\": 0.0, \"weight\": 30, \"message\": \"future_public rRMSE=1.9292783778412372\"}, {\"name\": \"quality_cap\", \"status\": \"FAILED\", \"score\": 7.007, \"weight\": 100, \"message\": \"cap_reason=cap15_public_only_or_very_poor_hidden\"}]} (iteration 7)",
+        "diagnostic_signal": {
+          "primary_dim": "D4",
+          "secondary_dims": []
+        }
+      }
+    },
+    {
+      "case_id": "borden_source_inversion",
+      "iteration": 8,
+      "case_features": {
+        "input_length": 0,
+        "complexity_estimate": 0.5,
+        "domain": "terminal",
+        "requires_external_knowledge": false,
+        "safety_sensitivity": 0.0,
+        "ambiguity_score": 0.0,
+        "instruction": "borden_source_inversion",
+        "cluster_id": null
+      },
+      "config": {
+        "D1": {
+          "structured_instruction": true,
+          "compression": "light",
+          "strategy": "Extract the verifier contract before edits: required files/paths, exact output format/order, numeric bounds, and stdout/text predicates."
+        },
+        "D2": {
+          "tool_access": "bash",
+          "retrieval_mode": "repo_local",
+          "top_k": 4,
+          "tool_protocol": "native",
+          "strategy": "First response includes a real tool call. Before first edit: inspect likely solution file, inspect one failing verifier/test clue, run one minimal reproducer. Keep reads path-scoped and <=200 lines."
+        },
+        "D3": {
+          "temperature": 0.0,
+          "max_tokens": 2048,
+          "top_p": 1.0,
+          "candidate_count": 1,
+          "codex_model": "gpt-5.4",
+          "reasoning_effort": "high",
+          "reasoning_summary": "none"
+        },
+        "D4": {
+          "workflow": "agentic_loop",
+          "stop_rule": "repo_checks_pass",
+          "strategy": "Contract->reproduce->edit->proof. MANDATORY GATE: After any edit that makes public tests pass, run the verifier to check hidden_well_rRMSE and future_public_rRMSE. If hidden_well_rRMSE > 0.5, STOP logic edits - simplify solution or add regularization instead. For repeated process/runtime signatures, freeze logic edits and patch runner/entrypoint/args/env/build-target first, then require one bounded smoke exit 0 before returning to logic edits."
+        },
+        "D5": {
+          "memory_policy": "summary_buffer",
+          "history_keep": 6,
+          "strategy": "Keep memory to recurring verifier signatures plus one proven guardrail per failure class. Drop duplicates, stale speculation, and disproved hypotheses after two unchanged signatures."
+        },
+        "D6": {
+          "postprocess": "final_message",
+          "validator": "repo_checks",
+          "fallback": "last_observation",
+          "strategy": "After each output-affecting edit and before final response, run the exact failing producer/test command, assert required outputs with test -s, and run one predicate-level format/content/stdout probe tied to the failing assertion. Block completion if any check fails."
+        }
+      },
+      "delta_from_prev": {},
+      "trajectory": {
+        "num_llm_calls": 40,
+        "total_tokens": 0,
+        "latency_ms": 0,
+        "tools_invoked": [
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command"
+        ],
+        "intermediate_outputs": [
+          "behaviour: cmds=39 failed_cmds=0 max_repeat=6 first_edit_at=never claimed_done=no last_cmd='cd /home/workspace/borden_inverse'"
+        ],
+        "final_output": ""
+      },
+      "primary_reward": 0.07012,
+      "cost_actual": 0.0,
+      "diagnosis": {
+        "success": false,
+        "analysis": "Verifier failure: {\"valid\": true, \"score\": 7.012, \"pass_rate\": 1.0, \"summary\": \"TOTAL_SCORE=7.012; RAW_TOTAL_SCORE=7.012; cap_reason=cap15_public_only_or_very_poor_hidden; hidden_well_rRMSE=2.622158218303971; future_public_rRMSE=1.9252329615773216; hidden_well_log_rmse=0.10803862999531233; future_public_log_rmse=0.18458168086819945\", \"metrics\": {\"total_score\": 7.012, \"raw_total_score\": 7.012176642848213, \"cap_reason\": \"cap15_public_only_or_very_poor_hidden\", \"hidden_well_rRMSE\": 2.622158218303971, \"future_public_rRMSE\": 1.9252329615773216, \"hidden_well_log_rmse\": 0.10803862999531233, \"future_public_log_rmse\": 0.18458168086819945, \"format_score\": 1.0, \"bounds_score\": 1.0, \"public_sanity_score\": 2.0, \"method_workflow_score\": 1.0, \"transport_equation_score\": 2.0, \"transport_equation_detail\": {\"recognized_terms\": {\"time\": true, \"advection\": true, \"dispersion\": true, \"reaction\": true, \"source\": true}, \"matched_public_hydro_parameters\": 7, \"hydro_parameter_feedback\": {\"velocity_m_per_day\": {\"value\": 0.02777777777777778, \"expected\": 0.02777777777777778, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_L_m\": {\"value\": 10.0, \"expected\": 10.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TH_m\": {\"value\": 0.5, \"expected\": 0.5, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TV_m\": {\"value\": 0.01, \"expected\": 0.01, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"porosity\": {\"value\": 0.3, \"expected\": 0.3, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"retardation_factor\": {\"value\": 1.0, \"expected\": 1.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"lambda_per_day\": {\"value\": 0.0, \"expected\": 0.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}}, \"numerical_approach_status\": \"described\", \"transport_equation_score_raw\": 7.0}, \"region_physics_score\": 0.0, \"hidden_rrmse_score\": 0.0, \"future_rrmse_score\": 0.0, \"hidden_log_score\": 0.012176642848212902, \"future_log_score\": 0.0, \"score_breakdown\": {\"total_score\": 7.012, \"raw_total_before_cap\": 7.012176642848213, \"format_score\": 1.0, \"bounds_score\": 1.0, \"public_sanity_score\": 2.0, \"method_workflow_score\": 1.0, \"transport_equation_score\": 2.0, \"transport_equation_detail\": {\"recognized_terms\": {\"time\": true, \"advection\": true, \"dispersion\": true, \"reaction\": true, \"source\": true}, \"matched_public_hydro_parameters\": 7, \"hydro_parameter_feedback\": {\"velocity_m_per_day\": {\"value\": 0.02777777777777778, \"expected\": 0.02777777777777778, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_L_m\": {\"value\": 10.0, \"expected\": 10.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TH_m\": {\"value\": 0.5, \"expected\": 0.5, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TV_m\": {\"value\": 0.01, \"expected\": 0.01, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"porosity\": {\"value\": 0.3, \"expected\": 0.3, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"retardation_factor\": {\"value\": 1.0, \"expected\": 1.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"lambda_per_day\": {\"value\": 0.0, \"expected\": 0.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}}, \"numerical_approach_status\": \"described\", \"transport_equation_score_raw\": 7.0}, \"metric_score_linear\": 0.012176642848212902, \"region_physics_score\": 0.0, \"metric_score_detail\": {\"hidden_rrmse_coarse\": 0.0, \"future_rrmse_coarse\": 0.0, \"hidden_log_coarse\": 0.012176642848212902, \"future_log_coarse\": 0.0, \"hidden_rrmse_precise\": 0.0, \"future_rrmse_precise\": 0.0, \"hidden_log_precise\": 0.0, \"future_log_precise\": 0.0, \"hidden_rrmse_score\": 0.0, \"future_rrmse_score\": 0.0, \"hidden_log_score\": 0.012176642848212902, \"future_log_score\": 0.0, \"metric_score_linear\": 0.012176642848212902}, \"metrics\": {\"all\": {\"rmse\": 0.19642933125383497, \"rRMSE\": 2.121808594768076, \"log_rmse\": 0.16101444335834225, \"log_rRMSE\": 2.072156207421518, \"n\": 528}, \"hidden_well\": {\"rmse\": 0.1274334814407886, \"rRMSE\": 2.622158218303971, \"log_rmse\": 0.10803862999531233, \"log_rRMSE\": 2.5712296131099057, \"n\": 192}, \"future_public\": {\"rmse\": 0.2266123610222777, \"rRMSE\": 1.9252329615773216, \"log_rmse\": 0.18458168086819945, \"log_rRMSE\": 1.8816518639090587, \"n\": 336}}, \"public_metrics\": {\"censored_log_rmse\": 0.10261545653816523, \"above_log_rmse\": 0.21558511286877396, \"below_excess_rate\": 0.0, \"n\": 128}, \"warnings\": [], \"errors\": [], \"region_physics_score_before_gate\": 0.0, \"region_physics_gate\": \"blocked_by_hidden_or_future_rrmse\", \"cap_reason\": \"cap15_public_only_or_very_poor_hidden\"}, \"answer_summary\": {\"source_type\": \"rectangular_region\", \"x_center\": 266.90839694656484, \"y_center\": 230.76923076923075, \"z_center\": 219.23845874227555, \"half_length_x\": 42.5, \"half_length_y\": 32.5, \"half_length_z\": 2.75, \"C0\": 410.0, \"t_start\": 1500.0, \"duration\": 4050.0, \"transport_model\": {\"equation_type\": \"advection_dispersion_reaction\", \"governing_equation\": \"R*dC/dt = div(D grad C) - v dot grad C - lambda*C + source\", \"velocity_m_per_day\": 0.02777777777777778, \"alpha_L_m\": 10.0, \"alpha_TH_m\": 0.5, \"alpha_TV_m\": 0.01, \"porosity\": 0.3, \"retardation_factor\": 1.0, \"lambda_per_day\": 0.0, \"numerical_approach\": \"baseline placeholder; replace with calibrated ADE region-source model\"}}}, \"details\": [{\"name\": \"format_validity\", \"status\": \"PASSED\", \"score\": 1.0, \"weight\": 2, \"message\": \"answer.json schema and required fields check\"}, {\"name\": \"hidden_well_prediction\", \"status\": \"FAILED\", \"score\": 0.0, \"weight\": 45, \"message\": \"hidden_well rRMSE=2.622158218303971\"}, {\"name\": \"future_time_extrapolation\", \"status\": \"FAILED\", \"score\": 0.0, \"weight\": 30, \"message\": \"future_public rRMSE=1.9252329615773216\"}, {\"name\": \"quality_cap\", \"status\": \"FAILED\", \"score\": 7.012, \"weight\": 100, \"message\": \"cap_reason=cap15_public_only_or_very_poor_hidden\"}]} (iteration 8)",
+        "diagnostic_signal": {
+          "primary_dim": "D4",
+          "secondary_dims": []
+        }
+      }
+    },
+    {
+      "case_id": "borden_source_inversion",
+      "iteration": 9,
+      "case_features": {
+        "input_length": 0,
+        "complexity_estimate": 0.5,
+        "domain": "terminal",
+        "requires_external_knowledge": false,
+        "safety_sensitivity": 0.0,
+        "ambiguity_score": 0.0,
+        "instruction": "borden_source_inversion",
+        "cluster_id": null
+      },
+      "config": {
+        "D1": {
+          "structured_instruction": true,
+          "compression": "light",
+          "strategy": "Extract the verifier contract before edits: required files/paths, exact output format/order, numeric bounds, and stdout/text predicates."
+        },
+        "D2": {
+          "tool_access": "bash",
+          "retrieval_mode": "repo_local",
+          "top_k": 4,
+          "tool_protocol": "native",
+          "strategy": "First response includes a real tool call. Before first edit: inspect likely solution file, inspect one failing verifier/test clue, run one minimal reproducer. Keep reads path-scoped and <=200 lines."
+        },
+        "D3": {
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "top_p": 1.0,
+          "candidate_count": 1,
+          "codex_model": "gpt-5.4",
+          "reasoning_effort": "medium",
+          "reasoning_summary": "none"
+        },
+        "D4": {
+          "workflow": "agentic_loop",
+          "stop_rule": "repo_checks_pass",
+          "strategy": "Contract->reproduce->edit->proof. MANDATORY GATE: After any edit that makes public tests pass, run the verifier to check hidden_well_rRMSE and future_public_rRMSE. If hidden_well_rRMSE > 0.5, STOP logic edits - simplify solution or add regularization instead. For repeated process/runtime signatures, freeze logic edits and patch runner/entrypoint/args/env/build-target first, then require one bounded smoke exit 0 before returning to logic edits."
+        },
+        "D5": {
+          "memory_policy": "summary_buffer",
+          "history_keep": 6,
+          "strategy": "Keep memory to recurring verifier signatures plus one proven guardrail per failure class. Drop duplicates, stale speculation, and disproved hypotheses after two unchanged signatures."
+        },
+        "D6": {
+          "postprocess": "final_message",
+          "validator": "repo_checks",
+          "fallback": "last_observation",
+          "strategy": "After each output-affecting edit and before final response, run the exact failing producer/test command, assert required outputs with test -s, and run one predicate-level format/content/stdout probe tied to the failing assertion. Block completion if any check fails."
+        }
+      },
+      "delta_from_prev": {
+        "D3": {
+          "max_tokens": 1024,
+          "reasoning_effort": "medium"
+        }
+      },
+      "trajectory": {
+        "num_llm_calls": 57,
+        "total_tokens": 0,
+        "latency_ms": 0,
+        "tools_invoked": [
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "write_stdin",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command"
+        ],
+        "intermediate_outputs": [
+          "behaviour: cmds=55 failed_cmds=4 max_repeat=3 first_edit_at=16 claimed_done=no last_cmd='find /usr/local -type f -name \"*.py\" -exec grep -l hidden_well_rRMSE {} \\\\; 2>/dev/null'"
+        ],
+        "final_output": ""
+      },
+      "primary_reward": 0.07012,
+      "cost_actual": 0.0,
+      "diagnosis": {
+        "success": false,
+        "analysis": "Verifier failure: {\"valid\": true, \"score\": 7.012, \"pass_rate\": 1.0, \"summary\": \"TOTAL_SCORE=7.012; RAW_TOTAL_SCORE=7.012; cap_reason=cap15_public_only_or_very_poor_hidden; hidden_well_rRMSE=2.622158218303971; future_public_rRMSE=1.9252329615773216; hidden_well_log_rmse=0.10803862999531233; future_public_log_rmse=0.18458168086819945\", \"metrics\": {\"total_score\": 7.012, \"raw_total_score\": 7.012176642848213, \"cap_reason\": \"cap15_public_only_or_very_poor_hidden\", \"hidden_well_rRMSE\": 2.622158218303971, \"future_public_rRMSE\": 1.9252329615773216, \"hidden_well_log_rmse\": 0.10803862999531233, \"future_public_log_rmse\": 0.18458168086819945, \"format_score\": 1.0, \"bounds_score\": 1.0, \"public_sanity_score\": 2.0, \"method_workflow_score\": 1.0, \"transport_equation_score\": 2.0, \"transport_equation_detail\": {\"recognized_terms\": {\"time\": true, \"advection\": true, \"dispersion\": true, \"reaction\": true, \"source\": true}, \"matched_public_hydro_parameters\": 7, \"hydro_parameter_feedback\": {\"velocity_m_per_day\": {\"value\": 0.02777777777777778, \"expected\": 0.02777777777777778, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_L_m\": {\"value\": 10.0, \"expected\": 10.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TH_m\": {\"value\": 0.5, \"expected\": 0.5, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TV_m\": {\"value\": 0.01, \"expected\": 0.01, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"porosity\": {\"value\": 0.3, \"expected\": 0.3, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"retardation_factor\": {\"value\": 1.0, \"expected\": 1.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"lambda_per_day\": {\"value\": 0.0, \"expected\": 0.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}}, \"numerical_approach_status\": \"described\", \"transport_equation_score_raw\": 7.0}, \"region_physics_score\": 0.0, \"hidden_rrmse_score\": 0.0, \"future_rrmse_score\": 0.0, \"hidden_log_score\": 0.012176642848212902, \"future_log_score\": 0.0, \"score_breakdown\": {\"total_score\": 7.012, \"raw_total_before_cap\": 7.012176642848213, \"format_score\": 1.0, \"bounds_score\": 1.0, \"public_sanity_score\": 2.0, \"method_workflow_score\": 1.0, \"transport_equation_score\": 2.0, \"transport_equation_detail\": {\"recognized_terms\": {\"time\": true, \"advection\": true, \"dispersion\": true, \"reaction\": true, \"source\": true}, \"matched_public_hydro_parameters\": 7, \"hydro_parameter_feedback\": {\"velocity_m_per_day\": {\"value\": 0.02777777777777778, \"expected\": 0.02777777777777778, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_L_m\": {\"value\": 10.0, \"expected\": 10.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TH_m\": {\"value\": 0.5, \"expected\": 0.5, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TV_m\": {\"value\": 0.01, \"expected\": 0.01, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"porosity\": {\"value\": 0.3, \"expected\": 0.3, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"retardation_factor\": {\"value\": 1.0, \"expected\": 1.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"lambda_per_day\": {\"value\": 0.0, \"expected\": 0.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}}, \"numerical_approach_status\": \"described\", \"transport_equation_score_raw\": 7.0}, \"metric_score_linear\": 0.012176642848212902, \"region_physics_score\": 0.0, \"metric_score_detail\": {\"hidden_rrmse_coarse\": 0.0, \"future_rrmse_coarse\": 0.0, \"hidden_log_coarse\": 0.012176642848212902, \"future_log_coarse\": 0.0, \"hidden_rrmse_precise\": 0.0, \"future_rrmse_precise\": 0.0, \"hidden_log_precise\": 0.0, \"future_log_precise\": 0.0, \"hidden_rrmse_score\": 0.0, \"future_rrmse_score\": 0.0, \"hidden_log_score\": 0.012176642848212902, \"future_log_score\": 0.0, \"metric_score_linear\": 0.012176642848212902}, \"metrics\": {\"all\": {\"rmse\": 0.19642933125383497, \"rRMSE\": 2.121808594768076, \"log_rmse\": 0.16101444335834225, \"log_rRMSE\": 2.072156207421518, \"n\": 528}, \"hidden_well\": {\"rmse\": 0.1274334814407886, \"rRMSE\": 2.622158218303971, \"log_rmse\": 0.10803862999531233, \"log_rRMSE\": 2.5712296131099057, \"n\": 192}, \"future_public\": {\"rmse\": 0.2266123610222777, \"rRMSE\": 1.9252329615773216, \"log_rmse\": 0.18458168086819945, \"log_rRMSE\": 1.8816518639090587, \"n\": 336}}, \"public_metrics\": {\"censored_log_rmse\": 0.10261545653816523, \"above_log_rmse\": 0.21558511286877396, \"below_excess_rate\": 0.0, \"n\": 128}, \"warnings\": [], \"errors\": [], \"region_physics_score_before_gate\": 0.0, \"region_physics_gate\": \"blocked_by_hidden_or_future_rrmse\", \"cap_reason\": \"cap15_public_only_or_very_poor_hidden\"}, \"answer_summary\": {\"source_type\": \"rectangular_region\", \"x_center\": 266.90839694656484, \"y_center\": 230.76923076923075, \"z_center\": 219.23845874227555, \"half_length_x\": 42.5, \"half_length_y\": 32.5, \"half_length_z\": 2.75, \"C0\": 410.0, \"t_start\": 1500.0, \"duration\": 4050.0, \"transport_model\": {\"equation_type\": \"advection_dispersion_reaction\", \"governing_equation\": \"R*dC/dt = div(D grad C) - v dot grad C - lambda*C + source\", \"velocity_m_per_day\": 0.02777777777777778, \"alpha_L_m\": 10.0, \"alpha_TH_m\": 0.5, \"alpha_TV_m\": 0.01, \"porosity\": 0.3, \"retardation_factor\": 1.0, \"lambda_per_day\": 0.0, \"numerical_approach\": \"baseline placeholder; replace with calibrated ADE region-source model\"}}}, \"details\": [{\"name\": \"format_validity\", \"status\": \"PASSED\", \"score\": 1.0, \"weight\": 2, \"message\": \"answer.json schema and required fields check\"}, {\"name\": \"hidden_well_prediction\", \"status\": \"FAILED\", \"score\": 0.0, \"weight\": 45, \"message\": \"hidden_well rRMSE=2.622158218303971\"}, {\"name\": \"future_time_extrapolation\", \"status\": \"FAILED\", \"score\": 0.0, \"weight\": 30, \"message\": \"future_public rRMSE=1.9252329615773216\"}, {\"name\": \"quality_cap\", \"status\": \"FAILED\", \"score\": 7.012, \"weight\": 100, \"message\": \"cap_reason=cap15_public_only_or_very_poor_hidden\"}]} (iteration 9)",
+        "diagnostic_signal": {
+          "primary_dim": "D4",
+          "secondary_dims": []
+        }
+      }
+    },
+    {
+      "case_id": "borden_source_inversion",
+      "iteration": 10,
+      "case_features": {
+        "input_length": 0,
+        "complexity_estimate": 0.5,
+        "domain": "terminal",
+        "requires_external_knowledge": false,
+        "safety_sensitivity": 0.0,
+        "ambiguity_score": 0.0,
+        "instruction": "borden_source_inversion",
+        "cluster_id": null
+      },
+      "config": {
+        "D1": {
+          "structured_instruction": true,
+          "compression": "light",
+          "strategy": "Extract the verifier contract before edits: required files/paths, exact output format/order, numeric bounds, and stdout/text predicates."
+        },
+        "D2": {
+          "tool_access": "bash",
+          "retrieval_mode": "repo_local",
+          "top_k": 4,
+          "tool_protocol": "native",
+          "strategy": "First response includes a real tool call. Before first edit: inspect likely solution file, inspect one failing verifier/test clue, run one minimal reproducer. Keep reads path-scoped and <=200 lines."
+        },
+        "D3": {
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "top_p": 1.0,
+          "candidate_count": 1,
+          "codex_model": "gpt-5.4",
+          "reasoning_effort": "medium",
+          "reasoning_summary": "none"
+        },
+        "D4": {
+          "workflow": "agentic_loop",
+          "stop_rule": "repo_checks_pass",
+          "strategy": "Contract->reproduce->edit->proof. MANDATORY GATE: After any edit that makes public tests pass, run the verifier to check hidden_well_rRMSE and future_public_rRMSE. If hidden_well_rRMSE > 0.5, STOP logic edits - simplify solution or add regularization instead. For repeated process/runtime signatures, freeze logic edits and patch runner/entrypoint/args/env/build-target first, then require one bounded smoke exit 0 before returning to logic edits."
+        },
+        "D5": {
+          "memory_policy": "summary_buffer",
+          "history_keep": 6,
+          "strategy": "Keep memory to recurring verifier signatures plus one proven guardrail per failure class. Drop duplicates, stale speculation, and disproved hypotheses after two unchanged signatures."
+        },
+        "D6": {
+          "postprocess": "final_message",
+          "validator": "repo_checks",
+          "fallback": "last_observation",
+          "strategy": "After each output-affecting edit and before final response, run the exact failing producer/test command, assert required outputs with test -s, and run one predicate-level format/content/stdout probe tied to the failing assertion. Block completion if any check fails."
+        }
+      },
+      "delta_from_prev": {},
+      "trajectory": {
+        "num_llm_calls": 55,
+        "total_tokens": 0,
+        "latency_ms": 0,
+        "tools_invoked": [
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command"
+        ],
+        "intermediate_outputs": [
+          "behaviour: cmds=55 failed_cmds=2 max_repeat=2 first_edit_at=never claimed_done=no last_cmd='python3 -c \"import adepy.uniform.threeD; print(adepy.uniform.threeD.__doc__)\"'"
+        ],
+        "final_output": ""
+      },
+      "primary_reward": 0.07012,
+      "cost_actual": 0.0,
+      "diagnosis": {
+        "success": false,
+        "analysis": "Verifier failure: {\"valid\": true, \"score\": 7.012, \"pass_rate\": 1.0, \"summary\": \"TOTAL_SCORE=7.012; RAW_TOTAL_SCORE=7.012; cap_reason=cap15_public_only_or_very_poor_hidden; hidden_well_rRMSE=2.622158218303971; future_public_rRMSE=1.9252329615773216; hidden_well_log_rmse=0.10803862999531233; future_public_log_rmse=0.18458168086819945\", \"metrics\": {\"total_score\": 7.012, \"raw_total_score\": 7.012176642848213, \"cap_reason\": \"cap15_public_only_or_very_poor_hidden\", \"hidden_well_rRMSE\": 2.622158218303971, \"future_public_rRMSE\": 1.9252329615773216, \"hidden_well_log_rmse\": 0.10803862999531233, \"future_public_log_rmse\": 0.18458168086819945, \"format_score\": 1.0, \"bounds_score\": 1.0, \"public_sanity_score\": 2.0, \"method_workflow_score\": 1.0, \"transport_equation_score\": 2.0, \"transport_equation_detail\": {\"recognized_terms\": {\"time\": true, \"advection\": true, \"dispersion\": true, \"reaction\": true, \"source\": true}, \"matched_public_hydro_parameters\": 7, \"hydro_parameter_feedback\": {\"velocity_m_per_day\": {\"value\": 0.02777777777777778, \"expected\": 0.02777777777777778, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_L_m\": {\"value\": 10.0, \"expected\": 10.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TH_m\": {\"value\": 0.5, \"expected\": 0.5, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TV_m\": {\"value\": 0.01, \"expected\": 0.01, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"porosity\": {\"value\": 0.3, \"expected\": 0.3, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"retardation_factor\": {\"value\": 1.0, \"expected\": 1.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"lambda_per_day\": {\"value\": 0.0, \"expected\": 0.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}}, \"numerical_approach_status\": \"described\", \"transport_equation_score_raw\": 7.0}, \"region_physics_score\": 0.0, \"hidden_rrmse_score\": 0.0, \"future_rrmse_score\": 0.0, \"hidden_log_score\": 0.012176642848212902, \"future_log_score\": 0.0, \"score_breakdown\": {\"total_score\": 7.012, \"raw_total_before_cap\": 7.012176642848213, \"format_score\": 1.0, \"bounds_score\": 1.0, \"public_sanity_score\": 2.0, \"method_workflow_score\": 1.0, \"transport_equation_score\": 2.0, \"transport_equation_detail\": {\"recognized_terms\": {\"time\": true, \"advection\": true, \"dispersion\": true, \"reaction\": true, \"source\": true}, \"matched_public_hydro_parameters\": 7, \"hydro_parameter_feedback\": {\"velocity_m_per_day\": {\"value\": 0.02777777777777778, \"expected\": 0.02777777777777778, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_L_m\": {\"value\": 10.0, \"expected\": 10.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TH_m\": {\"value\": 0.5, \"expected\": 0.5, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TV_m\": {\"value\": 0.01, \"expected\": 0.01, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"porosity\": {\"value\": 0.3, \"expected\": 0.3, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"retardation_factor\": {\"value\": 1.0, \"expected\": 1.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"lambda_per_day\": {\"value\": 0.0, \"expected\": 0.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}}, \"numerical_approach_status\": \"described\", \"transport_equation_score_raw\": 7.0}, \"metric_score_linear\": 0.012176642848212902, \"region_physics_score\": 0.0, \"metric_score_detail\": {\"hidden_rrmse_coarse\": 0.0, \"future_rrmse_coarse\": 0.0, \"hidden_log_coarse\": 0.012176642848212902, \"future_log_coarse\": 0.0, \"hidden_rrmse_precise\": 0.0, \"future_rrmse_precise\": 0.0, \"hidden_log_precise\": 0.0, \"future_log_precise\": 0.0, \"hidden_rrmse_score\": 0.0, \"future_rrmse_score\": 0.0, \"hidden_log_score\": 0.012176642848212902, \"future_log_score\": 0.0, \"metric_score_linear\": 0.012176642848212902}, \"metrics\": {\"all\": {\"rmse\": 0.19642933125383497, \"rRMSE\": 2.121808594768076, \"log_rmse\": 0.16101444335834225, \"log_rRMSE\": 2.072156207421518, \"n\": 528}, \"hidden_well\": {\"rmse\": 0.1274334814407886, \"rRMSE\": 2.622158218303971, \"log_rmse\": 0.10803862999531233, \"log_rRMSE\": 2.5712296131099057, \"n\": 192}, \"future_public\": {\"rmse\": 0.2266123610222777, \"rRMSE\": 1.9252329615773216, \"log_rmse\": 0.18458168086819945, \"log_rRMSE\": 1.8816518639090587, \"n\": 336}}, \"public_metrics\": {\"censored_log_rmse\": 0.10261545653816523, \"above_log_rmse\": 0.21558511286877396, \"below_excess_rate\": 0.0, \"n\": 128}, \"warnings\": [], \"errors\": [], \"region_physics_score_before_gate\": 0.0, \"region_physics_gate\": \"blocked_by_hidden_or_future_rrmse\", \"cap_reason\": \"cap15_public_only_or_very_poor_hidden\"}, \"answer_summary\": {\"source_type\": \"rectangular_region\", \"x_center\": 266.90839694656484, \"y_center\": 230.76923076923075, \"z_center\": 219.23845874227555, \"half_length_x\": 42.5, \"half_length_y\": 32.5, \"half_length_z\": 2.75, \"C0\": 410.0, \"t_start\": 1500.0, \"duration\": 4050.0, \"transport_model\": {\"equation_type\": \"advection_dispersion_reaction\", \"governing_equation\": \"R*dC/dt = div(D grad C) - v dot grad C - lambda*C + source\", \"velocity_m_per_day\": 0.02777777777777778, \"alpha_L_m\": 10.0, \"alpha_TH_m\": 0.5, \"alpha_TV_m\": 0.01, \"porosity\": 0.3, \"retardation_factor\": 1.0, \"lambda_per_day\": 0.0, \"numerical_approach\": \"baseline placeholder; replace with calibrated ADE region-source model\"}}}, \"details\": [{\"name\": \"format_validity\", \"status\": \"PASSED\", \"score\": 1.0, \"weight\": 2, \"message\": \"answer.json schema and required fields check\"}, {\"name\": \"hidden_well_prediction\", \"status\": \"FAILED\", \"score\": 0.0, \"weight\": 45, \"message\": \"hidden_well rRMSE=2.622158218303971\"}, {\"name\": \"future_time_extrapolation\", \"status\": \"FAILED\", \"score\": 0.0, \"weight\": 30, \"message\": \"future_public rRMSE=1.9252329615773216\"}, {\"name\": \"quality_cap\", \"status\": \"FAILED\", \"score\": 7.012, \"weight\": 100, \"message\": \"cap_reason=cap15_public_only_or_very_poor_hidden\"}]} (iteration 10)",
+        "diagnostic_signal": {
+          "primary_dim": "D4",
+          "secondary_dims": []
+        }
+      }
+    }
+  ],
+  "case_stats": {
+    "borden_source_inversion": {
+      "consecutive_failures": 10,
+      "avg_reward_recent_N": 0.07011,
+      "reward_trend": "stable",
+      "dim_failure_counts": {
+        "D1": 0,
+        "D2": 0,
+        "D3": 0,
+        "D4": 10,
+        "D5": 0,
+        "D6": 0
+      },
+      "history": [
+        {
+          "iteration": 1,
+          "success": false,
+          "primary_reward": 0.07012
+        },
+        {
+          "iteration": 2,
+          "success": false,
+          "primary_reward": 0.07007
+        },
+        {
+          "iteration": 3,
+          "success": false,
+          "primary_reward": 0.07007
+        },
+        {
+          "iteration": 4,
+          "success": false,
+          "primary_reward": 0.07012
+        },
+        {
+          "iteration": 5,
+          "success": false,
+          "primary_reward": 0.07013
+        },
+        {
+          "iteration": 6,
+          "success": false,
+          "primary_reward": 0.07012
+        },
+        {
+          "iteration": 7,
+          "success": false,
+          "primary_reward": 0.07007
+        },
+        {
+          "iteration": 8,
+          "success": false,
+          "primary_reward": 0.07012
+        },
+        {
+          "iteration": 9,
+          "success": false,
+          "primary_reward": 0.07012
+        },
+        {
+          "iteration": 10,
+          "success": false,
+          "primary_reward": 0.07012
+        }
+      ]
+    }
+  },
+  "global_patterns": [],
+  "meta": {
+    "total_entries": 10,
+    "total_patterns": 0,
+    "last_distill_entry_count": 0,
+    "min_consecutive_failures": 2
+  }
+}

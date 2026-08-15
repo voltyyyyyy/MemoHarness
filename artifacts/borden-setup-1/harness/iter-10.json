@@ -1,0 +1,50 @@
+{
+  "iteration": 10,
+  "mean_reward": 0.0701,
+  "total_tokens": 0,
+  "cases_run": 1,
+  "cases_succeeded": 0,
+  "perfect_success_count": 0,
+  "config": {
+    "D1": {
+      "structured_instruction": true,
+      "compression": "light",
+      "strategy": "Extract verifier contract: required files/paths, exact output format/order, numeric bounds, stdout/text predicates."
+    },
+    "D2": {
+      "tool_access": "bash",
+      "retrieval_mode": "repo_local",
+      "top_k": 4,
+      "tool_protocol": "native",
+      "strategy": "First response = tool call. Before first edit: inspect solution file, one failing clue, one minimal reproducer. Bounded reads (\u2264200 lines). FORCE hidden metric check after public pass (see D4)."
+    },
+    "D3": {
+      "temperature": 0.0,
+      "max_tokens": 2048,
+      "top_p": 1.0,
+      "candidate_count": 1,
+      "codex_model": "gpt-5.4",
+      "reasoning_effort": "high",
+      "reasoning_summary": "none"
+    },
+    "D4": {
+      "workflow": "agentic_loop",
+      "stop_rule": "repo_checks_pass",
+      "strategy": "Contract\u2192reproduce\u2192edit\u2192proof. Capture exact failing signature. If signature repeats 2x \u2192 pivot hypothesis. Repeated runtime signatures \u2192 freeze logic, patch runner/entrypoint/args/env first, require smoke exit 0. MANDATORY: after public pass, verify hidden_well_rRMSE < 1.0 AND future_public_rRMSE < 1.0. If violated \u2192 simplify model/reduce params."
+    },
+    "D5": {
+      "memory_policy": "summary_buffer",
+      "history_keep": 6,
+      "strategy": "Keep recurring verifier signatures + 1 proven guardrail per failure class. Drop duplicates, stale speculation, disproved hypotheses after 2 unchanged signatures."
+    },
+    "D6": {
+      "postprocess": "final_message",
+      "validator": "repo_checks",
+      "fallback": "last_observation",
+      "strategy": "After each output-affecting edit: run exact failing command, assert outputs with test -s, run one predicate-level probe tied to failing assertion. Block completion if any check fails."
+    }
+  },
+  "controller_canary_enabled": false,
+  "controller_canary_task_count": 0,
+  "controller_selection_note": "selected controller update (canary disabled)"
+}

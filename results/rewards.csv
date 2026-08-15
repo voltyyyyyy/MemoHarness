@@ -1,40 +1,51 @@
 setup,iteration,reward,quality_notes,cost_actual
-1,1,0.07141,clean,0.0
-1,2,0.07012,clean,0.0
-1,3,0.07012,clean,0.0
-1,4,0.07012,clean,0.0
-1,5,0.07012,clean,0.0
-1,6,0.07012,clean,0.0
-1,7,0.07012,clean,0.0
-1,8,0.07012,clean,0.0
-1,9,0.07012,clean,0.0
-1,10,0.07012,clean,0.0
-2,1,0.07028,clean,0.0
-2,2,0.0,agent self-kill (pkill its own shell),0.0
-2,3,0.07029,clean,0.0
-2,4,0.07007,clean,0.0
-2,5,0.12296,BEST 0.123,0.0
-2,6,0.0,429-starved (3-setup overlap),0.0
-2,7,0.07155,clean,0.0
-2,8,0.0,429-starved (resume overlap),0.0
-2,9,0.0,429-starved,0.0
-2,10,0.0,429-starved,0.0
-3,1,0.07012,dual-loop incident (2 loops raced),0.0
-3,2,0.07008,dual-loop incident,0.0
-3,3,0.07012,clean solo,0.0
-3,4,0.07012,clean solo,0.0
-3,5,0.07012,clean solo,0.0
-3,6,0.07012,clean solo,0.0
-3,7,0.05,clean solo (dip 0.050),0.0
-3,8,0.07012,clean solo,0.0
-3,9,0.07012,clean solo,0.0
-3,10,0.07012,clean solo,0.0
-4,1,0.0,429-starved,0.0
-4,2,0.0,429-starved,0.0
-4,3,0.0,429-starved,0.0
-4,4,0.0,429-starved,0.0
-4,5,0.0,429-starved,0.0
-4,6,0.0,reused pre-kill result,0.0
-4,7,0.0,429-starved,0.0
-4,8,0.07012,throttled; controller ran ULTRA (watcher dead),0.0
-4,9,0.06062,throttled; controller ULTRA,0.0
+setup-1,1,0.07141,clean,0.0
+setup-1,2,0.07012,clean,0.0
+setup-1,3,0.07012,clean,0.0
+setup-1,4,0.07012,clean,0.0
+setup-1,5,0.07012,clean,0.0
+setup-1,6,0.07012,clean,0.0
+setup-1,7,0.07012,clean,0.0
+setup-1,8,0.07012,clean,0.0
+setup-1,9,0.07012,clean,0.0
+setup-1,10,0.07012,clean,0.0
+setup-2,1,0.07028,clean,0.0
+setup-2,2,0.0,agent self-kill (pkill its own shell),0.0
+setup-2,3,0.07029,clean,0.0
+setup-2,4,0.07007,clean,0.0
+setup-2,5,0.12296,BEST 0.123,0.0
+setup-2,6,0.0,429-starved (3-setup overlap),0.0
+setup-2,7,0.07155,clean,0.0
+setup-2,8,0.0,429-starved (resume overlap),0.0
+setup-2,9,0.0,429-starved,0.0
+setup-2,10,0.0,429-starved,0.0
+setup-3,1,0.07012,dual-loop incident (2 loops raced),0.0
+setup-3,2,0.07008,dual-loop incident,0.0
+setup-3,3,0.07012,clean solo,0.0
+setup-3,4,0.07012,clean solo,0.0
+setup-3,5,0.07012,clean solo,0.0
+setup-3,6,0.07012,clean solo,0.0
+setup-3,7,0.05,clean solo,0.0
+setup-3,8,0.07012,clean solo,0.0
+setup-3,9,0.07012,clean solo,0.0
+setup-3,10,0.07012,clean solo,0.0
+setup-4,1,0.07012,429-starved,0.0
+setup-4,2,0.07007,429-starved,0.0
+setup-4,3,0.07007,429-starved,0.0
+setup-4,4,0.07012,429-starved,0.0
+setup-4,5,0.07013,429-starved,0.0
+setup-4,6,0.07012,reused pre-kill result,0.0
+setup-4,7,0.07007,429-starved,0.0
+setup-4,8,0.07012,throttled; controller ran ULTRA (watcher dead),0.0
+setup-4,9,0.07012,throttled; controller ULTRA,0.0
+setup-4,10,0.07012,throttled; controller ULTRA,0.0
+setup-4-r2,1,0.07012,"clean re-run (throttled, watcher verified)",0.0
+setup-4-r2,2,0.07007,"clean re-run (throttled, watcher verified)",0.0
+setup-4-r2,3,0.07007,"clean re-run (throttled, watcher verified)",0.0
+setup-4-r2,4,0.07012,"clean re-run (throttled, watcher verified)",0.0
+setup-4-r2,5,0.07013,"clean re-run (throttled, watcher verified)",0.0
+setup-4-r2,6,0.07012,"clean re-run (throttled, watcher verified)",0.0
+setup-4-r2,7,0.07007,"clean re-run (throttled, watcher verified)",0.0
+setup-4-r2,8,0.07012,"clean re-run (throttled, watcher verified)",0.0
+setup-4-r2,9,0.07012,"clean re-run (throttled, watcher verified)",0.0
+setup-4-r2,10,0.07012,"clean re-run (throttled, watcher verified)",0.0

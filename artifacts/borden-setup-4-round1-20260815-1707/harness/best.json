@@ -1,0 +1,53 @@
+{
+  "selected_modes": [
+    "mean_reward"
+  ],
+  "primary_mode": "mean_reward",
+  "best_iteration": 8,
+  "mean_reward": 0.07012,
+  "best_by_mode": {
+    "mean_reward": {
+      "mode": "mean_reward",
+      "iteration": 8,
+      "metric_name": "mean_reward",
+      "metric_value": 0.07012,
+      "tokens": 0
+    }
+  },
+  "all_iter_rewards": {
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0,
+    "5": 0.0,
+    "6": 0.0,
+    "7": 0.0,
+    "8": 0.07012,
+    "9": 0.06062,
+    "10": 0.0
+  },
+  "all_iter_perfect_success_counts": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0
+  },
+  "all_iter_total_tokens": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0
+  }
+}

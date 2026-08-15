@@ -1,0 +1,27 @@
+--agent-import-path is deprecated; use --agent instead.
+  1/1 Mean: 0.070 ---------------------------------------- 0:32:17 0:00:00
+adhoc • memoharness-codex • nemotron-3-ultra-550b-a55b
+┌────────┬────────────┬───────┐
+│ Trials │ Exceptions │  Mean │
+├────────┼────────────┼───────┤
+│      1 │          1 │ 0.070 │
+└────────┴────────────┴───────┘
+
+┌─────────┬───────┐
+│ Reward  │ Count │
+├─────────┼───────┤
+│ 0.07012 │     1 │
+└─────────┴───────┘
+
+┌───────────────────┬───────┐
+│ Exception         │ Count │
+├───────────────────┼───────┤
+│ AgentTimeoutError │     1 │
+└───────────────────┴───────┘
+
+Job Info
+Total runtime: 32m 17s
+Results written to jobs\borden-setup-1\iter-10\result.json
+Inspect results by running `harbor view jobs\borden-setup-1`
+Share results by running `harbor upload jobs\borden-setup-1\iter-10`
+

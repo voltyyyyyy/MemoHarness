@@ -1,0 +1,104 @@
+OpenAI Codex v0.147.0
+--------
+workdir: /mnt/c/Users/Mingchen/MemoHarness
+model: nvidia/nemotron-3-ultra-550b-a55b
+provider: memoharness_nvidia
+approval: never
+sandbox: danger-full-access
+reasoning effort: none
+reasoning summaries: none
+session id: 01a00393-9083-74b3-8bce-56d06a9561b2
+--------
+user
+You are Codex acting as the MemoHarness controller from the local workspace.
+
+            ## Project Brief
+MemoHarness is optimizing a Harbor Codex harness bundle instead of a free-form
+Python HarnessImpl. Harbor still runs the official Codex agent, but this bundle
+controls the iterated MemoHarness policy through:
+- AGENTS.override.md: primary task-scaffolding and execution rules
+- .memoharness/playbook.md: stable repo-level playbook
+- .memoharness/memory.md: rolling distilled memory
+- policy.json: structured D1-D6 summary plus Codex runtime hints
+
+            ## Retry Context
+- attempt: 1/3
+- workspace_root: /mnt/c/Users/Mingchen/MemoHarness
+- dataset: borden@local
+- bank_path: /mnt/c/Users/Mingchen/MemoHarness/artifacts/borden-setup-3/bank.pkl
+- artifact_run_dir: /mnt/c/Users/Mingchen/MemoHarness/artifacts/borden-setup-3
+
+            ## Last Failure
+            Codex command failed with exit code 1. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-3\controller\call-001.output.log
+Key error lines:
+100k tokens per case on livecodebench and will exceed the TPM cap in one turn. If you
+"strategy": "First response includes a real tool call. Before first edit: inspect likely solution file, inspect one failing verifier/test clue, run one minimal reproducer. Keep reads path-scoped and <=200 lines."
+"strategy": "Contract->reproduce->edit->proof. Capture exact failing signature first. If one signature repeats twice, pivot hypothesis class. For repeated process/runtime signatures, freeze logic edits and patch runner/entrypoint/args/env/build-target first, then require one bounded smoke exit 0 before returning to ...
+"strategy": "Keep memory to recurring verifier signatures plus one proven guardrail per failure class. Drop duplicates, stale speculation, and disproved hypotheses after two unchanged signatures."
+"strategy": "After each output-affecting edit and before final response, run the exact failing producer/test command, assert required output
+...[truncated 694 chars]
+
+            Reload the current workspace state from disk before editing again. Do not start from
+            scratch if the target files already contain useful partial fixes.
+
+            ## Per-Turn Command Scope (Hard Limits)
+Your backing model has a 40,000 tokens-per-minute cap. A single tool output that
+streams a large file overflows the next request and crashes this controller run.
+Treat these as hard constraints for every shell turn:
+- Cap any single `sed -n '1,Np'`, `head -n N`, `tail -n N`, or `cat` at N <= 200 lines.
+  For larger regions, split across multiple turns using narrow line ranges.
+- Restrict `find`, `rg`, `grep -r` to one shard or one task directory per command.
+  Never root a recursive search at the full `jobs/`, `artifacts/`, or repository tree
+  in a single turn. Always pass `--max-count`, a file glob, or `| head -n 50` to bound
+  the match volume.
+- Never run wildcard repository-wide searches such as `rg -n "<term>" -g '*'`.
+  Always provide a concrete scoped path for `rg`/`grep` (single task, single shard,
+  or one explicit file).
+- Do NOT `cat` session logs, `run.log`, `transcript.jsonl`, or any raw per-case output
+  under `jobs/<run>/iter-*/` or `artifacts/<run>/`. Individual session files can exceed
+  100k tokens per case on livecodebench and will exceed the TPM cap in one turn. If you
+  must open one, pre-filter with `grep -n <keyword>` and then read a narrow line window
+  with `sed -n 'A,Bp'`.
+- Do NOT read aggregated `console.log` files (for example `jobs/<run>/console.log`).
+  If log evidence is required, inspect at most one specific task directory and only use
+  bounded probes (`grep -n -m 20` plus one narrow `sed -n 'A,Bp'` window).
+- Do NOT open prior `controller/call-*.output.log` or `controller/call-*.prompt.txt`
+  end-to-end. If needed, use `grep -n -m 20` and at most one narrow `sed -n 'A,Bp'`
+  window.
+- Never chain unrelated reads with `&&` or `;` in the same command. One scoped read
+  per turn so the model budget is predictable.
+- To aggregate across shards, iterate one shard per turn, or write a small summary
+  to a workspace temp file and read only the summary back in a later turn.
+Target well under 5,000 tokens of tool output per turn; if a read returns more, stop
+and narrow the query instead of accepting the overflow.
+
+            ## Current Live State
+Treat the target files already on disk as the source of truth for this retry/edit cycle.
+Inspect them directly before editing. Inline full-file previews are intentionally omitted
+here to keep the controller prompt concise.
+
+            ## Live Harness Bundle Files
+Modify only these Codex harness bundle files:
+- /mnt/c/Users/Mingchen/MemoHarness/setups/setup-3/harness_codex/AGENTS.override.md
+- /mnt/c/Users/Mingchen/MemoHarness/setups/setup-3/harness_codex/policy.json
+- /mnt/c/Users/Mingchen/MemoHarness/setups/setup-3/harness_codex/.memoharness/memory.md
+- /mnt/c/Users/Mingchen/MemoHarness/setups/setup-3/harness_codex/.memoharness/playbook.md
+
+Do not edit any other repository files.
+Keep policy.json synchronized with the prompt and memory files you leave behind.
+
+            ## Required Finish State
+Run a publish gate before finishing. At minimum:
+- verify `policy.json` is valid JSON
+- verify it contains a top-level `config` object with D1-D6 entries
+- verify AGENTS.override.md exists and points Codex at the local playbook/memory files
+- verify `.memoharness/memory.md` and `.memoharness/playbook.md` exist
+- keep the bundle concise, specific, and grounded in the current iteration evidence
+
+Do not stop at analysis. If a check fails, repair the bundle files and rerun the checks.
+
+Print a short final status when you are done. Do not wrap your answer in <python> or
+<config> tags in this mode because the controller will reload the bundle from disk.
+warning: Model metadata for `nvidia/nemotron-3-ultra-550b-a55b` not found. Defaulting to fallback metadata; this can degrade performance and cause issues.
+tokens used
+0

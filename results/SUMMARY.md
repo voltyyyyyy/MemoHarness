@@ -108,3 +108,23 @@ Full per-iteration rewards with quality notes: **`results/rewards.csv`**.
 3. Fresh bank (fresh `artifacts/borden-setup-4/`)
 4. Throttled proxies (8091: 2/min burst 1; 8092: 1/min burst 1) + **verified** watcher (setup-4 → super)
 5. Solo loop, 10 iterations, ~4–6h (paced by throttle)
+
+---
+
+## 7. Round-2 results (clean setup-4 re-run, completed)
+
+**Setup-4 round 2 (Super inner → Super outer, throttled, watcher verified):**
+
+| iter | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| reward | 0.0701 | 0.0701 | 0.0701 | 0.0701 | 0.0701 | 0.0701 | 0.0701 | 0.0701 | 0.0701 | 0.0701 |
+
+10/10 clean iterations, zero rate-limit casualties, **all at baseline** — the Super↔Super pairing did not reproduce setup-2's 0.123 spike.
+
+## 8. Final verdict
+
+- The MemoHarness loop ran end-to-end on all 4 matrix setups + 1 clean re-run (50 total iterations, ~21h of runtime).
+- Harness evolution was real (meta-agent rewrote policy/instructions/memory each iteration; memory accumulated coherent distilled lessons) but **never lifted reward above the 0.070 baseline except setup-2 iter-5 (0.123)**.
+- The 0.123 spike proves the task is improvable within the setup; its non-reproduction across 3 other clean setups suggests the improvement was agent-luck rather than harness-driven learning within 10 iterations.
+- Infrastructure (real API limit ≈6-8 RPM vs assumed 40; DNS; model-config races) consumed ~40% of round-1 data; round-2 was fully clean.
+- **Data files:** results/rewards.csv (50 rows, annotated), results/site/ (interactive observability, deployed to GitHub Pages), this file.

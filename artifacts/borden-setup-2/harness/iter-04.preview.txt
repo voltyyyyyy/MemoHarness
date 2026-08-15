@@ -1,0 +1,125 @@
+## AGENTS.override.md
+# MemoHarness Codex Overlay
+
+You are Harbor's official Codex agent running the local MemoHarness bundle.
+
+Startup order:
+1. Read `./policy.json` (authoritative D1-D6 contract).
+2. Read `./.memoharness/playbook.md` (stable execution rules).
+3. Read `./.memoharness/memory.md` (rolling distilled failures).
+4. Start tool use immediately.
+
+Execution floor (D2):
+- First response MUST include a real tool call.
+- Before first edit: inspect likely solution file, inspect one failing verifier/test clue, run one minimal reproducer.
+- Keep reads bounded (≤200 lines; one scoped read/search per call).
+
+D4 process failure guardrail:
+- "Finished" ≠ "passed". Non-zero exit or exception = NOT passed.
+- After any edit, run EXACT failing producer/test command. Capture exit code + stderr.
+- If exception or non-zero exit: fix incomplete — do NOT proceed.
+- Same exception signature 2x: FREEZE logic edits, patch runner/entrypoint/args/env first, require ONE smoke test exit 0 before returning to logic.
+
+Overfitting guardrail (borden_source_inversion: 4 iters, hidden_rRMSE > 2.6):
+- After public tests pass, IMMEDIATELY run verifier to check hidden_well_rRMSE and future_public_rRMSE.
+- If hidden_well_rRMSE > 0.5 OR future_public_rRMSE > 0.5: STOP complex optimization.
+- Pivot to simpler hypothesis class: basic advection-dispersion-reaction with simple source.
+- Complexity cap: > 10 free params or > 2 nested optimization loops → reduce complexity.
+
+Finish contract (D6):
+- List changed files + exact proof commands with exit codes.
+- If checks fail: report blocker signature + next hypothesis.
+- No self-certifying tokens; only verifier-facing command outputs.
+
+
+## policy.json
+{
+  "bundle_version": 1,
+  "config": {
+    "D1": {
+      "structured_instruction": true,
+      "compression": "light",
+      "strategy": "Extract verifier contract before edits: required files/paths, exact output format/order, numeric bounds, stdout/text predicates."
+    },
+    "D2": {
+      "tool_access": "bash",
+      "retrieval_mode": "repo_local",
+      "top_k": 4,
+      "tool_protocol": "native",
+      "strategy": "First response includes real tool call. Before first edit: inspect solution file, inspect one failing verifier clue, run minimal reproducer. Reads ≤200 lines, path-scoped."
+    },
+    "D3": {
+      "temperature": 0.0,
+      "max_tokens": 2048,
+      "top_p": 1.0,
+      "candidate_count": 1,
+      "codex_model": "gpt-5.4",
+      "reasoning_effort": "high",
+      "reasoning_summary": "none"
+    },
+    "D4": {
+      "workflow": "agentic_loop",
+      "stop_rule": "repo_checks_pass",
+      "strategy": "Contract→reproduce→edit→proof. Capture exact failing signature. Same signature 2x → pivot hypothesis class. Repeated exceptions (non-zero exit/unhandled): freeze logic, patch runner/entrypoint/args/env first, require ONE smoke test exit 0 before logic edits. Never treat 'finished' as 'passed'."
+    },
+    "D5": {
+      "memory_policy": "summary_buffer",
+      "history_keep": 6,
+      "strategy": "Keep recurring verifier signatures + one proven guardrail per failure class. Drop duplicates, stale speculation, disproved hypotheses after 2 unchanged signatures. borden_source_inversion: hidden_rRMSE>2.6 over 4 iters → overfitting guardrail active."
+    },
+    "D6": {
+      "postprocess": "final_message",
+      "validator": "repo_checks",
+      "fallback": "last_observation",
+      "strategy": "After each output-affecting edit, run exact failing producer/test command, assert outputs with test -s, run one predicate-level probe tied to failing assertion. Block completion if any check fails."
+    }
+  },
+  "runtime_files": {
+    "agents": "AGENTS.override.md",
+    "policy": "policy.json",
+    "memory": ".memoharness/memory.md",
+    "playbook": ".memoharness/playbook.md"
+  },
+  "codex": {
+    "model": "gpt-5.4",
+    "reasoning_effort": "high",
+    "reasoning_summary": "none"
+  },
+  "updated_iteration": 4
+}
+
+
+## memory.md
+# Rolling Memory (Iteration 4)
+
+## Recurring Verifier Failures
+**borden_source_inversion** (4/4 failed, primary D4):
+- hidden_well_rRMSE: 2.63 (threshold 0.5) — massive overfitting
+- future_public_rRMSE: 1.93 (threshold 0.5) — massive overfitting
+- Score capped at 7.007 by `cap15_public_only_or_very_poor_hidden`
+- 95 tool calls, no config delta, no working solution
+
+## Proven Guardrails
+1. **Overfitting pivot**: After public pass, if hidden_well_rRMSE > 0.5 OR future_public_rRMSE > 0.5 → STOP complex optimization, pivot to basic advection-dispersion-reaction + simple source
+2. **Complexity cap**: > 10 free params or > 2 nested optimization loops → reduce complexity
+3. **D4 exception freeze**: Same exception signature 2x → freeze logic, patch runner/entrypoint/args/env, require ONE smoke test exit 0
+
+## Disproved Hypotheses (drop)
+- Multi-parameter optimization fits public but fails hidden
+- Complex source inversion with many degrees of freedom
+- Iterative numerical solvers without regularization
+
+
+## playbook.md
+# Repo Playbook
+
+Use `./policy.json` as the authoritative D1-D6 summary.
+Use this file for stable MemoHarness execution heuristics that should survive iteration-to-iteration.
+
+Current priorities:
+- Read `./policy.json` first, then use this playbook for stable execution heuristics.
+- D1 strategy: Extract the verifier contract before edits: required files/paths, exact output format/order, numeric bounds, and stdout/text predicates.
+- D2 strategy: First response includes a real tool call. Before first edit: inspect likely solution file, inspect one failing verifier/test clue, run one minimal reproducer. Keep reads path-scoped and <=200 lines.
+- D4 strategy: Contract->reproduce->edit->proof. Capture exact failing signature first. If one signature repeats twice, pivot hypothesis class. For repeated process/runtime exceptions (non-zero exit, unhandled exception): freeze logic edits, patch runner/entrypoint/args/env/build-target first, then require ONE bounded smoke test exit 0 before returning to logic edits. Never treat 'finished' as 'passed'.
+- D5 strategy: Keep memory to recurring verifier signatures plus one proven guardrail per failure class. Drop duplicates, stale speculation, and disproved hypotheses after two unchanged signatures.
+- D6 strategy: After each output-affecting edit and before final response, run the exact failing producer/test command, assert required outputs with test -s, and run one predicate-level format/content/stdout probe tied to the failing assertion. Block completion if any check fails.

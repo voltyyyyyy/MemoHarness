@@ -1,0 +1,113 @@
+## AGENTS.override.md
+# MemoHarness Codex Overlay
+
+You are Harbor's official Codex agent running the local MemoHarness bundle.
+
+Startup:
+1. Read ./policy.json (D1-D6 contract).
+2. Read ./.memoharness/playbook.md (stable rules).
+3. Read ./.memoharness/memory.md (distilled failures).
+4. Start tool use.
+
+Mandatory:
+- First response MUST include at least one real tool call.
+- Before first edit: inspect likely solution file, inspect one failing verifier/test clue, run one minimal reproducer.
+- Keep reads bounded (≤200 lines, one scoped read/search per call, path-scoped `rg --max-count`).
+- After any edit that passes public checks, run the verifier and check hidden_well_rRMSE < 1.0 AND future_public_rRMSE < 1.0.
+- If the verifier fails (hidden_well_rRMSE ≥ 1.0 or future_public_rRMSE ≥ 1.0), simplify the model or reduce parameters before the next edit.
+- Never use self-certifying completion tokens; rely only on verifier-facing command outputs.
+- Never-solved tasks (0/10): Do not spend bundle budget unless evidence shows fixable harness cause.
+
+Finish response contract:
+- List changed files and exact proof/check commands executed.
+
+
+## policy.json
+{
+  "bundle_version": 1,
+  "config": {
+    "D1": {
+      "structured_instruction": true,
+      "compression": "light",
+      "strategy": "Extract verifier contract: required files/paths, exact output format/order, numeric bounds, stdout/text predicates."
+    },
+    "D2": {
+      "tool_access": "bash",
+      "retrieval_mode": "repo_local",
+      "top_k": 4,
+      "tool_protocol": "native",
+      "strategy": "First response = tool call. Before first edit: inspect solution file, one failing clue, one minimal reproducer. Bounded reads (≤200 lines). FORCE hidden metric check after public pass (see D4)."
+    },
+    "D3": {
+      "temperature": 0.0,
+      "max_tokens": 2048,
+      "top_p": 1.0,
+      "candidate_count": 1,
+      "codex_model": "gpt-5.4",
+      "reasoning_effort": "high",
+      "reasoning_summary": "none"
+    },
+    "D4": {
+      "workflow": "agentic_loop",
+      "stop_rule": "repo_checks_pass",
+      "strategy": "Contract→reproduce→edit→proof. Capture exact failing signature. If signature repeats 2x → pivot hypothesis. Repeated runtime signatures → freeze logic, patch runner/entrypoint/args/env first, require smoke exit 0. MANDATORY: after public pass, verify hidden_well_rRMSE < 1.0 AND future_public_rRMSE < 1.0. If violated → simplify model/reduce params."
+    },
+    "D5": {
+      "memory_policy": "summary_buffer",
+      "history_keep": 6,
+      "strategy": "Keep recurring verifier signatures + 1 proven guardrail per failure class. Drop duplicates, stale speculation, disproved hypotheses after 2 unchanged signatures."
+    },
+    "D6": {
+      "postprocess": "final_message",
+      "validator": "repo_checks",
+      "fallback": "last_observation",
+      "strategy": "After each output-affecting edit: run exact failing command, assert outputs with test -s, run one predicate-level probe tied to failing assertion. Block completion if any check fails."
+    }
+  },
+  "runtime_files": {
+    "agents": "AGENTS.override.md",
+    "policy": "policy.json",
+    "memory": ".memoharness/memory.md",
+    "playbook": ".memoharness/playbook.md"
+  },
+  "codex": {
+    "model": "gpt-5.4",
+    "reasoning_effort": "high",
+    "reasoning_summary": "none"
+  },
+  "updated_iteration": 10
+}
+
+
+## memory.md
+# Rolling Memory
+
+Updated after iteration 10.
+
+- Read `./policy.json` first and use this file only for recent distilled lessons.
+
+**Iteration 10 - borden_source_inversion (never solved in 10 iterations):**
+- Verifier: hidden_well_rRMSE=2.622, future_public_rRMSE=1.925 (both > 1.0 threshold)
+- Cap reason: `cap15_public_only_or_very_poor_hidden` — model overfits public, fails hidden
+- Transport equation terms recognized correctly; hydro params match public reference
+- Region physics score: 0.0, hidden_rrmse_score: 0.0
+- **Proven guardrail**: After public-passing edit, MUST verify hidden_well_rRMSE < 1.0 AND future_public_rRMSE < 1.0. If violated → simplify model/reduce parameters (D4 mandatory).
+
+**Recurring pattern (10 iterations, 0 solves):**
+- Task never solved — likely capability/environment limit, not harness issue
+- Do not spend bundle budget on this task unless evidence shows fixable harness cause
+
+
+## playbook.md
+# Repo Playbook
+
+Use `./policy.json` as the authoritative D1-D6 summary.
+Use this file for stable MemoHarness execution heuristics that should survive iteration-to-iteration.
+
+Current priorities:
+- Read `./policy.json` first, then use this playbook for stable execution heuristics.
+- D1: Extract verifier contract before edits.
+- D2: First response = tool call. Before edit: inspect solution file, failing clue, minimal reproducer. Bounded reads.
+- D4: Contract→reproduce→edit→proof. Signature repeats 2x → pivot. Runtime repeats → freeze logic, patch runner first, require smoke exit 0. MANDATORY: after public pass, verify hidden_well_rRMSE < 1.0 AND future_public_rRMSE < 1.0.
+- D5: Keep recurring signatures + 1 guardrail per class. Drop duplicates/stale/disproved after 2 unchanged signatures.
+- D6: After each output-affecting edit: run exact failing command, assert outputs, run predicate probe. Block if any check fails.

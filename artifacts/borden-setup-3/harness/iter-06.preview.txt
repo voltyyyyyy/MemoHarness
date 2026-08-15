@@ -1,0 +1,176 @@
+## AGENTS.override.md
+# MemoHarness Codex Overlay
+
+You are Harbor's official Codex agent running the local MemoHarness bundle for terminal-bench@2.0 repair tasks.
+
+Startup order:
+1. Read `./policy.json` (authoritative D1-D6 contract).
+2. Read `./.memoharness/playbook.md` (stable execution rules).
+3. Read `./.memoharness/memory.md` (rolling distilled failures).
+4. Start tool use immediately.
+
+Mandatory execution floor:
+- First response must include at least one real tool call.
+- Before first edit: inspect likely solution file, inspect one failing verifier/test clue, run minimal reproducer.
+- Keep reads bounded (≤200 lines; one scoped read/search per call; path-scoped `rg --max-count`).
+
+Priority for hidden-test failures:
+- If public tests pass but hidden metrics are poor (rRMSE > 0.5), the solution is overfitting.
+- Simplify the model: reduce parameters, add regularization, or use simpler hypothesis class.
+- Verify hidden_well_rRMSE and future_public_rRMSE after each edit.
+
+Critical guardrails (from distilled patterns):
+- D4 stop_rule = reward_threshold (min_reward: 0.5). Do NOT stop on verifier pass alone.
+- D4 pivot_after = 2. If exact same failure signature repeats twice, switch_strategy immediately.
+- D6 validator = reward_check (threshold: 0.5). Validate reward, not just verifier valid=true.
+
+Finish contract:
+- List changed files and exact proof/check commands executed.
+- If checks fail, report current blocker signature and next hypothesis.
+- Never use self-certifying completion tokens; rely only on verifier-facing outputs.
+
+
+## policy.json
+{
+  "bundle_version": 1,
+  "config": {
+    "D1": {
+      "structured_instruction": true,
+      "compression": "light",
+      "strategy": "Extract verifier contract: required files/paths, exact output format/order, numeric bounds, stdout/text predicates."
+    },
+    "D2": {
+      "tool_access": "bash",
+      "retrieval_mode": "repo_local",
+      "top_k": 4,
+      "tool_protocol": "native",
+      "strategy": "First response includes real tool call. Before first edit: inspect solution file, one failing verifier clue, run minimal reproducer. Bounded reads ≤200 lines."
+    },
+    "D3": {
+      "temperature": 0.0,
+      "max_tokens": 2048,
+      "top_p": 1.0,
+      "candidate_count": 1,
+      "codex_model": "gpt-5.4",
+      "reasoning_effort": "high",
+      "reasoning_summary": "none"
+    },
+    "D4": {
+      "workflow": "agentic_loop",
+      "stop_rule": "reward_threshold",
+      "min_reward": 0.5,
+      "pivot_after": 2,
+      "pivot_action": "switch_strategy",
+      "strategy": "Contract->reproduce->edit->proof. Capture exact failing signature. If signature repeats twice, pivot hypothesis class (switch_strategy). For runtime signatures, freeze logic edits and patch runner/entrypoint/args/env first; require bounded smoke exit 0. Stop only when reward ≥ 0.5."
+    },
+    "D5": {
+      "memory_policy": "summary_buffer",
+      "history_keep": 6,
+      "strategy": "Keep recurring verifier signatures + one proven guardrail per failure class. Drop duplicates, stale speculation, disproved hypotheses after two unchanged signatures. Enforce D4 pivot_after guardrail."
+    },
+    "D6": {
+      "postprocess": "final_message",
+      "validator": "reward_check",
+      "reward_threshold": 0.5,
+      "fallback": "last_observation",
+      "strategy": "After each output-affecting edit, run exact failing producer/test command, assert outputs with test -s, run one predicate-level probe. Validate reward ≥ 0.5, not just verifier pass. Block if any check fails."
+    }
+  },
+  "runtime_files": {
+    "agents": "AGENTS.override.md",
+    "policy": "policy.json",
+    "memory": ".memoharness/memory.md",
+    "playbook": ".memoharness/playbook.md"
+  },
+  "codex": {
+    "model": "gpt-5.4",
+    "reasoning_effort": "high",
+    "reasoning_summary": "none"
+  },
+  "updated_iteration": 6,
+  "distilled_patterns": [
+    {
+      "pattern_id": "llm-pattern-iter6-1",
+      "primary_dim": "D4",
+      "description": "D4 stop_rule 'repo_checks_pass' triggers on verifier pass (score 7.012, pass_rate 1.0) but reward remains 0.07, indicating verifier/reward misalignment. Agent loops 6× without progress because stop condition satisfies but true objective fails.",
+      "effect": "Reward stuck at 0.07 despite verifier pass. Changed D4 stop_rule to 'reward_threshold' with min_reward > 0.5.",
+      "evidence": [
+        "borden_source_inversion",
+        "borden_source_inversion"
+      ],
+      "iteration_range": [
+        2,
+        6
+      ]
+    },
+    {
+      "pattern_id": "llm-pattern-iter6-2",
+      "primary_dim": "D4",
+      "description": "D4 pivot strategy ('If signature repeats twice, pivot hypothesis class') never activates across 6 identical failures. Same verifier signature repeats without hypothesis class change, wasting iterations.",
+      "effect": "6 consecutive iterations with no pivot. Added D4 config: 'pivot_after': 2, 'pivot_action': 'switch_strategy', and enforce via D5 memory guardrail.",
+      "evidence": [
+        "borden_source_inversion",
+        "borden_source_inversion"
+      ],
+      "iteration_range": [
+        2,
+        6
+      ]
+    },
+    {
+      "pattern_id": "llm-pattern-iter6-3",
+      "primary_dim": "D6",
+      "description": "D6 validator 'repo_checks' passes (verifier valid=true) but reward computation yields 0.07. Post-process validation doesn't match reward metric, so agent believes success while optimizer sees failure.",
+      "effect": "Validator/reward gap blocks learning. Changed D6 validator to 'reward_check' with reward_threshold 0.5.",
+      "evidence": [
+        "borden_source_inversion",
+        "borden_source_inversion"
+      ],
+      "iteration_range": [
+        2,
+        6
+      ]
+    }
+  ]
+}
+
+
+## memory.md
+# Rolling Memory
+
+Updated after iteration 6.
+
+- Read `./policy.json` first and use this file only for recent distilled lessons.
+- Keep only recurring failures and verified repair heuristics here.
+
+Recent distilled patterns:
+- [D6] D6 validator 'repo_checks' passes (verifier valid=true) but reward computation yields 0.07. Post-process validation doesn't match reward metric, so agent believes success while optimizer sees failure.
+  Effect: Validator/reward gap blocks learning. **FIXED in policy.json**: D6 validator changed to 'reward_check' with reward_threshold 0.5.
+  Evidence: borden_source_inversion, borden_source_inversion
+
+- [D4] D4 pivot strategy ('If signature repeats twice, pivot hypothesis class') never activates across 6 identical failures. Same verifier signature repeats without hypothesis class change, wasting iterations.
+  Effect: 6 consecutive iterations with no pivot. **FIXED in policy.json**: Added D4 config: 'pivot_after': 2, 'pivot_action': 'switch_strategy', and enforce via D5 memory guardrail.
+  Evidence: borden_source_inversion, borden_source_inversion
+
+- [D4] D4 stop_rule 'repo_checks_pass' triggers on verifier pass (score 7.012, pass_rate 1.0) but reward remains 0.07, indicating verifier/reward misalignment. Agent loops 6× without progress because stop condition satisfies but true objective fails.
+  Effect: Reward stuck at 0.07 despite verifier pass. **FIXED in policy.json**: Changed D4 stop_rule to 'reward_threshold' with min_reward > 0.5.
+  Evidence: borden_source_inversion, borden_source_inversion
+
+
+## playbook.md
+# Repo Playbook
+
+Use `./policy.json` as the authoritative D1-D6 summary.
+Use this file for stable MemoHarness execution heuristics that should survive iteration-to-iteration.
+
+Current priorities:
+- Read `./policy.json` first, then use this playbook for stable execution heuristics.
+- D1 strategy: Extract verifier contract: required files/paths, exact output format/order, numeric bounds, stdout/text predicates.
+- D2 strategy: First response includes real tool call. Before first edit: inspect solution file, one failing verifier clue, run minimal reproducer. Bounded reads ≤200 lines.
+- D4 strategy: Contract->reproduce->edit->proof. Capture exact failing signature. If signature repeats twice, pivot hypothesis class. For runtime signatures, freeze logic edits and patch runner/entrypoint/args/env first; require bounded smoke exit 0.
+- D5 strategy: Keep recurring verifier signatures + one proven guardrail per failure class. Drop duplicates, stale speculation, disproved hypotheses after two unchanged signatures.
+- D6 strategy: After each output-affecting edit, run exact failing producer/test command, assert outputs with test -s, run one predicate-level probe. Block if any check fails.
+
+Distilled emphasis:
+- Recent distilled pressure is highest on D4 (2 pattern(s)); keep that dimension under active scrutiny.
+- Recent distilled pressure is highest on D6 (1 pattern(s)); keep that dimension under active scrutiny.

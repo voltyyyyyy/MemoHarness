@@ -1,0 +1,39 @@
+{
+    "id": "55c2ee1a-f7eb-4248-8331-bdad9234ecd5",
+    "started_at": "2026-08-15T09:31:57.879848",
+    "updated_at": "2026-08-15T09:34:07.358071",
+    "finished_at": "2026-08-15T09:34:07.358071",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "memoharness-codex__nemotron-3-ultra-550b-a55b__adhoc": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 0.07012
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.07012": [
+                            "borden_source_inversion__93A9ccv"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 0,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 0,
+        "cost_usd": null
+    }
+}

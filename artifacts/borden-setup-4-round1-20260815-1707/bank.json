@@ -1,0 +1,948 @@
+{
+  "entries": [
+    {
+      "case_id": "borden_source_inversion",
+      "iteration": 1,
+      "case_features": {
+        "input_length": 0,
+        "complexity_estimate": 0.5,
+        "domain": "terminal",
+        "requires_external_knowledge": false,
+        "safety_sensitivity": 0.0,
+        "ambiguity_score": 0.0,
+        "instruction": "borden_source_inversion",
+        "cluster_id": null
+      },
+      "config": {
+        "D1": {
+          "structured_instruction": true,
+          "compression": "light",
+          "strategy": "Extract the verifier contract before edits: required files/paths, exact output format/order, numeric bounds, and stdout/text predicates."
+        },
+        "D2": {
+          "tool_access": "bash",
+          "retrieval_mode": "repo_local",
+          "top_k": 4,
+          "tool_protocol": "native",
+          "strategy": "First response includes a real tool call. Before first edit: inspect likely solution file, inspect one failing verifier/test clue, run one minimal reproducer. Keep reads path-scoped and <=200 lines."
+        },
+        "D3": {
+          "temperature": 0.0,
+          "max_tokens": 2048,
+          "top_p": 1.0,
+          "candidate_count": 1,
+          "codex_model": "gpt-5.4",
+          "reasoning_effort": "high",
+          "reasoning_summary": "none"
+        },
+        "D4": {
+          "workflow": "agentic_loop",
+          "stop_rule": "repo_checks_pass",
+          "strategy": "Contract->reproduce->edit->proof. Capture exact failing signature first. If one signature repeats twice, pivot hypothesis class. For repeated process/runtime signatures, freeze logic edits and patch runner/entrypoint/args/env/build-target first, then require one bounded smoke exit 0 before returning to logic edits."
+        },
+        "D5": {
+          "memory_policy": "summary_buffer",
+          "history_keep": 6,
+          "strategy": "Keep memory to recurring verifier signatures plus one proven guardrail per failure class. Drop duplicates, stale speculation, and disproved hypotheses after two unchanged signatures."
+        },
+        "D6": {
+          "postprocess": "final_message",
+          "validator": "repo_checks",
+          "fallback": "last_observation",
+          "strategy": "After each output-affecting edit and before final response, run the exact failing producer/test command, assert required outputs with test -s, and run one predicate-level format/content/stdout probe tied to the failing assertion. Block completion if any check fails."
+        }
+      },
+      "delta_from_prev": {
+        "D1": {
+          "structured_instruction": true,
+          "compression": "light",
+          "strategy": "Extract the verifier contract before edits: required files/paths, exact output format/order, numeric bounds, and stdout/text predicates.",
+          "_removed": [
+            "examples"
+          ]
+        },
+        "D2": {
+          "tool_access": "bash",
+          "retrieval_mode": "repo_local",
+          "top_k": 4,
+          "strategy": "First response includes a real tool call. Before first edit: inspect likely solution file, inspect one failing verifier/test clue, run one minimal reproducer. Keep reads path-scoped and <=200 lines."
+        },
+        "D3": {
+          "max_tokens": 2048,
+          "codex_model": "gpt-5.4",
+          "reasoning_effort": "high",
+          "reasoning_summary": "none"
+        },
+        "D4": {
+          "workflow": "agentic_loop",
+          "stop_rule": "repo_checks_pass",
+          "strategy": "Contract->reproduce->edit->proof. Capture exact failing signature first. If one signature repeats twice, pivot hypothesis class. For repeated process/runtime signatures, freeze logic edits and patch runner/entrypoint/args/env/build-target first, then require one bounded smoke exit 0 before returning to logic edits."
+        },
+        "D5": {
+          "memory_policy": "summary_buffer",
+          "history_keep": 6,
+          "strategy": "Keep memory to recurring verifier signatures plus one proven guardrail per failure class. Drop duplicates, stale speculation, and disproved hypotheses after two unchanged signatures."
+        },
+        "D6": {
+          "postprocess": "final_message",
+          "validator": "repo_checks",
+          "fallback": "last_observation",
+          "strategy": "After each output-affecting edit and before final response, run the exact failing producer/test command, assert required outputs with test -s, and run one predicate-level format/content/stdout probe tied to the failing assertion. Block completion if any check fails."
+        }
+      },
+      "trajectory": {
+        "num_llm_calls": 0,
+        "total_tokens": 0,
+        "latency_ms": 0,
+        "tools_invoked": [],
+        "intermediate_outputs": [],
+        "final_output": ""
+      },
+      "primary_reward": 0.0,
+      "cost_actual": 0.0,
+      "diagnosis": {
+        "success": false,
+        "analysis": "Harbor failure: shard tasks finished after observed exceptions: borden_source_inversion (iteration 1)",
+        "diagnostic_signal": {
+          "primary_dim": "D4",
+          "secondary_dims": []
+        }
+      }
+    },
+    {
+      "case_id": "borden_source_inversion",
+      "iteration": 2,
+      "case_features": {
+        "input_length": 0,
+        "complexity_estimate": 0.5,
+        "domain": "terminal",
+        "requires_external_knowledge": false,
+        "safety_sensitivity": 0.0,
+        "ambiguity_score": 0.0,
+        "instruction": "borden_source_inversion",
+        "cluster_id": null
+      },
+      "config": {
+        "D1": {
+          "structured_instruction": true,
+          "compression": "light",
+          "strategy": "Extract the verifier contract before edits: required files/paths, exact output format/order, numeric bounds, and stdout/text predicates."
+        },
+        "D2": {
+          "tool_access": "bash",
+          "retrieval_mode": "repo_local",
+          "top_k": 4,
+          "tool_protocol": "native",
+          "strategy": "First response includes a real tool call. Before first edit: inspect likely solution file, inspect one failing verifier/test clue, run one minimal reproducer. Keep reads path-scoped and <=200 lines."
+        },
+        "D3": {
+          "temperature": 0.0,
+          "max_tokens": 2048,
+          "top_p": 1.0,
+          "candidate_count": 1,
+          "codex_model": "gpt-5.4",
+          "reasoning_effort": "high",
+          "reasoning_summary": "none"
+        },
+        "D4": {
+          "workflow": "agentic_loop",
+          "stop_rule": "repo_checks_pass",
+          "strategy": "Contract->reproduce->edit->proof. Capture exact failing signature first. If one signature repeats twice, pivot hypothesis class. For repeated process/runtime signatures, freeze logic edits and patch runner/entrypoint/args/env/build-target first, then require one bounded smoke exit 0 before returning to logic edits."
+        },
+        "D5": {
+          "memory_policy": "summary_buffer",
+          "history_keep": 6,
+          "strategy": "Keep memory to recurring verifier signatures plus one proven guardrail per failure class. Drop duplicates, stale speculation, and disproved hypotheses after two unchanged signatures."
+        },
+        "D6": {
+          "postprocess": "final_message",
+          "validator": "repo_checks",
+          "fallback": "last_observation",
+          "strategy": "After each output-affecting edit and before final response, run the exact failing producer/test command, assert required outputs with test -s, and run one predicate-level format/content/stdout probe tied to the failing assertion. Block completion if any check fails."
+        }
+      },
+      "delta_from_prev": {},
+      "trajectory": {
+        "num_llm_calls": 0,
+        "total_tokens": 0,
+        "latency_ms": 0,
+        "tools_invoked": [],
+        "intermediate_outputs": [],
+        "final_output": ""
+      },
+      "primary_reward": 0.0,
+      "cost_actual": 0.0,
+      "diagnosis": {
+        "success": false,
+        "analysis": "Harbor failure: shard tasks finished after observed exceptions: borden_source_inversion (iteration 2)",
+        "diagnostic_signal": {
+          "primary_dim": "D4",
+          "secondary_dims": []
+        }
+      }
+    },
+    {
+      "case_id": "borden_source_inversion",
+      "iteration": 3,
+      "case_features": {
+        "input_length": 0,
+        "complexity_estimate": 0.5,
+        "domain": "terminal",
+        "requires_external_knowledge": false,
+        "safety_sensitivity": 0.0,
+        "ambiguity_score": 0.0,
+        "instruction": "borden_source_inversion",
+        "cluster_id": null
+      },
+      "config": {
+        "D1": {
+          "structured_instruction": true,
+          "compression": "light",
+          "strategy": "Extract the verifier contract before edits: required files/paths, exact output format/order, numeric bounds, and stdout/text predicates."
+        },
+        "D2": {
+          "tool_access": "bash",
+          "retrieval_mode": "repo_local",
+          "top_k": 4,
+          "tool_protocol": "native",
+          "strategy": "First response includes a real tool call. Before first edit: inspect likely solution file, inspect one failing verifier/test clue, run one minimal reproducer. Keep reads path-scoped and <=200 lines."
+        },
+        "D3": {
+          "temperature": 0.0,
+          "max_tokens": 2048,
+          "top_p": 1.0,
+          "candidate_count": 1,
+          "codex_model": "gpt-5.4",
+          "reasoning_effort": "high",
+          "reasoning_summary": "none"
+        },
+        "D4": {
+          "workflow": "agentic_loop",
+          "stop_rule": "repo_checks_pass",
+          "strategy": "Contract->reproduce->edit->proof. Capture exact failing signature first. If one signature repeats twice, pivot hypothesis class. For repeated process/runtime signatures, freeze logic edits and patch runner/entrypoint/args/env/build-target first, then require one bounded smoke exit 0 before returning to logic edits."
+        },
+        "D5": {
+          "memory_policy": "summary_buffer",
+          "history_keep": 6,
+          "strategy": "Keep memory to recurring verifier signatures plus one proven guardrail per failure class. Drop duplicates, stale speculation, and disproved hypotheses after two unchanged signatures."
+        },
+        "D6": {
+          "postprocess": "final_message",
+          "validator": "repo_checks",
+          "fallback": "last_observation",
+          "strategy": "After each output-affecting edit and before final response, run the exact failing producer/test command, assert required outputs with test -s, and run one predicate-level format/content/stdout probe tied to the failing assertion. Block completion if any check fails."
+        }
+      },
+      "delta_from_prev": {},
+      "trajectory": {
+        "num_llm_calls": 0,
+        "total_tokens": 0,
+        "latency_ms": 0,
+        "tools_invoked": [],
+        "intermediate_outputs": [],
+        "final_output": ""
+      },
+      "primary_reward": 0.0,
+      "cost_actual": 0.0,
+      "diagnosis": {
+        "success": false,
+        "analysis": "Harbor failure: shard tasks finished after observed exceptions: borden_source_inversion (iteration 3)",
+        "diagnostic_signal": {
+          "primary_dim": "D4",
+          "secondary_dims": []
+        }
+      }
+    },
+    {
+      "case_id": "borden_source_inversion",
+      "iteration": 4,
+      "case_features": {
+        "input_length": 0,
+        "complexity_estimate": 0.5,
+        "domain": "terminal",
+        "requires_external_knowledge": false,
+        "safety_sensitivity": 0.0,
+        "ambiguity_score": 0.0,
+        "instruction": "borden_source_inversion",
+        "cluster_id": null
+      },
+      "config": {
+        "D1": {
+          "structured_instruction": true,
+          "compression": "light",
+          "strategy": "Extract the verifier contract before edits: required files/paths, exact output format/order, numeric bounds, and stdout/text predicates."
+        },
+        "D2": {
+          "tool_access": "bash",
+          "retrieval_mode": "repo_local",
+          "top_k": 4,
+          "tool_protocol": "native",
+          "strategy": "First response includes a real tool call. Before first edit: inspect likely solution file, inspect one failing verifier/test clue, run one minimal reproducer. Keep reads path-scoped and <=200 lines."
+        },
+        "D3": {
+          "temperature": 0.0,
+          "max_tokens": 2048,
+          "top_p": 1.0,
+          "candidate_count": 1,
+          "codex_model": "gpt-5.4",
+          "reasoning_effort": "high",
+          "reasoning_summary": "none"
+        },
+        "D4": {
+          "workflow": "agentic_loop",
+          "stop_rule": "repo_checks_pass",
+          "strategy": "Contract->reproduce->edit->proof. Capture exact failing signature first. If one signature repeats twice, pivot hypothesis class. For repeated process/runtime signatures, freeze logic edits and patch runner/entrypoint/args/env/build-target first, then require one bounded smoke exit 0 before returning to logic edits."
+        },
+        "D5": {
+          "memory_policy": "summary_buffer",
+          "history_keep": 6,
+          "strategy": "Keep memory to recurring verifier signatures plus one proven guardrail per failure class. Drop duplicates, stale speculation, and disproved hypotheses after two unchanged signatures."
+        },
+        "D6": {
+          "postprocess": "final_message",
+          "validator": "repo_checks",
+          "fallback": "last_observation",
+          "strategy": "After each output-affecting edit and before final response, run the exact failing producer/test command, assert required outputs with test -s, and run one predicate-level format/content/stdout probe tied to the failing assertion. Block completion if any check fails."
+        }
+      },
+      "delta_from_prev": {},
+      "trajectory": {
+        "num_llm_calls": 0,
+        "total_tokens": 0,
+        "latency_ms": 0,
+        "tools_invoked": [],
+        "intermediate_outputs": [],
+        "final_output": ""
+      },
+      "primary_reward": 0.0,
+      "cost_actual": 0.0,
+      "diagnosis": {
+        "success": false,
+        "analysis": "Harbor failure: shard tasks finished after observed exceptions: borden_source_inversion (iteration 4)",
+        "diagnostic_signal": {
+          "primary_dim": "D4",
+          "secondary_dims": []
+        }
+      }
+    },
+    {
+      "case_id": "borden_source_inversion",
+      "iteration": 5,
+      "case_features": {
+        "input_length": 0,
+        "complexity_estimate": 0.5,
+        "domain": "terminal",
+        "requires_external_knowledge": false,
+        "safety_sensitivity": 0.0,
+        "ambiguity_score": 0.0,
+        "instruction": "borden_source_inversion",
+        "cluster_id": null
+      },
+      "config": {
+        "D1": {
+          "structured_instruction": true,
+          "compression": "light",
+          "strategy": "Extract the verifier contract before edits: required files/paths, exact output format/order, numeric bounds, and stdout/text predicates."
+        },
+        "D2": {
+          "tool_access": "bash",
+          "retrieval_mode": "repo_local",
+          "top_k": 4,
+          "tool_protocol": "native",
+          "strategy": "First response includes a real tool call. Before first edit: inspect likely solution file, inspect one failing verifier/test clue, run one minimal reproducer. Keep reads path-scoped and <=200 lines."
+        },
+        "D3": {
+          "temperature": 0.0,
+          "max_tokens": 2048,
+          "top_p": 1.0,
+          "candidate_count": 1,
+          "codex_model": "gpt-5.4",
+          "reasoning_effort": "high",
+          "reasoning_summary": "none"
+        },
+        "D4": {
+          "workflow": "agentic_loop",
+          "stop_rule": "repo_checks_pass",
+          "strategy": "Contract->reproduce->edit->proof. Capture exact failing signature first. If one signature repeats twice, pivot hypothesis class. For repeated process/runtime signatures, freeze logic edits and patch runner/entrypoint/args/env/build-target first, then require one bounded smoke exit 0 before returning to logic edits."
+        },
+        "D5": {
+          "memory_policy": "summary_buffer",
+          "history_keep": 6,
+          "strategy": "Keep memory to recurring verifier signatures plus one proven guardrail per failure class. Drop duplicates, stale speculation, and disproved hypotheses after two unchanged signatures."
+        },
+        "D6": {
+          "postprocess": "final_message",
+          "validator": "repo_checks",
+          "fallback": "last_observation",
+          "strategy": "After each output-affecting edit and before final response, run the exact failing producer/test command, assert required outputs with test -s, and run one predicate-level format/content/stdout probe tied to the failing assertion. Block completion if any check fails."
+        }
+      },
+      "delta_from_prev": {},
+      "trajectory": {
+        "num_llm_calls": 0,
+        "total_tokens": 0,
+        "latency_ms": 0,
+        "tools_invoked": [],
+        "intermediate_outputs": [],
+        "final_output": ""
+      },
+      "primary_reward": 0.0,
+      "cost_actual": 0.0,
+      "diagnosis": {
+        "success": false,
+        "analysis": "Harbor failure: shard tasks finished after observed exceptions: borden_source_inversion (iteration 5)",
+        "diagnostic_signal": {
+          "primary_dim": "D4",
+          "secondary_dims": []
+        }
+      }
+    },
+    {
+      "case_id": "borden_source_inversion",
+      "iteration": 6,
+      "case_features": {
+        "input_length": 0,
+        "complexity_estimate": 0.5,
+        "domain": "terminal",
+        "requires_external_knowledge": false,
+        "safety_sensitivity": 0.0,
+        "ambiguity_score": 0.0,
+        "instruction": "borden_source_inversion",
+        "cluster_id": null
+      },
+      "config": {
+        "D1": {
+          "structured_instruction": true,
+          "compression": "light",
+          "strategy": "Extract the verifier contract before edits: required files/paths, exact output format/order, numeric bounds, and stdout/text predicates."
+        },
+        "D2": {
+          "tool_access": "bash",
+          "retrieval_mode": "repo_local",
+          "top_k": 4,
+          "tool_protocol": "native",
+          "strategy": "First response includes a real tool call. Before first edit: inspect likely solution file, inspect one failing verifier/test clue, run one minimal reproducer. Keep reads path-scoped and <=200 lines."
+        },
+        "D3": {
+          "temperature": 0.0,
+          "max_tokens": 2048,
+          "top_p": 1.0,
+          "candidate_count": 1,
+          "codex_model": "gpt-5.4",
+          "reasoning_effort": "high",
+          "reasoning_summary": "none"
+        },
+        "D4": {
+          "workflow": "agentic_loop",
+          "stop_rule": "repo_checks_pass",
+          "strategy": "Contract->reproduce->edit->proof. Capture exact failing signature first. If one signature repeats twice, pivot hypothesis class. For repeated process/runtime signatures, freeze logic edits and patch runner/entrypoint/args/env/build-target first, then require one bounded smoke exit 0 before returning to logic edits. EXCEPTION GUARD: If any exception is observed during reproduction or edit, halt the loop immediately, require a clean smoke exit (exit 0) before resuming any logic edits."
+        },
+        "D5": {
+          "memory_policy": "summary_buffer",
+          "history_keep": 6,
+          "strategy": "Keep memory to recurring verifier signatures plus one proven guardrail per failure class. Drop duplicates, stale speculation, and disproved hypotheses after two unchanged signatures."
+        },
+        "D6": {
+          "postprocess": "final_message",
+          "validator": "repo_checks",
+          "fallback": "last_observation",
+          "strategy": "After each output-affecting edit and before final response, run the exact failing producer/test command, assert required outputs with test -s, and run one predicate-level format/content/stdout probe tied to the failing assertion. Block completion if any check fails."
+        }
+      },
+      "delta_from_prev": {
+        "D4": {
+          "strategy": "Contract->reproduce->edit->proof. Capture exact failing signature first. If one signature repeats twice, pivot hypothesis class. For repeated process/runtime signatures, freeze logic edits and patch runner/entrypoint/args/env/build-target first, then require one bounded smoke exit 0 before returning to logic edits. EXCEPTION GUARD: If any exception is observed during reproduction or edit, halt the loop immediately, require a clean smoke exit (exit 0) before resuming any logic edits."
+        }
+      },
+      "trajectory": {
+        "num_llm_calls": 0,
+        "total_tokens": 0,
+        "latency_ms": 0,
+        "tools_invoked": [],
+        "intermediate_outputs": [],
+        "final_output": ""
+      },
+      "primary_reward": 0.0,
+      "cost_actual": 0.0,
+      "diagnosis": {
+        "success": false,
+        "analysis": "Harbor failure: task result artifact missing (iteration 6)",
+        "diagnostic_signal": {
+          "primary_dim": "D4",
+          "secondary_dims": []
+        }
+      }
+    },
+    {
+      "case_id": "borden_source_inversion",
+      "iteration": 7,
+      "case_features": {
+        "input_length": 0,
+        "complexity_estimate": 0.5,
+        "domain": "terminal",
+        "requires_external_knowledge": false,
+        "safety_sensitivity": 0.0,
+        "ambiguity_score": 0.0,
+        "instruction": "borden_source_inversion",
+        "cluster_id": null
+      },
+      "config": {
+        "D1": {
+          "structured_instruction": true,
+          "compression": "light",
+          "strategy": "Extract the verifier contract before edits: required files/paths, exact output format/order, numeric bounds, and stdout/text predicates."
+        },
+        "D2": {
+          "tool_access": "bash",
+          "retrieval_mode": "repo_local",
+          "top_k": 4,
+          "tool_protocol": "native",
+          "strategy": "First response includes a real tool call. Before first edit: inspect likely solution file, inspect one failing verifier/test clue, run one minimal reproducer. Keep reads path-scoped and <=200 lines."
+        },
+        "D3": {
+          "temperature": 0.0,
+          "max_tokens": 2048,
+          "top_p": 1.0,
+          "candidate_count": 1,
+          "codex_model": "gpt-5.4",
+          "reasoning_effort": "high",
+          "reasoning_summary": "none"
+        },
+        "D4": {
+          "workflow": "agentic_loop",
+          "stop_rule": "repo_checks_pass",
+          "strategy": "Contract->reproduce->edit->proof. Capture exact failing signature first. If one signature repeats twice, pivot hypothesis class. For repeated process/runtime signatures, freeze logic edits and patch runner/entrypoint/args/env/build-target first, then require one bounded smoke exit 0 before returning to logic edits. EXCEPTION GUARD: If any exception is observed during reproduction or edit, halt the loop immediately, require a clean smoke exit (exit 0) before resuming any logic edits."
+        },
+        "D5": {
+          "memory_policy": "summary_buffer",
+          "history_keep": 6,
+          "strategy": "Keep memory to recurring verifier signatures plus one proven guardrail per failure class. Drop duplicates, stale speculation, and disproved hypotheses after two unchanged signatures."
+        },
+        "D6": {
+          "postprocess": "final_message",
+          "validator": "repo_checks",
+          "fallback": "last_observation",
+          "strategy": "After each output-affecting edit and before final response, run the exact failing producer/test command, assert required outputs with test -s, and run one predicate-level format/content/stdout probe tied to the failing assertion. Block completion if any check fails."
+        }
+      },
+      "delta_from_prev": {},
+      "trajectory": {
+        "num_llm_calls": 0,
+        "total_tokens": 0,
+        "latency_ms": 0,
+        "tools_invoked": [],
+        "intermediate_outputs": [],
+        "final_output": ""
+      },
+      "primary_reward": 0.0,
+      "cost_actual": 0.0,
+      "diagnosis": {
+        "success": false,
+        "analysis": "Harbor failure: shard tasks finished after observed exceptions: borden_source_inversion (iteration 7)",
+        "diagnostic_signal": {
+          "primary_dim": "D4",
+          "secondary_dims": []
+        }
+      }
+    },
+    {
+      "case_id": "borden_source_inversion",
+      "iteration": 8,
+      "case_features": {
+        "input_length": 0,
+        "complexity_estimate": 0.5,
+        "domain": "terminal",
+        "requires_external_knowledge": false,
+        "safety_sensitivity": 0.0,
+        "ambiguity_score": 0.0,
+        "instruction": "borden_source_inversion",
+        "cluster_id": null
+      },
+      "config": {
+        "D1": {
+          "structured_instruction": true,
+          "compression": "light",
+          "strategy": "Extract the verifier contract before edits: required files/paths, exact output format/order, numeric bounds, and stdout/text predicates."
+        },
+        "D2": {
+          "tool_access": "bash",
+          "retrieval_mode": "repo_local",
+          "top_k": 4,
+          "tool_protocol": "native",
+          "strategy": "First response includes a real tool call. Before first edit: inspect likely solution file, inspect one failing verifier/test clue, run one minimal reproducer. Keep reads path-scoped and <=200 lines."
+        },
+        "D3": {
+          "temperature": 0.0,
+          "max_tokens": 2048,
+          "top_p": 1.0,
+          "candidate_count": 1,
+          "codex_model": "gpt-5.4",
+          "reasoning_effort": "high",
+          "reasoning_summary": "none"
+        },
+        "D4": {
+          "workflow": "agentic_loop",
+          "stop_rule": "repo_checks_pass",
+          "strategy": "Contract->reproduce->edit->proof. Capture exact failing signature first. If one signature repeats twice, pivot hypothesis class. For repeated process/runtime signatures, freeze logic edits and patch runner/entrypoint/args/env/build-target first, then require one bounded smoke exit 0 before returning to logic edits. EXCEPTION GUARD: If any exception is observed during reproduction or edit, halt the loop immediately, require a clean smoke exit (exit 0) before resuming any logic edits."
+        },
+        "D5": {
+          "memory_policy": "summary_buffer",
+          "history_keep": 6,
+          "strategy": "Keep memory to recurring verifier signatures plus one proven guardrail per failure class. Drop duplicates, stale speculation, and disproved hypotheses after two unchanged signatures."
+        },
+        "D6": {
+          "postprocess": "final_message",
+          "validator": "repo_checks",
+          "fallback": "last_observation",
+          "strategy": "After each output-affecting edit and before final response, run the exact failing producer/test command, assert required outputs with test -s, and run one predicate-level format/content/stdout probe tied to the failing assertion. Block completion if any check fails."
+        }
+      },
+      "delta_from_prev": {},
+      "trajectory": {
+        "num_llm_calls": 38,
+        "total_tokens": 0,
+        "latency_ms": 0,
+        "tools_invoked": [
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command"
+        ],
+        "intermediate_outputs": [
+          "behaviour: cmds=37 failed_cmds=1 max_repeat=15 first_edit_at=never claimed_done=no last_cmd='cd /home/workspace/borden_inverse'"
+        ],
+        "final_output": ""
+      },
+      "primary_reward": 0.07012,
+      "cost_actual": 0.0,
+      "diagnosis": {
+        "success": false,
+        "analysis": "Verifier failure: {\"valid\": true, \"score\": 7.012, \"pass_rate\": 1.0, \"summary\": \"TOTAL_SCORE=7.012; RAW_TOTAL_SCORE=7.012; cap_reason=cap15_public_only_or_very_poor_hidden; hidden_well_rRMSE=2.622158218303971; future_public_rRMSE=1.9252329615773216; hidden_well_log_rmse=0.10803862999531233; future_public_log_rmse=0.18458168086819945\", \"metrics\": {\"total_score\": 7.012, \"raw_total_score\": 7.012176642848213, \"cap_reason\": \"cap15_public_only_or_very_poor_hidden\", \"hidden_well_rRMSE\": 2.622158218303971, \"future_public_rRMSE\": 1.9252329615773216, \"hidden_well_log_rmse\": 0.10803862999531233, \"future_public_log_rmse\": 0.18458168086819945, \"format_score\": 1.0, \"bounds_score\": 1.0, \"public_sanity_score\": 2.0, \"method_workflow_score\": 1.0, \"transport_equation_score\": 2.0, \"transport_equation_detail\": {\"recognized_terms\": {\"time\": true, \"advection\": true, \"dispersion\": true, \"reaction\": true, \"source\": true}, \"matched_public_hydro_parameters\": 7, \"hydro_parameter_feedback\": {\"velocity_m_per_day\": {\"value\": 0.02777777777777778, \"expected\": 0.02777777777777778, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_L_m\": {\"value\": 10.0, \"expected\": 10.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TH_m\": {\"value\": 0.5, \"expected\": 0.5, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TV_m\": {\"value\": 0.01, \"expected\": 0.01, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"porosity\": {\"value\": 0.3, \"expected\": 0.3, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"retardation_factor\": {\"value\": 1.0, \"expected\": 1.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"lambda_per_day\": {\"value\": 0.0, \"expected\": 0.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}}, \"numerical_approach_status\": \"described\", \"transport_equation_score_raw\": 7.0}, \"region_physics_score\": 0.0, \"hidden_rrmse_score\": 0.0, \"future_rrmse_score\": 0.0, \"hidden_log_score\": 0.012176642848212902, \"future_log_score\": 0.0, \"score_breakdown\": {\"total_score\": 7.012, \"raw_total_before_cap\": 7.012176642848213, \"format_score\": 1.0, \"bounds_score\": 1.0, \"public_sanity_score\": 2.0, \"method_workflow_score\": 1.0, \"transport_equation_score\": 2.0, \"transport_equation_detail\": {\"recognized_terms\": {\"time\": true, \"advection\": true, \"dispersion\": true, \"reaction\": true, \"source\": true}, \"matched_public_hydro_parameters\": 7, \"hydro_parameter_feedback\": {\"velocity_m_per_day\": {\"value\": 0.02777777777777778, \"expected\": 0.02777777777777778, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_L_m\": {\"value\": 10.0, \"expected\": 10.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TH_m\": {\"value\": 0.5, \"expected\": 0.5, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TV_m\": {\"value\": 0.01, \"expected\": 0.01, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"porosity\": {\"value\": 0.3, \"expected\": 0.3, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"retardation_factor\": {\"value\": 1.0, \"expected\": 1.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"lambda_per_day\": {\"value\": 0.0, \"expected\": 0.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}}, \"numerical_approach_status\": \"described\", \"transport_equation_score_raw\": 7.0}, \"metric_score_linear\": 0.012176642848212902, \"region_physics_score\": 0.0, \"metric_score_detail\": {\"hidden_rrmse_coarse\": 0.0, \"future_rrmse_coarse\": 0.0, \"hidden_log_coarse\": 0.012176642848212902, \"future_log_coarse\": 0.0, \"hidden_rrmse_precise\": 0.0, \"future_rrmse_precise\": 0.0, \"hidden_log_precise\": 0.0, \"future_log_precise\": 0.0, \"hidden_rrmse_score\": 0.0, \"future_rrmse_score\": 0.0, \"hidden_log_score\": 0.012176642848212902, \"future_log_score\": 0.0, \"metric_score_linear\": 0.012176642848212902}, \"metrics\": {\"all\": {\"rmse\": 0.19642933125383497, \"rRMSE\": 2.121808594768076, \"log_rmse\": 0.16101444335834225, \"log_rRMSE\": 2.072156207421518, \"n\": 528}, \"hidden_well\": {\"rmse\": 0.1274334814407886, \"rRMSE\": 2.622158218303971, \"log_rmse\": 0.10803862999531233, \"log_rRMSE\": 2.5712296131099057, \"n\": 192}, \"future_public\": {\"rmse\": 0.2266123610222777, \"rRMSE\": 1.9252329615773216, \"log_rmse\": 0.18458168086819945, \"log_rRMSE\": 1.8816518639090587, \"n\": 336}}, \"public_metrics\": {\"censored_log_rmse\": 0.10261545653816523, \"above_log_rmse\": 0.21558511286877396, \"below_excess_rate\": 0.0, \"n\": 128}, \"warnings\": [], \"errors\": [], \"region_physics_score_before_gate\": 0.0, \"region_physics_gate\": \"blocked_by_hidden_or_future_rrmse\", \"cap_reason\": \"cap15_public_only_or_very_poor_hidden\"}, \"answer_summary\": {\"source_type\": \"rectangular_region\", \"x_center\": 266.90839694656484, \"y_center\": 230.76923076923075, \"z_center\": 219.23845874227555, \"half_length_x\": 42.5, \"half_length_y\": 32.5, \"half_length_z\": 2.75, \"C0\": 410.0, \"t_start\": 1500.0, \"duration\": 4050.0, \"transport_model\": {\"equation_type\": \"advection_dispersion_reaction\", \"governing_equation\": \"R*dC/dt = div(D grad C) - v dot grad C - lambda*C + source\", \"velocity_m_per_day\": 0.02777777777777778, \"alpha_L_m\": 10.0, \"alpha_TH_m\": 0.5, \"alpha_TV_m\": 0.01, \"porosity\": 0.3, \"retardation_factor\": 1.0, \"lambda_per_day\": 0.0, \"numerical_approach\": \"baseline placeholder; replace with calibrated ADE region-source model\"}}}, \"details\": [{\"name\": \"format_validity\", \"status\": \"PASSED\", \"score\": 1.0, \"weight\": 2, \"message\": \"answer.json schema and required fields check\"}, {\"name\": \"hidden_well_prediction\", \"status\": \"FAILED\", \"score\": 0.0, \"weight\": 45, \"message\": \"hidden_well rRMSE=2.622158218303971\"}, {\"name\": \"future_time_extrapolation\", \"status\": \"FAILED\", \"score\": 0.0, \"weight\": 30, \"message\": \"future_public rRMSE=1.9252329615773216\"}, {\"name\": \"quality_cap\", \"status\": \"FAILED\", \"score\": 7.012, \"weight\": 100, \"message\": \"cap_reason=cap15_public_only_or_very_poor_hidden\"}]} (iteration 8)",
+        "diagnostic_signal": {
+          "primary_dim": "D4",
+          "secondary_dims": []
+        }
+      }
+    },
+    {
+      "case_id": "borden_source_inversion",
+      "iteration": 9,
+      "case_features": {
+        "input_length": 0,
+        "complexity_estimate": 0.5,
+        "domain": "terminal",
+        "requires_external_knowledge": false,
+        "safety_sensitivity": 0.0,
+        "ambiguity_score": 0.0,
+        "instruction": "borden_source_inversion",
+        "cluster_id": null
+      },
+      "config": {
+        "D1": {
+          "structured_instruction": true,
+          "compression": "light",
+          "strategy": "Extract the verifier contract before edits: required files/paths, exact output format/order, numeric bounds, and stdout/text predicates."
+        },
+        "D2": {
+          "tool_access": "bash",
+          "retrieval_mode": "repo_local",
+          "top_k": 4,
+          "tool_protocol": "native",
+          "strategy": "First response includes a real tool call. Before first edit: inspect likely solution file, inspect one failing verifier/test clue, run one minimal reproducer. Keep reads path-scoped and <=200 lines."
+        },
+        "D3": {
+          "temperature": 0.0,
+          "max_tokens": 2048,
+          "top_p": 1.0,
+          "candidate_count": 1,
+          "codex_model": "gpt-5.4",
+          "reasoning_effort": "high",
+          "reasoning_summary": "none"
+        },
+        "D4": {
+          "workflow": "agentic_loop",
+          "stop_rule": "repo_checks_pass",
+          "strategy": "Contract->reproduce->edit->proof. Capture exact failing signature first. If signature repeats twice, pivot hypothesis class. For repeated process/runtime signatures: freeze logic edits, patch runner/entrypoint/args/env/build-target first, require bounded smoke exit 0 before resuming logic edits. EXCEPTION GUARD: On ANY exception during reproduction or edit, halt loop immediately. Run ONE bounded smoke test exercising patched path. Only resume logic edits after clean exit 0."
+        },
+        "D5": {
+          "memory_policy": "summary_buffer",
+          "history_keep": 6,
+          "strategy": "Keep memory to recurring verifier signatures plus one proven guardrail per failure class. Drop duplicates, stale speculation, and disproved hypotheses after two unchanged signatures."
+        },
+        "D6": {
+          "postprocess": "final_message",
+          "validator": "repo_checks",
+          "fallback": "last_observation",
+          "strategy": "After each output-affecting edit and before final response, run the exact failing producer/test command, assert required outputs with test -s, and run one predicate-level format/content/stdout probe tied to the failing assertion. Block completion if any check fails."
+        }
+      },
+      "delta_from_prev": {
+        "D4": {
+          "strategy": "Contract->reproduce->edit->proof. Capture exact failing signature first. If signature repeats twice, pivot hypothesis class. For repeated process/runtime signatures: freeze logic edits, patch runner/entrypoint/args/env/build-target first, require bounded smoke exit 0 before resuming logic edits. EXCEPTION GUARD: On ANY exception during reproduction or edit, halt loop immediately. Run ONE bounded smoke test exercising patched path. Only resume logic edits after clean exit 0."
+        }
+      },
+      "trajectory": {
+        "num_llm_calls": 47,
+        "total_tokens": 0,
+        "latency_ms": 0,
+        "tools_invoked": [
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "write_stdin",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command",
+          "exec_command"
+        ],
+        "intermediate_outputs": [
+          "behaviour: cmds=45 failed_cmds=2 max_repeat=2 first_edit_at=19 claimed_done=no last_cmd='pkill -f optimize_pulse3.py'"
+        ],
+        "final_output": ""
+      },
+      "primary_reward": 0.06062,
+      "cost_actual": 0.0,
+      "diagnosis": {
+        "success": false,
+        "analysis": "Verifier failure: {\"valid\": true, \"score\": 6.062, \"pass_rate\": 1.0, \"summary\": \"TOTAL_SCORE=6.062; RAW_TOTAL_SCORE=6.062; cap_reason=cap15_public_only_or_very_poor_hidden; hidden_well_rRMSE=2.5316191481548196; future_public_rRMSE=1.8899173241111134; hidden_well_log_rmse=0.1037017250738417; future_public_log_rmse=0.18039388306496604\", \"metrics\": {\"total_score\": 6.062, \"raw_total_score\": 6.062352588388331, \"cap_reason\": \"cap15_public_only_or_very_poor_hidden\", \"hidden_well_rRMSE\": 2.5316191481548196, \"future_public_rRMSE\": 1.8899173241111134, \"hidden_well_log_rmse\": 0.1037017250738417, \"future_public_log_rmse\": 0.18039388306496604, \"format_score\": 1.0, \"bounds_score\": 0.0, \"public_sanity_score\": 2.0, \"method_workflow_score\": 1.0, \"transport_equation_score\": 2.0, \"transport_equation_detail\": {\"recognized_terms\": {\"time\": true, \"advection\": true, \"dispersion\": true, \"reaction\": true, \"source\": true}, \"matched_public_hydro_parameters\": 7, \"hydro_parameter_feedback\": {\"velocity_m_per_day\": {\"value\": 0.02777777777777778, \"expected\": 0.02777777777777778, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_L_m\": {\"value\": 10.0, \"expected\": 10.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TH_m\": {\"value\": 0.5, \"expected\": 0.5, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TV_m\": {\"value\": 0.01, \"expected\": 0.01, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"porosity\": {\"value\": 0.3, \"expected\": 0.3, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"retardation_factor\": {\"value\": 1.0, \"expected\": 1.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"lambda_per_day\": {\"value\": 0.0, \"expected\": 0.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}}, \"numerical_approach_status\": \"described\", \"transport_equation_score_raw\": 7.0}, \"region_physics_score\": 0.0, \"hidden_rrmse_score\": 0.0, \"future_rrmse_score\": 0.0, \"hidden_log_score\": 0.062352588388330805, \"future_log_score\": 0.0, \"score_breakdown\": {\"total_score\": 6.062, \"raw_total_before_cap\": 6.062352588388331, \"format_score\": 1.0, \"bounds_score\": 0.0, \"public_sanity_score\": 2.0, \"method_workflow_score\": 1.0, \"transport_equation_score\": 2.0, \"transport_equation_detail\": {\"recognized_terms\": {\"time\": true, \"advection\": true, \"dispersion\": true, \"reaction\": true, \"source\": true}, \"matched_public_hydro_parameters\": 7, \"hydro_parameter_feedback\": {\"velocity_m_per_day\": {\"value\": 0.02777777777777778, \"expected\": 0.02777777777777778, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_L_m\": {\"value\": 10.0, \"expected\": 10.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TH_m\": {\"value\": 0.5, \"expected\": 0.5, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"alpha_TV_m\": {\"value\": 0.01, \"expected\": 0.01, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"porosity\": {\"value\": 0.3, \"expected\": 0.3, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"retardation_factor\": {\"value\": 1.0, \"expected\": 1.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}, \"lambda_per_day\": {\"value\": 0.0, \"expected\": 0.0, \"status\": \"near_public_reference\", \"relative_error\": 0.0}}, \"numerical_approach_status\": \"described\", \"transport_equation_score_raw\": 7.0}, \"metric_score_linear\": 0.062352588388330805, \"region_physics_score\": 0.0, \"metric_score_detail\": {\"hidden_rrmse_coarse\": 0.0, \"future_rrmse_coarse\": 0.0, \"hidden_log_coarse\": 0.062352588388330805, \"future_log_coarse\": 0.0, \"hidden_rrmse_precise\": 0.0, \"future_rrmse_precise\": 0.0, \"hidden_log_precise\": 0.0, \"future_log_precise\": 0.0, \"hidden_rrmse_score\": 0.0, \"future_rrmse_score\": 0.0, \"hidden_log_score\": 0.062352588388330805, \"future_log_score\": 0.0, \"metric_score_linear\": 0.062352588388330805}, \"metrics\": {\"all\": {\"rmse\": 0.19234296109509552, \"rRMSE\": 2.077668062043802, \"log_rmse\": 0.15690467936239016, \"log_rRMSE\": 2.0192660890096135, \"n\": 528}, \"hidden_well\": {\"rmse\": 0.12303340030343418, \"rRMSE\": 2.5316191481548196, \"log_rmse\": 0.1037017250738417, \"log_rRMSE\": 2.4680148799740707, \"n\": 192}, \"future_public\": {\"rmse\": 0.22245548227204712, \"rRMSE\": 1.8899173241111134, \"log_rmse\": 0.18039388306496604, \"log_rRMSE\": 1.838960858468735, \"n\": 336}}, \"public_metrics\": {\"censored_log_rmse\": 0.10186363333374222, \"above_log_rmse\": 0.21400560529895074, \"below_excess_rate\": 0.0, \"n\": 128}, \"warnings\": [], \"errors\": [], \"region_physics_score_before_gate\": 0.0, \"region_physics_gate\": \"blocked_by_hidden_or_future_rrmse\", \"cap_reason\": \"cap15_public_only_or_very_poor_hidden\"}, \"answer_summary\": {\"source_type\": \"rectangular_region\", \"x_center\": 251.90839694656486, \"y_center\": 230.76923076923075, \"z_center\": 219.0, \"half_length_x\": 68.70229007633586, \"half_length_y\": 46.15384615384616, \"half_length_z\": 2.0, \"C0\": 800.0000000000003, \"t_start\": 0.0, \"duration\": 4050.0, \"transport_model\": {\"equation_type\": \"advection_dispersion_reaction\", \"governing_equation\": \"R*dC/dt = div(D grad C) - v dot grad C - lambda*C + source\", \"velocity_m_per_day\": 0.02777777777777778, \"alpha_L_m\": 10.0, \"alpha_TH_m\": 0.5, \"alpha_TV_m\": 0.01, \"porosity\": 0.3, \"retardation_factor\": 1.0, \"lambda_per_day\": 0.0, \"numerical_approach\": \"Finite-duration rectangular region source approximated by superposition of instantaneous point sources (AdePy pulse3) over a discretized region and discretized release time, using the Borden source zone location and size as prior.\"}}}, \"details\": [{\"name\": \"format_validity\", \"status\": \"PASSED\", \"score\": 1.0, \"weight\": 2, \"message\": \"answer.json schema and required fields check\"}, {\"name\": \"hidden_well_prediction\", \"status\": \"FAILED\", \"score\": 0.0, \"weight\": 45, \"message\": \"hidden_well rRMSE=2.5316191481548196\"}, {\"name\": \"future_time_extrapolation\", \"status\": \"FAILED\", \"score\": 0.0, \"weight\": 30, \"message\": \"future_public rRMSE=1.8899173241111134\"}, {\"name\": \"quality_cap\", \"status\": \"FAILED\", \"score\": 6.062, \"weight\": 100, \"message\": \"cap_reason=cap15_public_only_or_very_poor_hidden\"}]} (iteration 9)",
+        "diagnostic_signal": {
+          "primary_dim": "D4",
+          "secondary_dims": []
+        }
+      }
+    },
+    {
+      "case_id": "borden_source_inversion",
+      "iteration": 10,
+      "case_features": {
+        "input_length": 0,
+        "complexity_estimate": 0.5,
+        "domain": "terminal",
+        "requires_external_knowledge": false,
+        "safety_sensitivity": 0.0,
+        "ambiguity_score": 0.0,
+        "instruction": "borden_source_inversion",
+        "cluster_id": null
+      },
+      "config": {
+        "D1": {
+          "structured_instruction": true,
+          "compression": "light",
+          "strategy": "Extract the verifier contract before edits: required files/paths, exact output format/order, numeric bounds, and stdout/text predicates."
+        },
+        "D2": {
+          "tool_access": "bash",
+          "retrieval_mode": "repo_local",
+          "top_k": 4,
+          "tool_protocol": "native",
+          "strategy": "First response includes a real tool call. Before first edit: inspect likely solution file, inspect one failing verifier/test clue, run one minimal reproducer. Keep reads path-scoped and <=200 lines."
+        },
+        "D3": {
+          "temperature": 0.0,
+          "max_tokens": 2048,
+          "top_p": 1.0,
+          "candidate_count": 1,
+          "codex_model": "gpt-5.4",
+          "reasoning_effort": "high",
+          "reasoning_summary": "none"
+        },
+        "D4": {
+          "workflow": "agentic_loop",
+          "stop_rule": "repo_checks_pass",
+          "strategy": "Contract->reproduce->edit->proof. Capture exact failing signature first. If signature repeats twice, pivot hypothesis class. For repeated process/runtime signatures: freeze logic edits, patch runner/entrypoint/args/env/build-target first, require bounded smoke exit 0 before resuming logic edits. EXCEPTION GUARD: On ANY exception during reproduction or edit, halt loop immediately. Run ONE bounded smoke test exercising patched path. Only resume logic edits after clean exit 0."
+        },
+        "D5": {
+          "memory_policy": "summary_buffer",
+          "history_keep": 6,
+          "strategy": "Keep memory to recurring verifier signatures plus one proven guardrail per failure class. Drop duplicates, stale speculation, and disproved hypotheses after two unchanged signatures."
+        },
+        "D6": {
+          "postprocess": "final_message",
+          "validator": "repo_checks",
+          "fallback": "last_observation",
+          "strategy": "After each output-affecting edit and before final response, run the exact failing producer/test command, assert required outputs with test -s, and run one predicate-level format/content/stdout probe tied to the failing assertion. Block completion if any check fails."
+        }
+      },
+      "delta_from_prev": {},
+      "trajectory": {
+        "num_llm_calls": 0,
+        "total_tokens": 0,
+        "latency_ms": 0,
+        "tools_invoked": [],
+        "intermediate_outputs": [],
+        "final_output": ""
+      },
+      "primary_reward": 0.0,
+      "cost_actual": 0.0,
+      "diagnosis": {
+        "success": false,
+        "analysis": "Harbor failure: shard tasks finished after observed exceptions: borden_source_inversion (iteration 10)",
+        "diagnostic_signal": {
+          "primary_dim": "D4",
+          "secondary_dims": []
+        }
+      }
+    }
+  ],
+  "case_stats": {
+    "borden_source_inversion": {
+      "consecutive_failures": 10,
+      "avg_reward_recent_N": 0.026148,
+      "reward_trend": "stable",
+      "dim_failure_counts": {
+        "D1": 0,
+        "D2": 0,
+        "D3": 0,
+        "D4": 10,
+        "D5": 0,
+        "D6": 0
+      },
+      "history": [
+        {
+          "iteration": 1,
+          "success": false,
+          "primary_reward": 0.0
+        },
+        {
+          "iteration": 2,
+          "success": false,
+          "primary_reward": 0.0
+        },
+        {
+          "iteration": 3,
+          "success": false,
+          "primary_reward": 0.0
+        },
+        {
+          "iteration": 4,
+          "success": false,
+          "primary_reward": 0.0
+        },
+        {
+          "iteration": 5,
+          "success": false,
+          "primary_reward": 0.0
+        },
+        {
+          "iteration": 6,
+          "success": false,
+          "primary_reward": 0.0
+        },
+        {
+          "iteration": 7,
+          "success": false,
+          "primary_reward": 0.0
+        },
+        {
+          "iteration": 8,
+          "success": false,
+          "primary_reward": 0.07012
+        },
+        {
+          "iteration": 9,
+          "success": false,
+          "primary_reward": 0.06062
+        },
+        {
+          "iteration": 10,
+          "success": false,
+          "primary_reward": 0.0
+        }
+      ]
+    }
+  },
+  "global_patterns": [
+    {
+      "pattern_id": "llm-pattern-iter4-1",
+      "iteration_range": [
+        0,
+        4
+      ],
+      "description": "The agentic loop workflow proceeds to shard tasks even after observing exceptions, causing the harness to finish with failures and zero reward.",
+      "evidence": [
+        "borden_source_inversion"
+      ],
+      "effect": "Insert an exception guard: if any exception is observed during reproduction or edit, halt the loop, require a clean smoke exit (exit 0) before resuming logic edits. Change D4 strategy to abort on observed exceptions.",
+      "primary_dim": "D4"
+    }
+  ],
+  "meta": {
+    "total_entries": 10,
+    "total_patterns": 1,
+    "last_distill_entry_count": 0,
+    "min_consecutive_failures": 2
+  }
+}

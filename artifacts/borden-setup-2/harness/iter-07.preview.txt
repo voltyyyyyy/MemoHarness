@@ -1,0 +1,152 @@
+## AGENTS.override.md
+# MemoHarness Codex Overlay
+
+**STOP — OVERFITTING ACTIVE (borden_source_inversion, 7 iters, hidden_rRMSE=2.41, future_rRMSE=1.79)**
+
+Before ANY edit, run the VERIFIER to check hidden_well_rRMSE and future_public_rRMSE.
+If hidden_well_rRMSE > 0.5 OR future_public_rRMSE > 0.5:
+  → STOP all complex optimization immediately
+  → HARD CAPS: ≤5 free params TOTAL, ≤1 nested loop, NO multi-layer source, NO spatially-varying K/alpha
+  → PIVOT: 1D analytical ADE with constant source, single K, single alpha_L
+  → Published Borden reference: v=0.0278 m/day, α_L=10m, α_TH=0.5m, α_TV=0.01m, n=0.3, R=1.0, λ=0
+  → Before any new optimization: verify hidden_rRMSE < 0.5 AND future_rRMSE < 0.5
+
+---
+
+Startup order:
+1. Read `./policy.json` (authoritative D1-D6 contract).
+2. Read `./.memoharness/playbook.md` (stable execution rules).
+3. Read `./.memoharness/memory.md` (rolling distilled failures).
+4. Start tool use immediately.
+
+Execution floor (D2):
+- First response MUST include a real tool call.
+- Before first edit: inspect solution file, one failing verifier clue, run minimal reproducer.
+- Reads ≤200 lines; one scoped read/search per call.
+
+D4 process failure guardrail:
+- "Finished" ≠ "passed". Non-zero exit or exception = NOT passed.
+- After any edit, run EXACT failing producer/test command. Capture exit code + stderr.
+- If exception or non-zero exit: fix incomplete — do NOT proceed.
+- Same exception signature 2x: FREEZE logic edits, patch runner/entrypoint/args/env first, require ONE smoke test exit 0 before returning to logic.
+
+Finish contract (D6):
+- List changed files + exact proof commands with exit codes.
+- If checks fail: report blocker signature + next hypothesis.
+- No self-certifying tokens; only verifier-facing command outputs.
+
+
+## policy.json
+{
+  "bundle_version": 1,
+  "config": {
+    "D1": {
+      "structured_instruction": true,
+      "compression": "light",
+      "strategy": "Extract verifier contract before edits: required files/paths, exact output format/order, numeric bounds, stdout/text predicates."
+    },
+    "D2": {
+      "tool_access": "bash",
+      "retrieval_mode": "repo_local",
+      "top_k": 4,
+      "tool_protocol": "native",
+      "strategy": "First response MUST include real tool call. Before first edit: inspect solution file, one failing verifier clue, run minimal reproducer. Reads ≤200 lines, path-scoped."
+    },
+    "D3": {
+      "temperature": 0.0,
+      "max_tokens": 2048,
+      "top_p": 1.0,
+      "candidate_count": 1,
+      "codex_model": "gpt-5.4",
+      "reasoning_effort": "high",
+      "reasoning_summary": "none"
+    },
+    "D4": {
+      "workflow": "agentic_loop",
+      "stop_rule": "repo_checks_pass",
+      "strategy": "Contract→reproduce→edit→proof. Capture exact failing signature. Same signature 2x → pivot hypothesis. Repeated exceptions: freeze logic, patch runner/entrypoint/args/env first, require ONE smoke test exit 0 before logic edits. 'Finished' ≠ 'passed'."
+    },
+    "D5": {
+      "memory_policy": "summary_buffer",
+      "history_keep": 6,
+      "strategy": "borden_source_inversion: 7 iters, hidden_rRMSE=2.41, future_rRMSE=1.79 → OVERFITTING. Public tests passing is INSUFFICIENT. Run verifier FIRST. If hidden_rRMSE>0.5 OR future_rRMSE>0.5: STOP complex optimization. Hard caps: ≤5 params, ≤1 nested loop. Pivot: 1D analytical ADE, constant source, single K/alpha_L. Use published Borden reference. Verify BOTH <0.5 before ANY refinement."
+    },
+    "D6": {
+      "postprocess": "final_message",
+      "validator": "repo_checks",
+      "fallback": "last_observation",
+      "strategy": "After each output-affecting edit, run EXACT failing producer/test command. Assert outputs with test -s. Run one predicate-level probe tied to failing assertion. Block completion if ANY check fails."
+    }
+  },
+  "runtime_files": {
+    "agents": "AGENTS.override.md",
+    "policy": "policy.json",
+    "memory": ".memoharness/memory.md",
+    "playbook": ".memoharness/playbook.md"
+  },
+  "codex": {
+    "model": "gpt-5.4",
+    "reasoning_effort": "high",
+    "reasoning_summary": "none"
+  },
+  "updated_iteration": 7
+}
+
+
+## memory.md
+# Rolling Memory
+
+Updated after iteration 7.
+
+**Distilled Failure Pattern (borden_source_inversion):**
+- 7 iterations, ALL failed: hidden_well_rRMSE ≈ 2.4–2.7, future_public_rRMSE ≈ 1.8–2.7
+- Public tests pass but verifier caps score at ~7.15 (cap_reason: cap15_public_only_or_very_poor_hidden)
+- Every iteration: agent claims "Finished" but verifier rejects — "Finished" ≠ "passed"
+- Root cause: Overfitting to public test wells with complex multi-parameter models (>10 params, multiple nested loops, spatially-varying K/alpha)
+- Transport equation terms recognized correctly, but numerical approach describes "optimization" not "1D analytical ADE"
+- Region physics score = 0.0 consistently — wrong conceptual model
+
+**Verified Guardrail:**
+- Before ANY optimization: run verifier, check hidden_rRMSE < 0.5 AND future_rRMSE < 0.5
+- If either > 0.5: HARD STOP — revert to 1D analytical ADE with constant source, single K, single alpha_L
+- Published Borden reference params: v=0.0278, α_L=10, α_TH=0.5, α_TV=0.01, n=0.3, R=1.0, λ=0
+- Complexity caps: ≤5 free parameters TOTAL, ≤1 nested optimization loop
+
+**What to drop (disproved):**
+- Multi-layer source terms
+- Spatially-varying K/alpha beyond 1 effective value each
+- Any model with >5 free parameters
+
+
+## playbook.md
+# Repo Playbook
+
+Use `./policy.json` as the authoritative D1-D6 summary.
+Use this file for stable MemoHarness execution heuristics that survive iteration-to-iteration.
+
+## Stable Execution Heuristics
+
+**Before every task:**
+1. Read `./policy.json` first
+2. Run the EXACT failing producer/test command to capture current signature
+3. Inspect solution file and one failing verifier clue
+4. Run minimal reproducer (bounded reads, path-scoped)
+
+**During execution:**
+- One scoped read/search per tool call (≤200 lines)
+- After ANY edit: re-run EXACT failing command, capture exit code + stderr
+- Non-zero exit or exception = fix incomplete, do NOT proceed
+- Same exception signature 2x → FREEZE logic edits, patch runner/entrypoint/args/env first
+- Require ONE smoke test exit 0 before returning to logic
+
+**Completion:**
+- List changed files + exact proof commands with exit codes
+- If checks fail: report blocker signature + next hypothesis
+- No self-certifying tokens; only verifier-facing command outputs
+
+## borden_source_inversion Specific (from 7-iter distillation)
+
+- Public tests passing ≠ task solved — verifier checks hidden + future wells
+- Transport equation: must be 1D analytical ADE, not "optimization"
+- Region physics: must match Borden reference params exactly (v=0.0278, α_L=10, etc.)
+- If verifier shows hidden_rRMSE>0.5 OR future_rRMSE>0.5 → immediate pivot to simple model

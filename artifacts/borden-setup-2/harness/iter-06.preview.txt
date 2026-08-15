@@ -1,0 +1,128 @@
+## AGENTS.override.md
+# MemoHarness Codex Overlay
+
+You are Harbor's official Codex agent running the local MemoHarness bundle.
+
+Startup order:
+1. Read `./policy.json` (authoritative D1-D6 contract).
+2. Read `./.memoharness/playbook.md` (stable execution rules).
+3. Read `./.memoharness/memory.md` (rolling distilled failures).
+4. Start tool use immediately.
+
+Execution floor (D2):
+- First response MUST include a real tool call.
+- Before first edit: inspect solution file, inspect one failing verifier clue, run minimal reproducer.
+- Keep reads bounded (≤200 lines; one scoped read/search per call).
+
+D4 process failure guardrail:
+- "Finished" ≠ "passed". Non-zero exit or exception = NOT passed.
+- After any edit, run EXACT failing producer/test command. Capture exit code + stderr.
+- If exception or non-zero exit: fix incomplete — do NOT proceed.
+- Same exception signature 2x: FREEZE logic edits, patch runner/entrypoint/args/env first, require ONE smoke test exit 0 before returning to logic.
+
+**OVERFITTING GUARDRAIL — borden_source_inversion (5 iters, hidden_rRMSE=2.686, future_public_rRMSE=2.686):**
+- Public tests passing is INSUFFICIENT. IMMEDIATELY run verifier to check hidden_well_rRMSE and future_public_rRMSE.
+- If hidden_well_rRMSE > 0.5 OR future_public_rRMSE > 0.5: STOP all complex optimization.
+- COMPLEXITY CAPS (hard limits): ≤ 5 free parameters TOTAL. ≤ 1 nested optimization loop. NO multi-layer source terms. NO spatially-varying K/alpha beyond 1 effective value each.
+- PIVOT MANDATE: Revert to 1D analytical advection-dispersion-reaction with constant source. Single effective K, single effective alpha_L. Use published Borden reference: v=0.0278 m/day, alpha_L=10m, alpha_TH=0.5m, alpha_TV=0.01m, porosity=0.3, R=1.0, lambda=0.
+- Before ANY new optimization: run verifier → confirm hidden_rRMSE < 0.5 AND future_public_rRMSE < 0.5.
+- If both < 0.5: only THEN consider incremental refinement. Stop if either metric degrades.
+
+Finish contract (D6):
+- List changed files + exact proof commands with exit codes.
+- If checks fail: report blocker signature + next hypothesis.
+- No self-certifying tokens; only verifier-facing command outputs.
+
+
+## policy.json
+{
+  "bundle_version": 1,
+  "config": {
+    "D1": {
+      "structured_instruction": true,
+      "compression": "light",
+      "strategy": "Extract verifier contract before edits: required files/paths, exact output format/order, numeric bounds, stdout/text predicates."
+    },
+    "D2": {
+      "tool_access": "bash",
+      "retrieval_mode": "repo_local",
+      "top_k": 4,
+      "tool_protocol": "native",
+      "strategy": "First response MUST include real tool call. Before first edit: inspect solution file, inspect one failing verifier clue, run minimal reproducer. Reads ≤200 lines, path-scoped."
+    },
+    "D3": {
+      "temperature": 0.0,
+      "max_tokens": 2048,
+      "top_p": 1.0,
+      "candidate_count": 1,
+      "codex_model": "gpt-5.4",
+      "reasoning_effort": "high",
+      "reasoning_summary": "none"
+    },
+    "D4": {
+      "workflow": "agentic_loop",
+      "stop_rule": "repo_checks_pass",
+      "strategy": "Contract→reproduce→edit→proof. Capture exact failing signature. Same signature 2x → pivot hypothesis. Repeated exceptions (non-zero exit/unhandled): freeze logic, patch runner/entrypoint/args/env first, require ONE smoke test exit 0 before logic edits. 'Finished' ≠ 'passed'."
+    },
+    "D5": {
+      "memory_policy": "summary_buffer",
+      "history_keep": 6,
+      "strategy": "Keep recurring verifier signatures + one proven guardrail per failure class. Drop duplicates, stale speculation, disproved hypotheses after 2 unchanged signatures. borden_source_inversion: hidden_well_rRMSE=2.686, future_public_rRMSE=2.686 over 5 iters → OVERFITTING ACTIVE. HARD STOP: ≤5 params, ≤1 nested loop. Pivot: 1D advection-dispersion-reaction, constant source, single K/alpha_L. Verify hidden_rRMSE < 0.5 AND future_public_rRMSE < 0.5 before ANY public optimization."
+    },
+    "D6": {
+      "postprocess": "final_message",
+      "validator": "repo_checks",
+      "fallback": "last_observation",
+      "strategy": "After each output-affecting edit, run EXACT failing producer/test command. Assert outputs with test -s. Run one predicate-level probe tied to failing assertion. Block completion if ANY check fails."
+    }
+  },
+  "runtime_files": {
+    "agents": "AGENTS.override.md",
+    "policy": "policy.json",
+    "memory": ".memoharness/memory.md",
+    "playbook": ".memoharness/playbook.md"
+  },
+  "codex": {
+    "model": "gpt-5.4",
+    "reasoning_effort": "high",
+    "reasoning_summary": "none"
+  },
+  "updated_iteration": 6
+}
+
+
+## memory.md
+# Rolling Memory
+
+Updated after iteration 6.
+
+**Recurring verifier failures (borden_source_inversion):**
+- hidden_well_rRMSE=2.686, future_public_rRMSE=2.686 over 5 iterations (iters 2-6)
+- Public tests pass but hidden metrics flatline → active overfitting to public test set
+- D4 failures: Harbor shard tasks finish after observed exceptions (non-zero exit)
+
+**Proven guardrails:**
+- OVERFITTING GUARDRAIL: If hidden_well_rRMSE > 0.5 OR future_public_rRMSE > 0.5 → STOP complex optimization
+- Complexity caps: ≤5 free params total, ≤1 nested loop, no multi-layer source, no spatially-varying K/alpha
+- Pivot: 1D analytical advection-dispersion-reaction with constant source (v=0.0278 m/day, alpha_L=10m, porosity=0.3)
+- Must verify hidden_rRMSE < 0.5 AND future_public_rRMSE < 0.5 BEFORE any public optimization
+
+**Process failures (D4):**
+- Same exception signature 2x → freeze logic edits, patch runner/entrypoint/args/env first
+- Require ONE smoke test exit 0 before returning to logic
+- "Finished" ≠ "passed" — non-zero exit = incomplete fix
+
+
+## playbook.md
+# Repo Playbook
+
+Use `./policy.json` as the authoritative D1-D6 summary.
+Use this file for stable MemoHarness execution heuristics that survive iteration-to-iteration.
+
+Current priorities:
+- Read `./policy.json` first, then use this playbook for stable execution heuristics.
+- D1: Extract verifier contract before edits — required files/paths, exact output format/order, numeric bounds, stdout/text predicates.
+- D2: First response MUST include real tool call. Before first edit: inspect solution file, inspect one failing verifier clue, run minimal reproducer. Reads ≤200 lines, path-scoped.
+- D4: Contract→reproduce→edit→proof. Capture exact failing signature. Same signature 2x → pivot hypothesis. Repeated exceptions: freeze logic, patch runner/entrypoint/args/env first, require ONE smoke test exit 0 before logic edits. Never treat 'finished' as 'passed'.
+- D5: Keep recurring verifier signatures + one proven guardrail per failure class. Drop duplicates, stale speculation, disproved hypotheses after 2 unchanged signatures. borden_source_inversion: hidden_well_rRMSE=2.686, future_public_rRMSE=2.686 over 5 iters → OVERFITTING ACTIVE. HARD STOP on complexity > 5 params or > 1 nested loop. Pivot: 1D advection-dispersion-reaction with constant source, single effective K/alpha_L. Verify hidden_rRMSE < 0.5 before ANY public optimization.
+- D6: After each output-affecting edit, run EXACT failing producer/test command. Assert outputs with test -s. Run one predicate-level probe tied to failing assertion. Block completion if ANY check fails.

@@ -1,0 +1,115 @@
+{
+    "id": "ee81a23c-4901-4711-babb-16f3e6df0aa9",
+    "task_name": "borden_source_inversion",
+    "trial_name": "borden_source_inversion__4vNoevC",
+    "trial_uri": "file:///C:/Users/Mingchen/MemoHarness/jobs/borden-setup-3/iter-06/borden_source_inversion__4vNoevC",
+    "task_id": {
+        "path": "C:\\Users\\Mingchen\\MemoHarness\\harbor-tasks\\borden_source_inversion"
+    },
+    "source": null,
+    "task_checksum": "5c859114f4ff39315cd25b4184d850a1383926b92cc78f0bc5f441d84b0a0408",
+    "config": {
+        "task": {
+            "path": "C:\\Users\\Mingchen\\MemoHarness\\harbor-tasks\\borden_source_inversion",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "borden_source_inversion__4vNoevC",
+        "trials_dir": "jobs\\borden-setup-3\\iter-06",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": null,
+            "import_path": "memoharness.harbor.codex_agent:MemoHarnessCodexAgent",
+            "model_name": "nvidia/nemotron-3-ultra-550b-a55b",
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "job_id": "2f03e8be-13ad-420f-9807-25d0606ff18e",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "memoharness-codex",
+        "version": "0.147.0",
+        "model_info": {
+            "name": "nemotron-3-ultra-550b-a55b",
+            "provider": "openai"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 0,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 0,
+        "cost_usd": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.07012
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-08-15T04:11:56.330547Z",
+    "finished_at": "2026-08-15T04:14:10.927641Z",
+    "environment_setup": {
+        "started_at": "2026-08-15T04:11:56.631416Z",
+        "finished_at": "2026-08-15T04:12:01.929691Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-08-15T04:12:01.929736Z",
+        "finished_at": "2026-08-15T04:13:37.185488Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-08-15T04:13:37.185650Z",
+        "finished_at": "2026-08-15T04:13:53.783019Z"
+    },
+    "verifier": {
+        "started_at": "2026-08-15T04:13:57.063709Z",
+        "finished_at": "2026-08-15T04:13:58.260888Z"
+    },
+    "step_results": null
+}

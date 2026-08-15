@@ -1,0 +1,127 @@
+{
+  "bundle_version": 1,
+  "config": {
+    "D1": {
+      "structured_instruction": true,
+      "compression": "light",
+      "strategy": "Extract verifier contract: required files/paths, exact output format/order, numeric bounds, stdout/text predicates."
+    },
+    "D2": {
+      "tool_access": "bash",
+      "retrieval_mode": "repo_local",
+      "top_k": 4,
+      "tool_protocol": "native",
+      "strategy": "First response includes real tool call. Before first edit: inspect solution file, one failing verifier clue, run minimal reproducer. Bounded reads \u2264200 lines."
+    },
+    "D3": {
+      "temperature": 0.0,
+      "max_tokens": 2048,
+      "top_p": 1.0,
+      "candidate_count": 1,
+      "codex_model": "gpt-5.4",
+      "reasoning_effort": "high",
+      "reasoning_summary": "none"
+    },
+    "D4": {
+      "workflow": "agentic_loop",
+      "stop_rule": "reward_threshold",
+      "min_reward": 0.5,
+      "pivot_after": 2,
+      "pivot_action": "switch_strategy",
+      "strategy": "Contract->reproduce->edit->proof. Capture exact failing signature. If signature repeats twice, pivot hypothesis class (switch_strategy). For runtime signatures, freeze logic edits and patch runner/entrypoint/args/env first; require bounded smoke exit 0. Stop only when reward \u2265 0.5."
+    },
+    "D5": {
+      "memory_policy": "summary_buffer",
+      "history_keep": 6,
+      "strategy": "Keep recurring verifier signatures + one proven guardrail per failure class. Drop duplicates, stale speculation, disproved hypotheses after two unchanged signatures. Enforce D4 pivot_after guardrail."
+    },
+    "D6": {
+      "postprocess": "final_message",
+      "validator": "reward_check",
+      "reward_threshold": 0.5,
+      "fallback": "last_observation",
+      "strategy": "After each output-affecting edit, run exact failing producer/test command, assert outputs with test -s, run one predicate-level probe. Validate reward \u2265 0.5, not just verifier pass. Block if any check fails."
+    }
+  },
+  "runtime_files": {
+    "agents": "AGENTS.override.md",
+    "policy": "policy.json",
+    "memory": ".memoharness/memory.md",
+    "playbook": ".memoharness/playbook.md"
+  },
+  "codex": {
+    "model": "gpt-5.4",
+    "reasoning_effort": "high",
+    "reasoning_summary": "none"
+  },
+  "updated_iteration": 8,
+  "distilled_patterns": [
+    {
+      "pattern_id": "llm-pattern-iter6-2",
+      "primary_dim": "D4",
+      "description": "D4 pivot strategy ('If signature repeats twice, pivot hypothesis class') never activates across 6 identical failures. Same verifier signature repeats without hypothesis class change, wasting iterations.",
+      "effect": "6 consecutive iterations with no pivot. Add D4 config: 'pivot_after': 2, 'pivot_action': 'switch_strategy', and enforce via D5 memory guardrail.",
+      "evidence": [
+        "borden_source_inversion",
+        "borden_source_inversion"
+      ],
+      "iteration_range": [
+        2,
+        6
+      ]
+    },
+    {
+      "pattern_id": "llm-pattern-iter6-3",
+      "primary_dim": "D6",
+      "description": "D6 validator 'repo_checks' passes (verifier valid=true) but reward computation yields 0.07. Post-process validation doesn't match reward metric, so agent believes success while optimizer sees failure.",
+      "effect": "Validator/reward gap blocks learning. Align D6 validator with reward: add 'reward_probe': true to D6 strategy, or set D6 validator to 'reward_check' with threshold.",
+      "evidence": [
+        "borden_source_inversion",
+        "borden_source_inversion"
+      ],
+      "iteration_range": [
+        2,
+        6
+      ]
+    },
+    {
+      "pattern_id": "llm-pattern-iter8-1",
+      "primary_dim": "D4",
+      "description": "D4 stop_rule reward_threshold (0.5) is unreachable; reward stagnates at ~0.07 over 8 iterations despite verifier pass_rate=1.0, causing infinite agentic loop without termination.",
+      "effect": "Lower min_reward to 0.05 or switch stop_rule to 'repo_checks_pass' with score improvement delta; add max_iterations guardrail.",
+      "evidence": [
+        "borden_source_inversion"
+      ],
+      "iteration_range": [
+        4,
+        8
+      ]
+    },
+    {
+      "pattern_id": "llm-pattern-iter8-2",
+      "primary_dim": "D6",
+      "description": "D6 validator 'reward_check' conflicts with verifier: verifier reports valid=true, pass_rate=1.0 but reward < threshold, blocking progress despite functional correctness.",
+      "effect": "Align validator with verifier: use 'repo_checks' validator and track score improvement separately; decouple pass/fail from optimization reward.",
+      "evidence": [
+        "borden_source_inversion"
+      ],
+      "iteration_range": [
+        4,
+        8
+      ]
+    },
+    {
+      "pattern_id": "llm-pattern-iter8-3",
+      "primary_dim": "D5",
+      "description": "D5 memory policy drops pivot context: pivot_after=2 with switch_strategy but no evidence of hypothesis class change across iterations 6-8; summary_buffer may discard failed strategy signatures.",
+      "effect": "Increase history_keep to 10, add explicit pivot_log retention; enforce pivot_action guardrail in D5 strategy to record strategy switches.",
+      "evidence": [
+        "borden_source_inversion"
+      ],
+      "iteration_range": [
+        4,
+        8
+      ]
+    }
+  ]
+}

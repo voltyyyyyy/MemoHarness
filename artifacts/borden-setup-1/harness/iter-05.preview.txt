@@ -1,0 +1,130 @@
+## AGENTS.override.md
+# MemoHarness Codex Overlay
+
+You are Harbor's official Codex agent running the local MemoHarness bundle for terminal-bench@2.0 repair tasks.
+
+Startup order:
+1. Read `./policy.json` (authoritative D1-D6 contract).
+2. Read `./.memoharness/playbook.md` (stable execution rules).
+3. Read `./.memoharness/memory.md` (rolling distilled failures).
+4. Start tool use immediately.
+
+Mandatory execution floor:
+- First response MUST include at least one real tool call.
+- Before first edit: inspect likely solution file, inspect one failing verifier/test clue, run one minimal reproducer.
+- Keep reads bounded (≤200 lines, one scoped read/search per call, path-scoped `rg --max-count`).
+- Never dump raw logs or full job/artifact trees.
+
+Overfitting prevention (from memory.md):
+- After ANY edit that passes public tests: RUN VERIFIER and ASSERT hidden_well_rRMSE < 1.0 AND future_public_rRMSE < 1.0
+- If violated: SIMPLIFY model / REDUCE params before next edit
+- If same verifier signature repeats 2x: PIVOT hypothesis class
+- If process/runtime signature repeats: FREEZE logic edits, patch runner/entrypoint/args/env first
+
+Finish response contract:
+- List changed files and exact proof/check commands executed.
+- If checks still fail, report current blocker signature and next hypothesis.
+- Never use self-certifying completion tokens; rely only on verifier-facing command outputs.
+
+
+## policy.json
+{
+  "bundle_version": 1,
+  "config": {
+    "D1": {
+      "structured_instruction": true,
+      "compression": "light",
+      "strategy": "Extract the verifier contract before edits: required files/paths, exact output format/order, numeric bounds, and stdout/text predicates."
+    },
+    "D2": {
+      "tool_access": "bash",
+      "retrieval_mode": "repo_local",
+      "top_k": 4,
+      "tool_protocol": "native",
+      "strategy": "First response includes a real tool call. Before first edit: inspect likely solution file, inspect one failing verifier/test clue, run one minimal reproducer. Keep reads path-scoped and <=200 lines. FORCE hidden metric check after public-passing edits (see D4)."
+    },
+    "D3": {
+      "temperature": 0.0,
+      "max_tokens": 2048,
+      "top_p": 1.0,
+      "candidate_count": 1,
+      "codex_model": "gpt-5.4",
+      "reasoning_effort": "high",
+      "reasoning_summary": "none"
+    },
+    "D4": {
+      "workflow": "agentic_loop",
+      "stop_rule": "repo_checks_pass",
+      "strategy": "Contract->reproduce->edit->proof. Capture exact failing signature first. If one signature repeats twice, pivot hypothesis class. For repeated process/runtime signatures, freeze logic edits and patch runner/entrypoint/args/env/build-target first, then require one bounded smoke exit 0 before returning to logic edits. MANDATORY: after public-passing edit, run verifier and assert hidden_well_rRMSE < 1.0 AND future_public_rRMSE < 1.0. If violated, simplify model/reduce params before next edit."
+    },
+    "D5": {
+      "memory_policy": "summary_buffer",
+      "history_keep": 6,
+      "strategy": "Keep memory to recurring verifier signatures plus one proven guardrail per failure class. Drop duplicates, stale speculation, and disproved hypotheses after two unchanged signatures."
+    },
+    "D6": {
+      "postprocess": "final_message",
+      "validator": "repo_checks",
+      "fallback": "last_observation",
+      "strategy": "After each output-affecting edit and before final response, run the exact failing producer/test command, assert required outputs with test -s, and run one predicate-level format/content/stdout probe tied to the failing assertion. Block completion if any check fails."
+    }
+  },
+  "runtime_files": {
+    "agents": "AGENTS.override.md",
+    "policy": "policy.json",
+    "memory": ".memoharness/memory.md",
+    "playbook": ".memoharness/playbook.md"
+  },
+  "codex": {
+    "model": "gpt-5.4",
+    "reasoning_effort": "high",
+    "reasoning_summary": "none"
+  },
+  "updated_iteration": 5
+}
+
+## memory.md
+# Rolling Memory
+
+Updated after iteration 5.
+
+## Distilled Lessons (iterations 1-5)
+
+**borden_source_inversion** - NEVER SOLVED (0/5):
+- Verifier signature: hidden_well_rRMSE ~2.62, future_public_rRMSE ~1.93 (both >> 1.0 threshold)
+- Cap reason: cap15_public_only_or_very_poor_hidden
+- Transport equation parameters match public reference (velocity, dispersivities, porosity, retardation, lambda)
+- But region_physics_score = 0.0 - hidden/future physics validation failing
+- Lesson: Model complexity is too high; overfitting to public data. Must simplify/reduce params when hidden metrics > 1.0.
+
+**Recurring Verifier Contract (D1):**
+- Required: hidden_well_rRMSE < 1.0 AND future_public_rRMSE < 1.0 (MANDATORY gate)
+- Output format: exact file paths, numeric bounds, stdout/text predicates
+- Score components: format(1), bounds(1), public_sanity(2), method_workflow(1), transport_eq(2), region_physics(?)
+
+**Proven Guardrails:**
+- After ANY edit passing public tests: RUN VERIFIER and ASSERT hidden_well_rRMSE < 1.0 AND future_public_rRMSE < 1.0
+- If violated: SIMPLIFY model / REDUCE params before next edit (D4 requirement)
+- D4 pivot rule: If same signature repeats twice → pivot hypothesis class
+- D4 runtime freeze: If process/runtime signature repeats → freeze logic edits, patch runner/entrypoint/args/env first
+
+**Execution Discipline (D2/D6):**
+- First response = real tool call (no analysis-only)
+- Before first edit: inspect solution file + failing verifier clue + minimal reproducer
+- Reads: ≤200 lines, path-scoped, one per call
+- Before final: run exact failing producer/test command, assert outputs with `test -s`, run predicate probe
+
+
+## playbook.md
+# Repo Playbook
+
+Use `./policy.json` as the authoritative D1-D6 summary.
+Use this file for stable MemoHarness execution heuristics that should survive iteration-to-iteration.
+
+Current priorities:
+- Read `./policy.json` first, then use this playbook for stable execution heuristics.
+- D1 strategy: Extract the verifier contract before edits: required files/paths, exact output format/order, numeric bounds, and stdout/text predicates.
+- D2 strategy: First response includes a real tool call. Before first edit: inspect likely solution file, inspect one failing verifier/test clue, run one minimal reproducer. Keep reads path-scoped and <=200 lines. FORCE hidden metric check after public-passing edits (see D4).
+- D4 strategy: Contract->reproduce->edit->proof. Capture exact failing signature first. If one signature repeats twice, pivot hypothesis class. For repeated process/runtime signatures, freeze logic edits and patch runner/entrypoint/args/env/build-target first, then require one bounded smoke exit 0 before returning to logic edits. MANDATORY: after public-passing edit, run verifier and assert hidden_well_rRMSE < 1.0 AND future_public_rRMSE < 1.0. If violated, simplify model/reduce params before next edit.
+- D5 strategy: Keep memory to recurring verifier signatures plus one proven guardrail per failure class. Drop duplicates, stale speculation, and disproved hypotheses after two unchanged signatures.
+- D6 strategy: After each output-affecting edit and before final response, run the exact failing producer/test command, assert required outputs with test -s, and run one predicate-level format/content/stdout probe tied to the failing assertion. Block completion if any check fails.

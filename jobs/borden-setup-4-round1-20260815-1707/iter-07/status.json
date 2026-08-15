@@ -1,0 +1,14 @@
+{
+  "iteration": 7,
+  "job_name": "iter-07",
+  "task_names": [
+    "borden_source_inversion"
+  ],
+  "log_file": "harbor.console.log",
+  "phase": "terminated after shard exception drain",
+  "started_at": "2026-08-15T14:29:32.605036",
+  "last_update_at": "2026-08-15T14:50:28.957846",
+  "elapsed_seconds": 1256.4,
+  "returncode": 1,
+  "detail": "borden_source_inversion"
+}

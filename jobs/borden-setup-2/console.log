@@ -1,0 +1,670 @@
+2026-08-15 07:31:50,155 INFO __main__: Run ID: borden-setup-2
+2026-08-15 07:31:50,155 INFO __main__: Run console log: C:\Users\Mingchen\MemoHarness\jobs\borden-setup-2\console.log
+2026-08-15 07:31:50,155 INFO __main__: Skipping Daytona sandbox cleanup before run because no Daytona API keys are configured.
+2026-08-15 07:31:50,155 INFO __main__: Starting fresh ExperienceBank.
+2026-08-15 07:31:50,193 INFO __main__: Using CodexBundleController (command=codex bundle_root=C:\Users\Mingchen\MemoHarness\setups\setup-2\harness_codex).
+2026-08-15 07:31:50,193 INFO __main__: LLMDistiller enabled (model=nvidia/nemotron-3-super-120b-a12b).
+2026-08-15 07:31:50,222 INFO __main__: Loaded Harbor Codex bundle from C:\Users\Mingchen\MemoHarness\setups\setup-2\harness_codex.
+2026-08-15 07:31:52,822 INFO __main__: Local dataset mode: 1 task(s) from C:\Users\Mingchen\MemoHarness\harbor-tasks.
+2026-08-15 07:31:52,822 INFO __main__: Split 1 tasks into 1 train (1 active) / 0 test (seed=42). Split saved to artifacts\borden-setup-2\bank.pkl.split.json.
+2026-08-15 07:31:52,822 INFO __main__: === Iteration 1 / 10 (training on 1 tasks) ===
+2026-08-15 07:31:52,822 INFO __main__: Retries disabled by config (experiment.daytona.allow_retries=false); running a single pass without retry rounds.
+2026-08-15 07:31:55,364 INFO __main__: Using Harbor task filter flag --include-task-name (detected from `harbor run -h` (exit=0)).
+2026-08-15 07:31:55,364 INFO __main__: Starting iter-01: 1 task(s): borden_source_inversion. Log: C:\Users\Mingchen\MemoHarness\jobs\borden-setup-2\iter-01\harbor.console.log
+2026-08-15 07:31:56,387 INFO __main__: iter-01 | borden_source_inversion | running harbor | 1.0s elapsed
+2026-08-15 07:31:57,397 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=0, pending=1, cancelled=0) | 2.0s elapsed
+2026-08-15 07:31:58,408 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 3.0s elapsed
+2026-08-15 07:32:25,494 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 30s elapsed
+2026-08-15 07:32:55,561 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 60s elapsed
+2026-08-15 07:33:25,623 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 90s elapsed
+2026-08-15 07:33:55,693 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 120s elapsed
+2026-08-15 07:34:25,757 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 150s elapsed
+2026-08-15 07:34:55,837 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 180s elapsed
+2026-08-15 07:35:25,925 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 211s elapsed
+2026-08-15 07:35:55,994 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 241s elapsed
+2026-08-15 07:36:26,059 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 271s elapsed
+2026-08-15 07:36:56,126 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 301s elapsed
+2026-08-15 07:37:26,195 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 331s elapsed
+2026-08-15 07:37:56,258 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 361s elapsed
+2026-08-15 07:38:26,322 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 391s elapsed
+2026-08-15 07:38:56,393 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 421s elapsed
+2026-08-15 07:39:26,461 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 451s elapsed
+2026-08-15 07:39:56,529 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 481s elapsed
+2026-08-15 07:40:26,598 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 511s elapsed
+2026-08-15 07:40:56,669 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 541s elapsed
+2026-08-15 07:41:26,743 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 571s elapsed
+2026-08-15 07:41:56,820 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 601s elapsed
+2026-08-15 07:42:26,896 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 632s elapsed
+2026-08-15 07:42:56,969 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 662s elapsed
+2026-08-15 07:43:27,042 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 692s elapsed
+2026-08-15 07:43:57,113 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 722s elapsed
+2026-08-15 07:44:27,182 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 752s elapsed
+2026-08-15 07:44:57,251 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 782s elapsed
+2026-08-15 07:45:27,322 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 812s elapsed
+2026-08-15 07:45:57,394 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 842s elapsed
+2026-08-15 07:46:27,473 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 872s elapsed
+2026-08-15 07:46:57,549 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 902s elapsed
+2026-08-15 07:47:27,626 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 932s elapsed
+2026-08-15 07:47:57,701 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 962s elapsed
+2026-08-15 07:48:27,778 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 992s elapsed
+2026-08-15 07:48:57,854 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1022s elapsed
+2026-08-15 07:49:27,928 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1053s elapsed
+2026-08-15 07:49:58,005 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1083s elapsed
+2026-08-15 07:50:28,074 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1113s elapsed
+2026-08-15 07:50:59,064 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1144s elapsed
+2026-08-15 07:51:29,142 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1174s elapsed
+2026-08-15 07:51:59,212 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1204s elapsed
+2026-08-15 07:52:29,284 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1234s elapsed
+2026-08-15 07:52:59,356 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1264s elapsed
+2026-08-15 07:53:29,431 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1294s elapsed
+2026-08-15 07:53:59,508 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1324s elapsed
+2026-08-15 07:54:29,586 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1354s elapsed
+2026-08-15 07:54:59,660 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1384s elapsed
+2026-08-15 07:55:29,727 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1414s elapsed
+2026-08-15 07:55:59,803 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1444s elapsed
+2026-08-15 07:56:29,873 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1475s elapsed
+2026-08-15 07:56:59,980 INFO __main__: iter-01 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1505s elapsed
+2026-08-15 07:57:12,021 INFO __main__: iter-01 | borden_source_inversion | completed (total trials 1; completed=1, errored=0, running=0, pending=0, cancelled=0) | 1517s elapsed
+2026-08-15 07:57:12,027 INFO __main__: Finished iter-01 in 1517s. Log: C:\Users\Mingchen\MemoHarness\jobs\borden-setup-2\iter-01\harbor.console.log
+2026-08-15 07:57:12,057 INFO __main__: Iteration 1: 1 cases — mean reward 0.070 — total tokens 0
+2026-08-15 07:57:12,057 INFO __main__: Bank now has 1 entries.
+2026-08-15 07:57:12,066 INFO memoharness.controllers.local_cli: Controller call-001 started via codex. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-001.output.log
+2026-08-15 07:57:42,095 INFO memoharness.controllers.local_cli: Controller call-001 still running after 30s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-001.output.log
+2026-08-15 07:58:12,102 INFO memoharness.controllers.local_cli: Controller call-001 still running after 60s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-001.output.log
+2026-08-15 07:58:42,110 INFO memoharness.controllers.local_cli: Controller call-001 still running after 90s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-001.output.log
+2026-08-15 07:59:12,117 INFO memoharness.controllers.local_cli: Controller call-001 still running after 120s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-001.output.log
+2026-08-15 07:59:40,128 INFO memoharness.controllers.local_cli: Controller call-001 finished in 148.1s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-001.output.log
+2026-08-15 07:59:40,141 INFO __main__: HarnessImpl update decision: selected controller update (canary disabled)
+2026-08-15 07:59:40,143 INFO __main__: Updated Harbor Codex bundle -> C:\Users\Mingchen\MemoHarness\setups\setup-2\harness_codex
+2026-08-15 07:59:40,154 INFO __main__: Archived Harbor Codex bundle + stats -> artifacts\borden-setup-2\harness/
+2026-08-15 07:59:40,194 INFO __main__: Docker cleanup (stopped containers): Total reclaimed space: 0B
+2026-08-15 07:59:40,234 INFO __main__: Docker cleanup (dangling images): Total reclaimed space: 0B
+2026-08-15 07:59:40,621 INFO __main__: === Iteration 2 / 10 (training on 1 tasks) ===
+2026-08-15 07:59:40,621 INFO __main__: Retries disabled by config (experiment.daytona.allow_retries=false); running a single pass without retry rounds.
+2026-08-15 07:59:40,623 INFO __main__: Starting iter-02: 1 task(s): borden_source_inversion. Log: C:\Users\Mingchen\MemoHarness\jobs\borden-setup-2\iter-02\harbor.console.log
+2026-08-15 07:59:41,644 INFO __main__: iter-02 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=0, pending=1, cancelled=0) | 1.0s elapsed
+2026-08-15 07:59:42,655 INFO __main__: iter-02 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 2.0s elapsed
+2026-08-15 08:00:10,721 INFO __main__: iter-02 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 30s elapsed
+2026-08-15 08:00:40,788 INFO __main__: iter-02 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 60s elapsed
+2026-08-15 08:01:10,858 INFO __main__: iter-02 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 90s elapsed
+2026-08-15 08:01:40,958 INFO __main__: iter-02 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 120s elapsed
+2026-08-15 08:02:11,032 INFO __main__: iter-02 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 150s elapsed
+2026-08-15 08:02:41,103 INFO __main__: iter-02 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 180s elapsed
+2026-08-15 08:03:11,169 INFO __main__: iter-02 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 211s elapsed
+2026-08-15 08:03:41,243 INFO __main__: iter-02 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 241s elapsed
+2026-08-15 08:04:11,316 INFO __main__: iter-02 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 271s elapsed
+2026-08-15 08:04:41,391 INFO __main__: iter-02 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 301s elapsed
+2026-08-15 08:05:11,464 INFO __main__: iter-02 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 331s elapsed
+2026-08-15 08:05:41,536 INFO __main__: iter-02 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 361s elapsed
+2026-08-15 08:06:11,608 INFO __main__: iter-02 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 391s elapsed
+2026-08-15 08:06:41,684 INFO __main__: iter-02 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 421s elapsed
+2026-08-15 08:07:11,758 INFO __main__: iter-02 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 451s elapsed
+2026-08-15 08:07:41,835 INFO __main__: iter-02 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 481s elapsed
+2026-08-15 08:08:11,912 INFO __main__: iter-02 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 511s elapsed
+2026-08-15 08:08:41,984 INFO __main__: iter-02 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 541s elapsed
+2026-08-15 08:09:12,059 INFO __main__: iter-02 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 571s elapsed
+2026-08-15 08:09:42,132 INFO __main__: iter-02 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 602s elapsed
+2026-08-15 08:10:12,205 INFO __main__: iter-02 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 632s elapsed
+2026-08-15 08:10:42,283 INFO __main__: iter-02 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 662s elapsed
+2026-08-15 08:11:12,360 INFO __main__: iter-02 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 692s elapsed
+2026-08-15 08:11:42,434 INFO __main__: iter-02 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 722s elapsed
+2026-08-15 08:12:12,506 INFO __main__: iter-02 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 752s elapsed
+2026-08-15 08:12:42,582 INFO __main__: iter-02 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 782s elapsed
+2026-08-15 08:13:12,659 INFO __main__: iter-02 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 812s elapsed
+2026-08-15 08:13:42,734 INFO __main__: iter-02 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 842s elapsed
+2026-08-15 08:14:09,837 WARNING __main__: iter-02 | borden_source_inversion | observed exception task(s) borden_source_inversion and all shard tasks reached terminal state; terminating harbor run early.
+2026-08-15 08:14:09,839 INFO __main__: iter-02 | borden_source_inversion | terminated after shard exception drain (borden_source_inversion) | 869s elapsed
+2026-08-15 08:14:09,844 WARNING __main__: iter-02 failed with exit code 1 after 869s. Log: C:\Users\Mingchen\MemoHarness\jobs\borden-setup-2\iter-02\harbor.console.log
+2026-08-15 08:14:09,852 INFO __main__: Iteration 2: 1 cases — mean reward 0.000 — total tokens 0
+2026-08-15 08:14:09,852 INFO __main__: Consecutive-failure trigger: case 'borden_source_inversion' hit 2 consecutive failures.
+2026-08-15 08:14:09,852 INFO memoharness.llm.distiller: LLMDistiller: no persistently failing cases — skipping distillation.
+2026-08-15 08:14:09,852 INFO __main__: Distilled 0 global pattern(s) at iteration 2.
+2026-08-15 08:14:09,877 INFO __main__: Refreshed Harbor Codex bundle support docs from 0 distilled pattern(s).
+2026-08-15 08:14:09,877 INFO __main__: Bank now has 2 entries.
+2026-08-15 08:14:09,886 INFO memoharness.controllers.local_cli: Controller call-002 started via codex. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-002.output.log
+2026-08-15 08:14:40,113 INFO memoharness.controllers.local_cli: Controller call-002 still running after 30s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-002.output.log
+2026-08-15 08:15:10,123 INFO memoharness.controllers.local_cli: Controller call-002 still running after 60s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-002.output.log
+2026-08-15 08:15:40,131 INFO memoharness.controllers.local_cli: Controller call-002 still running after 90s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-002.output.log
+2026-08-15 08:16:10,141 INFO memoharness.controllers.local_cli: Controller call-002 still running after 120s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-002.output.log
+2026-08-15 08:16:40,151 INFO memoharness.controllers.local_cli: Controller call-002 still running after 150s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-002.output.log
+2026-08-15 08:16:44,153 INFO memoharness.controllers.local_cli: Controller call-002 finished in 154.3s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-002.output.log
+2026-08-15 08:16:44,173 INFO __main__: HarnessImpl update decision: selected controller update (canary disabled)
+2026-08-15 08:16:44,175 INFO __main__: Updated Harbor Codex bundle -> C:\Users\Mingchen\MemoHarness\setups\setup-2\harness_codex
+2026-08-15 08:16:44,193 INFO __main__: Archived Harbor Codex bundle + stats -> artifacts\borden-setup-2\harness/
+2026-08-15 08:16:44,236 INFO __main__: Docker cleanup (stopped containers): Total reclaimed space: 0B
+2026-08-15 08:16:44,280 INFO __main__: Docker cleanup (dangling images): Total reclaimed space: 0B
+2026-08-15 08:16:44,640 INFO __main__: === Iteration 3 / 10 (training on 1 tasks) ===
+2026-08-15 08:16:44,640 INFO __main__: Retries disabled by config (experiment.daytona.allow_retries=false); running a single pass without retry rounds.
+2026-08-15 08:16:44,642 INFO __main__: Starting iter-03: 1 task(s): borden_source_inversion. Log: C:\Users\Mingchen\MemoHarness\jobs\borden-setup-2\iter-03\harbor.console.log
+2026-08-15 08:16:45,667 INFO __main__: iter-03 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=0, pending=1, cancelled=0) | 1.0s elapsed
+2026-08-15 08:16:46,679 INFO __main__: iter-03 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 2.0s elapsed
+2026-08-15 08:17:14,748 INFO __main__: iter-03 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 30s elapsed
+2026-08-15 08:17:44,815 INFO __main__: iter-03 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 60s elapsed
+2026-08-15 08:18:14,884 INFO __main__: iter-03 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 90s elapsed
+2026-08-15 08:18:44,983 INFO __main__: iter-03 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 120s elapsed
+2026-08-15 08:19:15,056 INFO __main__: iter-03 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 150s elapsed
+2026-08-15 08:19:45,129 INFO __main__: iter-03 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 180s elapsed
+2026-08-15 08:20:15,202 INFO __main__: iter-03 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 211s elapsed
+2026-08-15 08:20:45,276 INFO __main__: iter-03 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 241s elapsed
+2026-08-15 08:21:15,355 INFO __main__: iter-03 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 271s elapsed
+2026-08-15 08:21:45,428 INFO __main__: iter-03 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 301s elapsed
+2026-08-15 08:22:15,504 INFO __main__: iter-03 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 331s elapsed
+2026-08-15 08:22:45,577 INFO __main__: iter-03 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 361s elapsed
+2026-08-15 08:23:15,651 INFO __main__: iter-03 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 391s elapsed
+2026-08-15 08:23:45,725 INFO __main__: iter-03 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 421s elapsed
+2026-08-15 08:24:15,799 INFO __main__: iter-03 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 451s elapsed
+2026-08-15 08:24:45,873 INFO __main__: iter-03 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 481s elapsed
+2026-08-15 08:25:15,948 INFO __main__: iter-03 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 511s elapsed
+2026-08-15 08:25:46,020 INFO __main__: iter-03 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 541s elapsed
+2026-08-15 08:26:16,100 INFO __main__: iter-03 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 571s elapsed
+2026-08-15 08:26:46,175 INFO __main__: iter-03 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 602s elapsed
+2026-08-15 08:27:16,248 INFO __main__: iter-03 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 632s elapsed
+2026-08-15 08:27:46,318 INFO __main__: iter-03 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 662s elapsed
+2026-08-15 08:28:16,385 INFO __main__: iter-03 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 692s elapsed
+2026-08-15 08:28:46,451 INFO __main__: iter-03 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 722s elapsed
+2026-08-15 08:29:16,568 INFO __main__: iter-03 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 752s elapsed
+2026-08-15 08:29:19,599 INFO __main__: iter-03 | borden_source_inversion | all shard task results are terminal; waiting up to 90s for harbor to exit.
+2026-08-15 08:29:19,599 INFO __main__: iter-03 | borden_source_inversion | completed (total trials 1; completed=1, errored=0, running=0, pending=0, cancelled=0) | 755s elapsed
+2026-08-15 08:29:20,605 INFO __main__: Finished iter-03 in 756s. Log: C:\Users\Mingchen\MemoHarness\jobs\borden-setup-2\iter-03\harbor.console.log
+2026-08-15 08:29:20,645 INFO __main__: Iteration 3: 1 cases — mean reward 0.070 — total tokens 0
+2026-08-15 08:29:20,645 INFO __main__: Consecutive-failure trigger: case 'borden_source_inversion' hit 2 consecutive failures.
+2026-08-15 08:29:26,777 INFO httpx: HTTP Request: POST http://host.docker.internal:8089/v1/chat/completions "HTTP/1.1 200 OK"
+2026-08-15 08:29:26,785 INFO memoharness.llm.distiller: LLMDistiller: distilled 0 global pattern(s) at iteration 3.
+2026-08-15 08:29:26,785 INFO __main__: Distilled 0 global pattern(s) at iteration 3.
+2026-08-15 08:29:26,809 INFO __main__: Refreshed Harbor Codex bundle support docs from 0 distilled pattern(s).
+2026-08-15 08:29:26,809 INFO __main__: Bank now has 3 entries.
+2026-08-15 08:29:26,817 INFO memoharness.controllers.local_cli: Controller call-003 started via codex. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-003.output.log
+2026-08-15 08:29:56,853 INFO memoharness.controllers.local_cli: Controller call-003 still running after 30s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-003.output.log
+2026-08-15 08:30:26,862 INFO memoharness.controllers.local_cli: Controller call-003 still running after 60s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-003.output.log
+2026-08-15 08:30:56,870 INFO memoharness.controllers.local_cli: Controller call-003 still running after 90s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-003.output.log
+2026-08-15 08:31:26,877 INFO memoharness.controllers.local_cli: Controller call-003 still running after 120s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-003.output.log
+2026-08-15 08:31:56,885 INFO memoharness.controllers.local_cli: Controller call-003 still running after 150s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-003.output.log
+2026-08-15 08:32:01,888 INFO memoharness.controllers.local_cli: Controller call-003 finished in 155.1s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-003.output.log
+2026-08-15 08:32:01,898 INFO __main__: HarnessImpl update decision: selected controller update (canary disabled)
+2026-08-15 08:32:01,900 INFO __main__: Updated Harbor Codex bundle -> C:\Users\Mingchen\MemoHarness\setups\setup-2\harness_codex
+2026-08-15 08:32:01,908 INFO __main__: Archived Harbor Codex bundle + stats -> artifacts\borden-setup-2\harness/
+2026-08-15 08:32:01,946 INFO __main__: Docker cleanup (stopped containers): Total reclaimed space: 0B
+2026-08-15 08:32:01,984 INFO __main__: Docker cleanup (dangling images): Total reclaimed space: 0B
+2026-08-15 08:32:02,251 INFO __main__: === Iteration 4 / 10 (training on 1 tasks) ===
+2026-08-15 08:32:02,251 INFO __main__: Retries disabled by config (experiment.daytona.allow_retries=false); running a single pass without retry rounds.
+2026-08-15 08:32:02,253 INFO __main__: Starting iter-04: 1 task(s): borden_source_inversion. Log: C:\Users\Mingchen\MemoHarness\jobs\borden-setup-2\iter-04\harbor.console.log
+2026-08-15 08:32:03,273 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=0, pending=1, cancelled=0) | 1.0s elapsed
+2026-08-15 08:32:04,282 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 2.0s elapsed
+2026-08-15 08:32:32,350 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 30s elapsed
+2026-08-15 08:33:02,412 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 60s elapsed
+2026-08-15 08:33:32,477 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 90s elapsed
+2026-08-15 08:34:02,561 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 120s elapsed
+2026-08-15 08:34:32,627 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 150s elapsed
+2026-08-15 08:35:02,695 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 180s elapsed
+2026-08-15 08:35:32,763 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 211s elapsed
+2026-08-15 08:36:02,829 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 241s elapsed
+2026-08-15 08:36:32,894 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 271s elapsed
+2026-08-15 08:37:02,962 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 301s elapsed
+2026-08-15 08:37:33,028 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 331s elapsed
+2026-08-15 08:38:03,095 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 361s elapsed
+2026-08-15 08:38:33,160 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 391s elapsed
+2026-08-15 08:39:03,227 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 421s elapsed
+2026-08-15 08:39:33,294 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 451s elapsed
+2026-08-15 08:40:03,362 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 481s elapsed
+2026-08-15 08:40:33,430 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 511s elapsed
+2026-08-15 08:41:03,496 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 541s elapsed
+2026-08-15 08:41:33,560 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 571s elapsed
+2026-08-15 08:42:03,625 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 601s elapsed
+2026-08-15 08:42:33,692 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 631s elapsed
+2026-08-15 08:43:03,759 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 662s elapsed
+2026-08-15 08:43:33,824 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 692s elapsed
+2026-08-15 08:44:03,891 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 722s elapsed
+2026-08-15 08:44:33,959 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 752s elapsed
+2026-08-15 08:45:04,027 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 782s elapsed
+2026-08-15 08:45:34,093 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 812s elapsed
+2026-08-15 08:46:04,159 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 842s elapsed
+2026-08-15 08:46:34,249 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 872s elapsed
+2026-08-15 08:47:04,319 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 902s elapsed
+2026-08-15 08:47:34,383 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 932s elapsed
+2026-08-15 08:48:04,450 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 962s elapsed
+2026-08-15 08:48:34,523 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 992s elapsed
+2026-08-15 08:49:04,591 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1022s elapsed
+2026-08-15 08:49:34,657 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1052s elapsed
+2026-08-15 08:50:04,723 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1082s elapsed
+2026-08-15 08:50:34,790 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1113s elapsed
+2026-08-15 08:51:04,858 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1143s elapsed
+2026-08-15 08:51:34,924 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1173s elapsed
+2026-08-15 08:52:04,992 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1203s elapsed
+2026-08-15 08:52:35,058 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1233s elapsed
+2026-08-15 08:53:05,122 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1263s elapsed
+2026-08-15 08:53:35,193 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1293s elapsed
+2026-08-15 08:54:05,261 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1323s elapsed
+2026-08-15 08:54:35,338 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1353s elapsed
+2026-08-15 08:55:05,405 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1383s elapsed
+2026-08-15 08:55:35,473 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1413s elapsed
+2026-08-15 08:56:05,541 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1443s elapsed
+2026-08-15 08:56:35,612 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1473s elapsed
+2026-08-15 08:57:05,683 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1503s elapsed
+2026-08-15 08:57:35,752 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1533s elapsed
+2026-08-15 08:58:05,821 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1564s elapsed
+2026-08-15 08:58:35,890 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1594s elapsed
+2026-08-15 08:59:05,958 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1624s elapsed
+2026-08-15 08:59:36,022 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1654s elapsed
+2026-08-15 09:00:06,091 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1684s elapsed
+2026-08-15 09:00:36,160 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1714s elapsed
+2026-08-15 09:01:06,224 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1744s elapsed
+2026-08-15 09:01:36,292 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1774s elapsed
+2026-08-15 09:02:06,362 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1804s elapsed
+2026-08-15 09:02:36,436 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1834s elapsed
+2026-08-15 09:03:06,506 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1864s elapsed
+2026-08-15 09:03:36,572 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1894s elapsed
+2026-08-15 09:03:58,646 INFO __main__: iter-04 | borden_source_inversion | detected AgentTimeoutError for borden_source_inversion; letting harbor run artifact collection + verification (backstop 1800s).
+2026-08-15 09:04:06,690 INFO __main__: iter-04 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1924s elapsed
+2026-08-15 09:04:15,728 INFO __main__: iter-04 | borden_source_inversion | completed (total trials 1; completed=1, errored=1, running=0, pending=0, cancelled=0; exception_types=AgentTimeoutError) | 1933s elapsed
+2026-08-15 09:04:15,733 INFO __main__: Finished iter-04 in 1933s. Log: C:\Users\Mingchen\MemoHarness\jobs\borden-setup-2\iter-04\harbor.console.log
+2026-08-15 09:04:15,759 INFO __main__: Iteration 4: 1 cases — mean reward 0.070 — total tokens 0
+2026-08-15 09:04:15,759 INFO __main__: Consecutive-failure trigger: case 'borden_source_inversion' hit 2 consecutive failures.
+2026-08-15 09:04:18,452 INFO httpx: HTTP Request: POST http://host.docker.internal:8089/v1/chat/completions "HTTP/1.1 200 OK"
+2026-08-15 09:04:18,453 INFO memoharness.llm.distiller: LLMDistiller: distilled 0 global pattern(s) at iteration 4.
+2026-08-15 09:04:18,453 INFO __main__: Distilled 0 global pattern(s) at iteration 4.
+2026-08-15 09:04:18,472 INFO __main__: Refreshed Harbor Codex bundle support docs from 0 distilled pattern(s).
+2026-08-15 09:04:18,472 INFO __main__: Bank now has 4 entries.
+2026-08-15 09:04:18,480 INFO memoharness.controllers.local_cli: Controller call-004 started via codex. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-004.output.log
+2026-08-15 09:04:49,470 INFO memoharness.controllers.local_cli: Controller call-004 still running after 31s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-004.output.log
+2026-08-15 09:05:19,478 INFO memoharness.controllers.local_cli: Controller call-004 still running after 61s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-004.output.log
+2026-08-15 09:05:49,487 INFO memoharness.controllers.local_cli: Controller call-004 still running after 91s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-004.output.log
+2026-08-15 09:06:19,495 INFO memoharness.controllers.local_cli: Controller call-004 still running after 121s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-004.output.log
+2026-08-15 09:06:49,503 INFO memoharness.controllers.local_cli: Controller call-004 still running after 151s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-004.output.log
+2026-08-15 09:07:19,511 INFO memoharness.controllers.local_cli: Controller call-004 still running after 181s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-004.output.log
+2026-08-15 09:07:49,519 INFO memoharness.controllers.local_cli: Controller call-004 still running after 211s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-004.output.log
+2026-08-15 09:08:19,528 INFO memoharness.controllers.local_cli: Controller call-004 still running after 241s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-004.output.log
+2026-08-15 09:08:42,534 INFO memoharness.controllers.local_cli: Controller call-004 finished in 264.1s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-004.output.log
+2026-08-15 09:08:42,544 INFO __main__: HarnessImpl update decision: selected controller update (canary disabled)
+2026-08-15 09:08:42,545 INFO __main__: Updated Harbor Codex bundle -> C:\Users\Mingchen\MemoHarness\setups\setup-2\harness_codex
+2026-08-15 09:08:42,555 INFO __main__: Archived Harbor Codex bundle + stats -> artifacts\borden-setup-2\harness/
+2026-08-15 09:08:42,597 INFO __main__: Docker cleanup (stopped containers): Total reclaimed space: 0B
+2026-08-15 09:08:42,640 INFO __main__: Docker cleanup (dangling images): Total reclaimed space: 0B
+2026-08-15 09:08:42,949 INFO __main__: === Iteration 5 / 10 (training on 1 tasks) ===
+2026-08-15 09:08:42,949 INFO __main__: Retries disabled by config (experiment.daytona.allow_retries=false); running a single pass without retry rounds.
+2026-08-15 09:08:42,952 INFO __main__: Starting iter-05: 1 task(s): borden_source_inversion. Log: C:\Users\Mingchen\MemoHarness\jobs\borden-setup-2\iter-05\harbor.console.log
+2026-08-15 09:08:43,975 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=0, pending=1, cancelled=0) | 1.0s elapsed
+2026-08-15 09:08:44,984 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 2.0s elapsed
+2026-08-15 09:09:13,055 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 30s elapsed
+2026-08-15 09:09:43,127 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 60s elapsed
+2026-08-15 09:10:13,190 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 90s elapsed
+2026-08-15 09:10:43,252 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 120s elapsed
+2026-08-15 09:11:13,324 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 150s elapsed
+2026-08-15 09:11:43,417 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 180s elapsed
+2026-08-15 09:12:13,485 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 211s elapsed
+2026-08-15 09:12:43,552 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 241s elapsed
+2026-08-15 09:13:13,620 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 271s elapsed
+2026-08-15 09:13:43,687 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 301s elapsed
+2026-08-15 09:14:13,758 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 331s elapsed
+2026-08-15 09:14:43,825 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 361s elapsed
+2026-08-15 09:15:13,890 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 391s elapsed
+2026-08-15 09:15:43,957 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 421s elapsed
+2026-08-15 09:16:14,857 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 452s elapsed
+2026-08-15 09:16:44,928 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 482s elapsed
+2026-08-15 09:17:15,002 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 512s elapsed
+2026-08-15 09:17:45,083 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 542s elapsed
+2026-08-15 09:18:15,168 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 572s elapsed
+2026-08-15 09:18:45,248 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 602s elapsed
+2026-08-15 09:19:15,332 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 632s elapsed
+2026-08-15 09:19:45,415 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 662s elapsed
+2026-08-15 09:20:15,495 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 693s elapsed
+2026-08-15 09:20:45,572 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 723s elapsed
+2026-08-15 09:21:15,645 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 753s elapsed
+2026-08-15 09:21:45,718 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 783s elapsed
+2026-08-15 09:22:15,798 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 813s elapsed
+2026-08-15 09:22:45,868 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 843s elapsed
+2026-08-15 09:23:15,937 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 873s elapsed
+2026-08-15 09:23:46,009 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 903s elapsed
+2026-08-15 09:24:16,080 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 933s elapsed
+2026-08-15 09:24:46,148 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 963s elapsed
+2026-08-15 09:25:16,219 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 993s elapsed
+2026-08-15 09:25:46,296 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1023s elapsed
+2026-08-15 09:26:16,371 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1053s elapsed
+2026-08-15 09:26:46,442 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1083s elapsed
+2026-08-15 09:27:16,522 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1114s elapsed
+2026-08-15 09:27:46,592 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1144s elapsed
+2026-08-15 09:28:16,662 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1174s elapsed
+2026-08-15 09:28:46,731 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1204s elapsed
+2026-08-15 09:29:16,812 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1234s elapsed
+2026-08-15 09:29:46,882 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1264s elapsed
+2026-08-15 09:30:16,954 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1294s elapsed
+2026-08-15 09:30:47,024 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1324s elapsed
+2026-08-15 09:31:17,095 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1354s elapsed
+2026-08-15 09:31:47,163 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1384s elapsed
+2026-08-15 09:32:17,243 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1414s elapsed
+2026-08-15 09:32:47,319 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1444s elapsed
+2026-08-15 09:33:17,394 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1474s elapsed
+2026-08-15 09:33:47,472 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1505s elapsed
+2026-08-15 09:34:17,547 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1535s elapsed
+2026-08-15 09:34:47,621 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1565s elapsed
+2026-08-15 09:35:17,690 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1595s elapsed
+2026-08-15 09:35:47,763 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1625s elapsed
+2026-08-15 09:36:17,831 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1655s elapsed
+2026-08-15 09:36:47,903 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1685s elapsed
+2026-08-15 09:37:17,979 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1715s elapsed
+2026-08-15 09:37:48,050 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1745s elapsed
+2026-08-15 09:38:18,124 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1775s elapsed
+2026-08-15 09:38:48,203 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1805s elapsed
+2026-08-15 09:39:18,276 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1835s elapsed
+2026-08-15 09:39:48,345 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1865s elapsed
+2026-08-15 09:40:18,419 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1895s elapsed
+2026-08-15 09:40:48,492 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1926s elapsed
+2026-08-15 09:41:18,560 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1956s elapsed
+2026-08-15 09:41:33,628 INFO __main__: iter-05 | borden_source_inversion | detected AgentTimeoutError for borden_source_inversion; letting harbor run artifact collection + verification (backstop 1800s).
+2026-08-15 09:41:48,685 INFO __main__: iter-05 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1986s elapsed
+2026-08-15 09:41:50,717 WARNING __main__: iter-05 | borden_source_inversion | observed exception task(s) borden_source_inversion and all shard tasks reached terminal state; terminating harbor run early.
+2026-08-15 09:41:50,734 INFO __main__: iter-05 | borden_source_inversion | terminated after shard exception drain (borden_source_inversion) | 1988s elapsed
+2026-08-15 09:41:50,740 WARNING __main__: iter-05 failed with exit code 1 after 1988s. Log: C:\Users\Mingchen\MemoHarness\jobs\borden-setup-2\iter-05\harbor.console.log
+2026-08-15 09:41:50,755 INFO __main__: Iteration 5: 1 cases — mean reward 0.123 — total tokens 0
+2026-08-15 09:41:50,755 INFO __main__: Consecutive-failure trigger: case 'borden_source_inversion' hit 2 consecutive failures.
+2026-08-15 09:41:54,050 INFO httpx: HTTP Request: POST http://host.docker.internal:8089/v1/chat/completions "HTTP/1.1 200 OK"
+2026-08-15 09:41:54,051 INFO memoharness.llm.distiller: LLMDistiller: distilled 0 global pattern(s) at iteration 5.
+2026-08-15 09:41:54,051 INFO __main__: Distilled 0 global pattern(s) at iteration 5.
+2026-08-15 09:41:54,075 INFO __main__: Refreshed Harbor Codex bundle support docs from 0 distilled pattern(s).
+2026-08-15 09:41:54,075 INFO __main__: Bank now has 5 entries.
+2026-08-15 09:41:54,085 INFO memoharness.controllers.local_cli: Controller call-005 started via codex. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-005.output.log
+2026-08-15 09:42:24,169 INFO memoharness.controllers.local_cli: Controller call-005 still running after 30s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-005.output.log
+2026-08-15 09:42:54,177 INFO memoharness.controllers.local_cli: Controller call-005 still running after 60s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-005.output.log
+2026-08-15 09:43:24,186 INFO memoharness.controllers.local_cli: Controller call-005 still running after 90s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-005.output.log
+2026-08-15 09:43:48,195 INFO memoharness.controllers.local_cli: Controller call-005 finished in 114.1s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-005.output.log
+2026-08-15 09:43:48,212 INFO __main__: HarnessImpl update decision: selected controller update (canary disabled)
+2026-08-15 09:43:48,214 INFO __main__: Updated Harbor Codex bundle -> C:\Users\Mingchen\MemoHarness\setups\setup-2\harness_codex
+2026-08-15 09:43:48,226 INFO __main__: Archived Harbor Codex bundle + stats -> artifacts\borden-setup-2\harness/
+2026-08-15 09:43:48,274 INFO __main__: Docker cleanup (stopped containers): Total reclaimed space: 0B
+2026-08-15 09:43:48,319 INFO __main__: Docker cleanup (dangling images): Total reclaimed space: 0B
+2026-08-15 09:43:48,705 INFO __main__: === Iteration 6 / 10 (training on 1 tasks) ===
+2026-08-15 09:43:48,705 INFO __main__: Retries disabled by config (experiment.daytona.allow_retries=false); running a single pass without retry rounds.
+2026-08-15 09:43:48,706 INFO __main__: Starting iter-06: 1 task(s): borden_source_inversion. Log: C:\Users\Mingchen\MemoHarness\jobs\borden-setup-2\iter-06\harbor.console.log
+2026-08-15 09:43:49,720 INFO __main__: iter-06 | borden_source_inversion | running harbor | 1.0s elapsed
+2026-08-15 09:43:50,733 INFO __main__: iter-06 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 2.0s elapsed
+2026-08-15 09:44:18,823 INFO __main__: iter-06 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 30s elapsed
+2026-08-15 09:44:48,900 INFO __main__: iter-06 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 60s elapsed
+2026-08-15 09:45:18,971 INFO __main__: iter-06 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 90s elapsed
+2026-08-15 09:45:49,065 INFO __main__: iter-06 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 120s elapsed
+2026-08-15 09:46:19,136 INFO __main__: iter-06 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 150s elapsed
+2026-08-15 09:46:49,205 INFO __main__: iter-06 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 180s elapsed
+2026-08-15 09:46:59,264 WARNING __main__: iter-06 | borden_source_inversion | observed exception task(s) borden_source_inversion and all shard tasks reached terminal state; terminating harbor run early.
+2026-08-15 09:46:59,266 INFO __main__: iter-06 | borden_source_inversion | terminated after shard exception drain (borden_source_inversion) | 191s elapsed
+2026-08-15 09:46:59,270 WARNING __main__: iter-06 failed with exit code 1 after 191s. Log: C:\Users\Mingchen\MemoHarness\jobs\borden-setup-2\iter-06\harbor.console.log
+2026-08-15 09:46:59,280 INFO __main__: Iteration 6: 1 cases — mean reward 0.000 — total tokens 0
+2026-08-15 09:46:59,280 INFO __main__: Consecutive-failure trigger: case 'borden_source_inversion' hit 2 consecutive failures.
+2026-08-15 09:47:09,544 INFO httpx: HTTP Request: POST http://host.docker.internal:8089/v1/chat/completions "HTTP/1.1 200 OK"
+2026-08-15 09:47:09,544 INFO memoharness.llm.distiller: LLMDistiller: distilled 0 global pattern(s) at iteration 6.
+2026-08-15 09:47:09,544 INFO __main__: Distilled 0 global pattern(s) at iteration 6.
+2026-08-15 09:47:09,567 INFO __main__: Refreshed Harbor Codex bundle support docs from 0 distilled pattern(s).
+2026-08-15 09:47:09,567 INFO __main__: Bank now has 6 entries.
+2026-08-15 09:47:09,576 INFO memoharness.controllers.local_cli: Controller call-006 started via codex. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-006.output.log
+2026-08-15 09:47:39,848 INFO memoharness.controllers.local_cli: Controller call-006 still running after 30s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-006.output.log
+2026-08-15 09:48:09,856 INFO memoharness.controllers.local_cli: Controller call-006 still running after 60s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-006.output.log
+2026-08-15 09:48:39,864 INFO memoharness.controllers.local_cli: Controller call-006 still running after 90s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-006.output.log
+2026-08-15 09:49:09,873 INFO memoharness.controllers.local_cli: Controller call-006 still running after 120s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-006.output.log
+2026-08-15 09:49:13,876 INFO memoharness.controllers.local_cli: Controller call-006 finished in 124.3s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-006.output.log
+2026-08-15 09:49:13,889 INFO __main__: HarnessImpl update decision: selected controller update (canary disabled)
+2026-08-15 09:49:13,890 INFO __main__: Updated Harbor Codex bundle -> C:\Users\Mingchen\MemoHarness\setups\setup-2\harness_codex
+2026-08-15 09:49:13,901 INFO __main__: Archived Harbor Codex bundle + stats -> artifacts\borden-setup-2\harness/
+2026-08-15 09:49:13,947 INFO __main__: Docker cleanup (stopped containers): Total reclaimed space: 0B
+2026-08-15 09:49:13,995 INFO __main__: Docker cleanup (dangling images): Total reclaimed space: 0B
+2026-08-15 09:49:14,321 INFO __main__: === Iteration 7 / 10 (training on 1 tasks) ===
+2026-08-15 09:49:14,321 INFO __main__: Retries disabled by config (experiment.daytona.allow_retries=false); running a single pass without retry rounds.
+2026-08-15 09:49:14,323 INFO __main__: Starting iter-07: 1 task(s): borden_source_inversion. Log: C:\Users\Mingchen\MemoHarness\jobs\borden-setup-2\iter-07\harbor.console.log
+2026-08-15 09:49:15,336 INFO __main__: iter-07 | borden_source_inversion | running harbor | 1.0s elapsed
+2026-08-15 09:49:16,348 INFO __main__: iter-07 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 2.0s elapsed
+2026-08-15 09:49:44,428 INFO __main__: iter-07 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 30s elapsed
+2026-08-15 09:50:14,493 INFO __main__: iter-07 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 60s elapsed
+2026-08-15 09:50:44,559 INFO __main__: iter-07 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 90s elapsed
+2026-08-15 09:51:14,642 INFO __main__: iter-07 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 120s elapsed
+2026-08-15 09:51:44,714 INFO __main__: iter-07 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 150s elapsed
+2026-08-15 09:52:14,786 INFO __main__: iter-07 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 180s elapsed
+2026-08-15 09:52:44,857 INFO __main__: iter-07 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 211s elapsed
+2026-08-15 09:53:14,929 INFO __main__: iter-07 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 241s elapsed
+2026-08-15 09:53:45,002 INFO __main__: iter-07 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 271s elapsed
+2026-08-15 09:54:15,074 INFO __main__: iter-07 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 301s elapsed
+2026-08-15 09:54:45,145 INFO __main__: iter-07 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 331s elapsed
+2026-08-15 09:55:15,216 INFO __main__: iter-07 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 361s elapsed
+2026-08-15 09:55:45,289 INFO __main__: iter-07 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 391s elapsed
+2026-08-15 09:56:15,356 INFO __main__: iter-07 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 421s elapsed
+2026-08-15 09:56:45,428 INFO __main__: iter-07 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 451s elapsed
+2026-08-15 09:57:15,507 INFO __main__: iter-07 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 481s elapsed
+2026-08-15 09:57:45,584 INFO __main__: iter-07 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 511s elapsed
+2026-08-15 09:58:15,657 INFO __main__: iter-07 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 541s elapsed
+2026-08-15 09:58:45,727 INFO __main__: iter-07 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 571s elapsed
+2026-08-15 09:59:15,799 INFO __main__: iter-07 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 601s elapsed
+2026-08-15 09:59:45,871 INFO __main__: iter-07 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 632s elapsed
+2026-08-15 10:00:15,944 INFO __main__: iter-07 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 662s elapsed
+2026-08-15 10:00:46,017 INFO __main__: iter-07 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 692s elapsed
+2026-08-15 10:01:16,091 INFO __main__: iter-07 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 722s elapsed
+2026-08-15 10:01:46,162 INFO __main__: iter-07 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 752s elapsed
+2026-08-15 10:02:16,232 INFO __main__: iter-07 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 782s elapsed
+2026-08-15 10:02:46,302 INFO __main__: iter-07 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 812s elapsed
+2026-08-15 10:03:16,372 INFO __main__: iter-07 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 842s elapsed
+2026-08-15 10:03:46,438 INFO __main__: iter-07 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 872s elapsed
+2026-08-15 10:04:16,506 INFO __main__: iter-07 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 902s elapsed
+2026-08-15 10:04:46,576 INFO __main__: iter-07 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 932s elapsed
+2026-08-15 10:05:16,649 INFO __main__: iter-07 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 962s elapsed
+2026-08-15 10:05:46,720 INFO __main__: iter-07 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 992s elapsed
+2026-08-15 10:06:16,824 INFO __main__: iter-07 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 1023s elapsed
+2026-08-15 10:06:24,900 INFO __main__: iter-07 | borden_source_inversion | all shard task results are terminal; waiting up to 90s for harbor to exit.
+2026-08-15 10:06:24,901 INFO __main__: iter-07 | borden_source_inversion | completed (total trials 1; completed=1, errored=0, running=0, pending=0, cancelled=0) | 1031s elapsed
+2026-08-15 10:06:25,911 INFO __main__: Finished iter-07 in 1032s. Log: C:\Users\Mingchen\MemoHarness\jobs\borden-setup-2\iter-07\harbor.console.log
+2026-08-15 10:06:25,928 INFO __main__: Iteration 7: 1 cases — mean reward 0.072 — total tokens 0
+2026-08-15 10:06:25,928 INFO __main__: Consecutive-failure trigger: case 'borden_source_inversion' hit 2 consecutive failures.
+2026-08-15 10:06:27,926 INFO httpx: HTTP Request: POST http://host.docker.internal:8089/v1/chat/completions "HTTP/1.1 200 OK"
+2026-08-15 10:06:27,927 INFO memoharness.llm.distiller: LLMDistiller: distilled 0 global pattern(s) at iteration 7.
+2026-08-15 10:06:27,927 INFO __main__: Distilled 0 global pattern(s) at iteration 7.
+2026-08-15 10:06:27,953 INFO __main__: Refreshed Harbor Codex bundle support docs from 0 distilled pattern(s).
+2026-08-15 10:06:27,954 INFO __main__: Bank now has 7 entries.
+2026-08-15 10:06:27,961 INFO memoharness.controllers.local_cli: Controller call-007 started via codex. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-007.output.log
+2026-08-15 10:06:58,263 INFO memoharness.controllers.local_cli: Controller call-007 still running after 30s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-007.output.log
+2026-08-15 10:07:28,272 INFO memoharness.controllers.local_cli: Controller call-007 still running after 60s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-007.output.log
+2026-08-15 10:07:58,283 INFO memoharness.controllers.local_cli: Controller call-007 still running after 90s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-007.output.log
+2026-08-15 10:08:22,291 INFO memoharness.controllers.local_cli: Controller call-007 finished in 114.3s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-007.output.log
+2026-08-15 10:08:22,304 INFO __main__: HarnessImpl update decision: selected controller update (canary disabled)
+2026-08-15 10:08:22,305 INFO __main__: Updated Harbor Codex bundle -> C:\Users\Mingchen\MemoHarness\setups\setup-2\harness_codex
+2026-08-15 10:08:22,348 INFO __main__: Archived Harbor Codex bundle + stats -> artifacts\borden-setup-2\harness/
+2026-08-15 10:08:22,392 INFO __main__: Docker cleanup (stopped containers): Total reclaimed space: 0B
+2026-08-15 10:08:22,433 INFO __main__: Docker cleanup (dangling images): Total reclaimed space: 0B
+2026-08-15 10:08:22,694 INFO __main__: === Iteration 8 / 10 (training on 1 tasks) ===
+2026-08-15 10:08:22,694 INFO __main__: Retries disabled by config (experiment.daytona.allow_retries=false); running a single pass without retry rounds.
+2026-08-15 10:08:22,696 INFO __main__: Starting iter-08: 1 task(s): borden_source_inversion. Log: C:\Users\Mingchen\MemoHarness\jobs\borden-setup-2\iter-08\harbor.console.log
+2026-08-15 10:08:23,717 INFO __main__: iter-08 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=0, pending=1, cancelled=0) | 1.0s elapsed
+2026-08-15 10:08:24,729 INFO __main__: iter-08 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 2.0s elapsed
+2026-08-15 10:08:52,805 INFO __main__: iter-08 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 30s elapsed
+2026-08-15 10:09:22,879 INFO __main__: iter-08 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 60s elapsed
+2026-08-15 10:09:52,948 INFO __main__: iter-08 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 90s elapsed
+2026-08-15 10:10:23,049 INFO __main__: iter-08 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 120s elapsed
+2026-08-15 10:10:53,117 INFO __main__: iter-08 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 150s elapsed
+2026-08-15 10:11:02,174 WARNING __main__: iter-08 | borden_source_inversion | observed exception task(s) borden_source_inversion and all shard tasks reached terminal state; terminating harbor run early.
+2026-08-15 10:11:02,175 INFO __main__: iter-08 | borden_source_inversion | terminated after shard exception drain (borden_source_inversion) | 159s elapsed
+2026-08-15 10:11:02,179 WARNING __main__: iter-08 failed with exit code 1 after 159s. Log: C:\Users\Mingchen\MemoHarness\jobs\borden-setup-2\iter-08\harbor.console.log
+2026-08-15 10:11:02,187 INFO __main__: Iteration 8: 1 cases — mean reward 0.000 — total tokens 0
+2026-08-15 10:11:02,187 INFO __main__: Consecutive-failure trigger: case 'borden_source_inversion' hit 2 consecutive failures.
+2026-08-15 10:11:02,446 INFO httpx: HTTP Request: POST http://host.docker.internal:8089/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-08-15 10:11:02,446 WARNING memoharness.llm.distiller: LLM distiller Chat Completions API call hit a rate limit (retry 1/1); retrying in 5.0s: Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}
+2026-08-15 10:11:07,696 INFO httpx: HTTP Request: POST http://host.docker.internal:8089/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-08-15 10:11:07,697 WARNING memoharness.llm.distiller: LLMDistiller: chat_completions endpoint failed for model nvidia/nemotron-3-super-120b-a12b; retrying with responses: LLM distiller Chat Completions API call failed after 1 rate-limit retries (RateLimitError): Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}
+2026-08-15 10:11:08,239 INFO httpx: HTTP Request: POST http://host.docker.internal:8089/v1/responses "HTTP/1.1 429 Too Many Requests"
+2026-08-15 10:11:08,239 WARNING memoharness.llm.distiller: LLM distiller Responses API call hit a rate limit (retry 1/1); retrying in 5.0s: Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}
+2026-08-15 10:11:13,671 INFO httpx: HTTP Request: POST http://host.docker.internal:8089/v1/responses "HTTP/1.1 429 Too Many Requests"
+Traceback (most recent call last):
+  File "C:\Users\Mingchen\MemoHarness\src\memoharness\llm\retry.py", line 76, in call_with_retries
+    return func()
+  File "C:\Users\Mingchen\MemoHarness\src\memoharness\llm\distiller.py", line 189, in <lambda>
+    lambda: self.client.responses.create(
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        model=self.model,
+        ^^^^^^^^^^^^^^^^^
+        instructions=_SYSTEM_PROMPT,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        input=prompt,
+        ^^^^^^^^^^^^^
+    ),
+    ^
+  File "C:\Users\Mingchen\MemoHarness\.venv\Lib\site-packages\openai\resources\responses\responses.py", line 1016, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/responses",
+        ^^^^^^^^^^^^^
+    ...<47 lines>...
+        stream_cls=Stream[ResponseStreamEvent],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Mingchen\MemoHarness\.venv\Lib\site-packages\openai\_base_client.py", line 1375, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mingchen\MemoHarness\.venv\Lib\site-packages\openai\_base_client.py", line 1148, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Mingchen\MemoHarness\src\memoharness\llm\distiller.py", line 188, in _call_llm
+    response = call_with_retries(
+        lambda: self.client.responses.create(
+    ...<6 lines>...
+        operation="LLM distiller Responses API call",
+    )
+  File "C:\Users\Mingchen\MemoHarness\src\memoharness\llm\retry.py", line 107, in call_with_retries
+    raise RuntimeError(
+    ...<6 lines>...
+    ) from exc
+RuntimeError: LLM distiller Responses API call failed after 1 rate-limit retries (RateLimitError): Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\Mingchen\MemoHarness\src\memoharness\harbor\loop.py", line 6383, in <module>
+    main(sys.argv[1:])
+    ~~~~^^^^^^^^^^^^^^
+  File "C:\Users\Mingchen\MemoHarness\src\memoharness\harbor\loop.py", line 6379, in main
+    loop.run(iterations, eval_after_train=eval_after_train, start_iteration=start_iteration)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mingchen\MemoHarness\src\memoharness\harbor\loop.py", line 3003, in run
+    self._update_bank(learning_results, iteration)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mingchen\MemoHarness\src\memoharness\harbor\loop.py", line 5621, in _update_bank
+    self._distill(iteration)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\Mingchen\MemoHarness\src\memoharness\harbor\loop.py", line 5632, in _distill
+    patterns = self._bank.distill_global_patterns_llm(
+        distiller=self._distiller,
+        current_iteration=iteration,
+    )
+  File "C:\Users\Mingchen\MemoHarness\src\memoharness\bank\experience.py", line 240, in distill_global_patterns_llm
+    patterns = distiller.distill(self, current_iteration)
+  File "C:\Users\Mingchen\MemoHarness\src\memoharness\llm\distiller.py", line 89, in distill
+    raw = self._call_llm(prompt)
+  File "C:\Users\Mingchen\MemoHarness\src\memoharness\llm\distiller.py", line 227, in _call_llm
+    raise RuntimeError(
+    ...<3 lines>...
+    ) from exc
+RuntimeError: LLM distiller API call failed across endpoints (chat_completions -> responses). First error: LLM distiller Chat Completions API call failed after 1 rate-limit retries (RateLimitError): Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}; second error: LLM distiller Responses API call failed after 1 rate-limit retries (RateLimitError): Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}
+2026-08-15 10:23:16,524 INFO __main__: Run ID: borden-setup-2
+2026-08-15 10:23:16,524 INFO __main__: Run console log: C:\Users\Mingchen\MemoHarness\jobs\borden-setup-2\console.log
+2026-08-15 10:23:16,524 INFO __main__: Skipping Daytona sandbox cleanup before run because no Daytona API keys are configured.
+2026-08-15 10:23:16,542 INFO __main__: Resumed ExperienceBank from artifacts\borden-setup-2\bank.pkl (7 entries).
+2026-08-15 10:23:16,552 INFO __main__: Using CodexBundleController (command=codex bundle_root=C:\Users\Mingchen\MemoHarness\setups\setup-2\harness_codex).
+2026-08-15 10:23:16,552 INFO __main__: LLMDistiller enabled (model=nvidia/nemotron-3-super-120b-a12b).
+2026-08-15 10:23:16,554 INFO __main__: Loaded Harbor Codex bundle from C:\Users\Mingchen\MemoHarness\setups\setup-2\harness_codex.
+2026-08-15 10:23:16,555 INFO __main__: Loaded existing train/test split from artifacts\borden-setup-2\bank.pkl.split.json: 1 train (1 active), 0 test.
+2026-08-15 10:23:16,555 INFO __main__: Resumed run from iteration 8: loaded 7 prior iteration(s) with rewards={1: 0.07, 2: 0.0, 3: 0.07, 4: 0.07, 5: 0.123, 6: 0.0, 7: 0.072}
+2026-08-15 10:23:16,555 INFO __main__: === Iteration 8 / 10 (training on 1 tasks) ===
+2026-08-15 10:23:16,555 INFO __main__: Retries disabled by config (experiment.daytona.allow_retries=false); running a single pass without retry rounds.
+2026-08-15 10:23:17,440 INFO __main__: Using Harbor task filter flag --include-task-name (detected from `harbor run -h` (exit=0)).
+2026-08-15 10:23:17,441 INFO __main__: Starting iter-08: 1 task(s): borden_source_inversion. Log: C:\Users\Mingchen\MemoHarness\jobs\borden-setup-2\iter-08\harbor.console.log
+2026-08-15 10:23:17,449 WARNING __main__: iter-08 | borden_source_inversion | observed exception task(s) borden_source_inversion and all shard tasks reached terminal state; terminating harbor run early.
+2026-08-15 10:23:17,450 INFO __main__: iter-08 | borden_source_inversion | terminated after shard exception drain (borden_source_inversion) | 0.0s elapsed
+2026-08-15 10:23:17,454 WARNING __main__: iter-08 failed with exit code 1 after 0.0s. Log: C:\Users\Mingchen\MemoHarness\jobs\borden-setup-2\iter-08\harbor.console.log
+2026-08-15 10:23:17,462 INFO __main__: Iteration 8: 1 cases — mean reward 0.000 — total tokens 0
+2026-08-15 10:23:17,462 INFO __main__: Consecutive-failure trigger: case 'borden_source_inversion' hit 2 consecutive failures.
+2026-08-15 10:23:26,801 INFO httpx: HTTP Request: POST http://host.docker.internal:8089/v1/chat/completions "HTTP/1.1 200 OK"
+2026-08-15 10:23:26,814 INFO memoharness.llm.distiller: LLMDistiller: distilled 0 global pattern(s) at iteration 8.
+2026-08-15 10:23:26,814 INFO __main__: Distilled 0 global pattern(s) at iteration 8.
+2026-08-15 10:23:26,845 INFO __main__: Refreshed Harbor Codex bundle support docs from 0 distilled pattern(s).
+2026-08-15 10:23:26,845 INFO __main__: Bank now has 8 entries.
+2026-08-15 10:23:26,861 INFO memoharness.controllers.local_cli: Controller call-001 started via codex. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-001.output.log
+2026-08-15 10:23:57,514 INFO memoharness.controllers.local_cli: Controller call-001 still running after 31s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-001.output.log
+2026-08-15 10:24:27,524 INFO memoharness.controllers.local_cli: Controller call-001 still running after 61s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-001.output.log
+2026-08-15 10:24:57,540 INFO memoharness.controllers.local_cli: Controller call-001 still running after 91s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-001.output.log
+2026-08-15 10:24:58,542 INFO memoharness.controllers.local_cli: Controller call-001 finished in 91.7s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-001.output.log
+2026-08-15 10:24:58,554 INFO __main__: HarnessImpl update decision: selected controller update (canary disabled)
+2026-08-15 10:24:58,567 INFO __main__: Updated Harbor Codex bundle -> C:\Users\Mingchen\MemoHarness\setups\setup-2\harness_codex
+2026-08-15 10:24:58,576 INFO __main__: Archived Harbor Codex bundle + stats -> artifacts\borden-setup-2\harness/
+2026-08-15 10:25:08,993 INFO __main__: Docker cleanup (stopped containers): Total reclaimed space: 5.36GB
+2026-08-15 10:25:09,039 INFO __main__: Docker cleanup (dangling images): Total reclaimed space: 0B
+2026-08-15 10:25:09,437 INFO __main__: === Iteration 9 / 10 (training on 1 tasks) ===
+2026-08-15 10:25:09,437 INFO __main__: Retries disabled by config (experiment.daytona.allow_retries=false); running a single pass without retry rounds.
+2026-08-15 10:25:09,439 INFO __main__: Starting iter-09: 1 task(s): borden_source_inversion. Log: C:\Users\Mingchen\MemoHarness\jobs\borden-setup-2\iter-09\harbor.console.log
+2026-08-15 10:25:10,459 INFO __main__: iter-09 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=0, pending=1, cancelled=0) | 1.0s elapsed
+2026-08-15 10:25:11,471 INFO __main__: iter-09 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 2.0s elapsed
+2026-08-15 10:25:39,545 INFO __main__: iter-09 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 30s elapsed
+2026-08-15 10:26:09,612 INFO __main__: iter-09 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 60s elapsed
+2026-08-15 10:26:39,675 INFO __main__: iter-09 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 90s elapsed
+2026-08-15 10:27:09,738 INFO __main__: iter-09 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 120s elapsed
+2026-08-15 10:27:39,802 INFO __main__: iter-09 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 150s elapsed
+2026-08-15 10:28:09,866 INFO __main__: iter-09 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 180s elapsed
+2026-08-15 10:28:39,932 INFO __main__: iter-09 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 210s elapsed
+2026-08-15 10:29:10,040 INFO __main__: iter-09 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 241s elapsed
+2026-08-15 10:29:40,113 INFO __main__: iter-09 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 271s elapsed
+2026-08-15 10:29:46,163 WARNING __main__: iter-09 | borden_source_inversion | observed exception task(s) borden_source_inversion and all shard tasks reached terminal state; terminating harbor run early.
+2026-08-15 10:29:46,164 INFO __main__: iter-09 | borden_source_inversion | terminated after shard exception drain (borden_source_inversion) | 277s elapsed
+2026-08-15 10:29:46,168 WARNING __main__: iter-09 failed with exit code 1 after 277s. Log: C:\Users\Mingchen\MemoHarness\jobs\borden-setup-2\iter-09\harbor.console.log
+2026-08-15 10:29:46,177 INFO __main__: Iteration 9: 1 cases — mean reward 0.000 — total tokens 0
+2026-08-15 10:29:46,177 INFO __main__: Consecutive-failure trigger: case 'borden_source_inversion' hit 2 consecutive failures.
+2026-08-15 10:29:46,429 INFO httpx: HTTP Request: POST http://host.docker.internal:8089/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-08-15 10:29:46,429 WARNING memoharness.llm.distiller: LLM distiller Chat Completions API call hit a rate limit (retry 1/10); retrying in 5.0s: Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}
+2026-08-15 10:29:56,524 INFO httpx: HTTP Request: POST http://host.docker.internal:8089/v1/chat/completions "HTTP/1.1 200 OK"
+2026-08-15 10:29:56,524 INFO memoharness.llm.distiller: LLMDistiller: distilled 0 global pattern(s) at iteration 9.
+2026-08-15 10:29:56,524 INFO __main__: Distilled 0 global pattern(s) at iteration 9.
+2026-08-15 10:29:56,541 INFO __main__: Refreshed Harbor Codex bundle support docs from 0 distilled pattern(s).
+2026-08-15 10:29:56,541 INFO __main__: Bank now has 9 entries.
+2026-08-15 10:29:56,553 INFO memoharness.controllers.local_cli: Controller call-002 started via codex. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-002.output.log
+2026-08-15 10:30:03,704 INFO memoharness.controllers.local_cli: Controller call-002 finished in 7.2s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-002.output.log
+2026-08-15 10:30:03,717 INFO __main__: HarnessImpl update decision: selected controller update (canary disabled)
+2026-08-15 10:30:03,723 INFO __main__: Updated Harbor Codex bundle -> C:\Users\Mingchen\MemoHarness\setups\setup-2\harness_codex
+2026-08-15 10:30:03,733 INFO __main__: Archived Harbor Codex bundle + stats -> artifacts\borden-setup-2\harness/
+2026-08-15 10:30:03,776 INFO __main__: Docker cleanup (stopped containers): Total reclaimed space: 0B
+2026-08-15 10:30:03,819 INFO __main__: Docker cleanup (dangling images): Total reclaimed space: 0B
+2026-08-15 10:30:04,118 INFO __main__: === Iteration 10 / 10 (training on 1 tasks) ===
+2026-08-15 10:30:04,118 INFO __main__: Retries disabled by config (experiment.daytona.allow_retries=false); running a single pass without retry rounds.
+2026-08-15 10:30:04,119 INFO __main__: Starting iter-10: 1 task(s): borden_source_inversion. Log: C:\Users\Mingchen\MemoHarness\jobs\borden-setup-2\iter-10\harbor.console.log
+2026-08-15 10:30:05,139 INFO __main__: iter-10 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=0, pending=1, cancelled=0) | 1.0s elapsed
+2026-08-15 10:30:06,148 INFO __main__: iter-10 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 2.0s elapsed
+2026-08-15 10:30:34,221 INFO __main__: iter-10 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 30s elapsed
+2026-08-15 10:31:04,288 INFO __main__: iter-10 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 60s elapsed
+2026-08-15 10:31:34,353 INFO __main__: iter-10 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 90s elapsed
+2026-08-15 10:32:04,449 INFO __main__: iter-10 | borden_source_inversion | running harbor (total trials 1; completed=0, errored=0, running=1, pending=0, cancelled=0) | 120s elapsed
+2026-08-15 10:32:16,733 WARNING __main__: iter-10 | borden_source_inversion | observed exception task(s) borden_source_inversion and all shard tasks reached terminal state; terminating harbor run early.
+2026-08-15 10:32:16,734 INFO __main__: iter-10 | borden_source_inversion | terminated after shard exception drain (borden_source_inversion) | 132s elapsed
+2026-08-15 10:32:16,739 WARNING __main__: iter-10 failed with exit code 1 after 133s. Log: C:\Users\Mingchen\MemoHarness\jobs\borden-setup-2\iter-10\harbor.console.log
+2026-08-15 10:32:16,749 INFO __main__: Iteration 10: 1 cases — mean reward 0.000 — total tokens 0
+2026-08-15 10:32:16,749 INFO __main__: Consecutive-failure trigger: case 'borden_source_inversion' hit 2 consecutive failures.
+2026-08-15 10:32:17,006 INFO httpx: HTTP Request: POST http://host.docker.internal:8089/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-08-15 10:32:17,007 WARNING memoharness.llm.distiller: LLM distiller Chat Completions API call hit a rate limit (retry 1/10); retrying in 5.0s: Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}
+2026-08-15 10:32:22,257 INFO httpx: HTTP Request: POST http://host.docker.internal:8089/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-08-15 10:32:22,257 WARNING memoharness.llm.distiller: LLM distiller Chat Completions API call hit a rate limit (retry 2/10); retrying in 5.0s: Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}
+2026-08-15 10:32:27,497 INFO httpx: HTTP Request: POST http://host.docker.internal:8089/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-08-15 10:32:27,497 WARNING memoharness.llm.distiller: LLM distiller Chat Completions API call hit a rate limit (retry 3/10); retrying in 5.0s: Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}
+2026-08-15 10:32:32,731 INFO httpx: HTTP Request: POST http://host.docker.internal:8089/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-08-15 10:32:32,732 WARNING memoharness.llm.distiller: LLM distiller Chat Completions API call hit a rate limit (retry 4/10); retrying in 5.0s: Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}
+2026-08-15 10:32:37,976 INFO httpx: HTTP Request: POST http://host.docker.internal:8089/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-08-15 10:32:37,976 WARNING memoharness.llm.distiller: LLM distiller Chat Completions API call hit a rate limit (retry 5/10); retrying in 5.0s: Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}
+2026-08-15 10:32:48,277 INFO httpx: HTTP Request: POST http://host.docker.internal:8089/v1/chat/completions "HTTP/1.1 200 OK"
+2026-08-15 10:32:48,277 INFO memoharness.llm.distiller: LLMDistiller: distilled 0 global pattern(s) at iteration 10.
+2026-08-15 10:32:48,277 INFO __main__: Distilled 0 global pattern(s) at iteration 10.
+2026-08-15 10:32:48,292 INFO __main__: Refreshed Harbor Codex bundle support docs from 0 distilled pattern(s).
+2026-08-15 10:32:48,292 INFO __main__: Bank now has 10 entries.
+2026-08-15 10:32:48,300 INFO memoharness.controllers.local_cli: Controller call-003 started via codex. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-003.output.log
+2026-08-15 10:33:00,294 INFO memoharness.controllers.local_cli: Controller call-003 finished in 12.0s. Log: C:\Users\Mingchen\MemoHarness\artifacts\borden-setup-2\controller\call-003.output.log
+2026-08-15 10:33:00,308 INFO __main__: HarnessImpl update decision: selected controller update (canary disabled)
+2026-08-15 10:33:00,315 INFO __main__: Updated Harbor Codex bundle -> C:\Users\Mingchen\MemoHarness\setups\setup-2\harness_codex
+2026-08-15 10:33:00,324 INFO __main__: Archived Harbor Codex bundle + stats -> artifacts\borden-setup-2\harness/
+2026-08-15 10:33:00,363 INFO __main__: Docker cleanup (stopped containers): Total reclaimed space: 0B
+2026-08-15 10:33:00,412 INFO __main__: Docker cleanup (dangling images): Total reclaimed space: 0B
+2026-08-15 10:33:00,712 INFO __main__: Training loop complete after 10 iterations.
+2026-08-15 10:33:00,712 INFO __main__: Bank size: 10 entries, 0 global patterns.
+2026-08-15 10:33:00,712 WARNING __main__: best_harness_iteration_floor=14 excluded every iteration; falling back to the full history.
+2026-08-15 10:33:00,754 INFO __main__: Selected primary best harness [mean_reward]: iter-05 (mean_reward=0.123) -> restored Harbor Codex bundle at C:\Users\Mingchen\MemoHarness\setups\setup-2\harness_codex
+2026-08-15 10:33:00,756 INFO __main__: Best harness summary written -> artifacts\borden-setup-2\harness\best.json

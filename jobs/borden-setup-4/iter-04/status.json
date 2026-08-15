@@ -1,0 +1,14 @@
+{
+  "iteration": 4,
+  "job_name": "iter-04",
+  "task_names": [
+    "borden_source_inversion"
+  ],
+  "log_file": "harbor.console.log",
+  "phase": "completed",
+  "started_at": "2026-08-15T19:12:55.070833",
+  "last_update_at": "2026-08-15T19:45:02.326620",
+  "elapsed_seconds": 1927.3,
+  "returncode": 0,
+  "detail": "total trials 1; completed=1, errored=1, running=0, pending=0, cancelled=0; exception_types=AgentTimeoutError"
+}

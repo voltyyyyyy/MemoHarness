@@ -1,0 +1,50 @@
+{
+  "iteration": 6,
+  "mean_reward": 0.0,
+  "total_tokens": 0,
+  "cases_run": 1,
+  "cases_succeeded": 0,
+  "perfect_success_count": 0,
+  "config": {
+    "D1": {
+      "structured_instruction": true,
+      "compression": "light",
+      "strategy": "Extract verifier contract before edits: required files/paths, exact output format/order, numeric bounds, stdout/text predicates."
+    },
+    "D2": {
+      "tool_access": "bash",
+      "retrieval_mode": "repo_local",
+      "top_k": 4,
+      "tool_protocol": "native",
+      "strategy": "First response MUST include real tool call. Before first edit: inspect solution file, inspect one failing verifier clue, run minimal reproducer. Reads \u2264200 lines, path-scoped."
+    },
+    "D3": {
+      "temperature": 0.0,
+      "max_tokens": 2048,
+      "top_p": 1.0,
+      "candidate_count": 1,
+      "codex_model": "gpt-5.4",
+      "reasoning_effort": "high",
+      "reasoning_summary": "none"
+    },
+    "D4": {
+      "workflow": "agentic_loop",
+      "stop_rule": "repo_checks_pass",
+      "strategy": "Contract\u2192reproduce\u2192edit\u2192proof. Capture exact failing signature. Same signature 2x \u2192 pivot hypothesis. Repeated exceptions (non-zero exit/unhandled): freeze logic, patch runner/entrypoint/args/env first, require ONE smoke test exit 0 before logic edits. 'Finished' \u2260 'passed'."
+    },
+    "D5": {
+      "memory_policy": "summary_buffer",
+      "history_keep": 6,
+      "strategy": "Keep recurring verifier signatures + one proven guardrail per failure class. Drop duplicates, stale speculation, disproved hypotheses after 2 unchanged signatures. borden_source_inversion: hidden_well_rRMSE=2.686, future_public_rRMSE=2.686 over 5 iters \u2192 OVERFITTING ACTIVE. HARD STOP: \u22645 params, \u22641 nested loop. Pivot: 1D advection-dispersion-reaction, constant source, single K/alpha_L. Verify hidden_rRMSE < 0.5 AND future_public_rRMSE < 0.5 before ANY public optimization."
+    },
+    "D6": {
+      "postprocess": "final_message",
+      "validator": "repo_checks",
+      "fallback": "last_observation",
+      "strategy": "After each output-affecting edit, run EXACT failing producer/test command. Assert outputs with test -s. Run one predicate-level probe tied to failing assertion. Block completion if ANY check fails."
+    }
+  },
+  "controller_canary_enabled": false,
+  "controller_canary_task_count": 0,
+  "controller_selection_note": "selected controller update (canary disabled)"
+}

@@ -1,0 +1,17 @@
+{
+  "call_id": "call-001",
+  "command": [
+    "wsl.exe",
+    "bash",
+    "-lc",
+    "cd /mnt/c/Users/Mingchen/MemoHarness && codex exec --dangerously-bypass-approvals-and-sandbox --skip-git-repo-check --color never -"
+  ],
+  "cwd": "C:\\Users\\Mingchen\\MemoHarness",
+  "timeout_seconds": 1800.0,
+  "prompt_file": "call-001.prompt.txt",
+  "output_log": "call-001.output.log",
+  "started_at": "2026-08-15T17:39:32",
+  "returncode": 0,
+  "completed_at": "2026-08-15T17:52:12",
+  "elapsed_seconds": 759.6
+}

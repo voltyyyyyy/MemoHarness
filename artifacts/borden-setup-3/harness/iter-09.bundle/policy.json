@@ -1,0 +1,128 @@
+{
+  "bundle_version": 1,
+  "config": {
+    "D1": {
+      "structured_instruction": true,
+      "compression": "light",
+      "strategy": "Extract verifier contract: required files/paths, exact output format/order, numeric bounds, stdout/text predicates."
+    },
+    "D2": {
+      "tool_access": "bash",
+      "retrieval_mode": "repo_local",
+      "top_k": 4,
+      "tool_protocol": "native",
+      "strategy": "First response includes real tool call. Before first edit: inspect solution file, one failing verifier clue, run minimal reproducer. Bounded reads \u2264200 lines."
+    },
+    "D3": {
+      "temperature": 0.0,
+      "max_tokens": 2048,
+      "top_p": 1.0,
+      "candidate_count": 1,
+      "codex_model": "gpt-5.4",
+      "reasoning_effort": "high",
+      "reasoning_summary": "none"
+    },
+    "D4": {
+      "workflow": "agentic_loop",
+      "stop_rule": "reward_threshold",
+      "min_reward": 0.5,
+      "pivot_after": 2,
+      "pivot_action": "switch_strategy",
+      "strategy": "Contract->reproduce->edit->proof. Capture exact failing signature. If signature repeats twice, pivot hypothesis class (switch_strategy). For runtime signatures, freeze logic edits and patch runner/entrypoint/args/env first; require bounded smoke exit 0. Stop only when reward \u2265 0.5."
+    },
+    "D5": {
+      "memory_policy": "summary_buffer",
+      "history_keep": 6,
+      "strategy": "Keep recurring verifier signatures + one proven guardrail per failure class. Drop duplicates, stale speculation, disproved hypotheses after two unchanged signatures. Enforce D4 pivot_after guardrail."
+    },
+    "D6": {
+      "postprocess": "final_message",
+      "validator": "reward_check",
+      "reward_threshold": 0.5,
+      "fallback": "last_observation",
+      "strategy": "After each output-affecting edit, run exact failing producer/test command, assert outputs with test -s, run one predicate-level probe. Validate reward \u2265 0.5, not just verifier pass. Block if any check fails."
+    }
+  },
+  "runtime_files": {
+    "agents": "AGENTS.override.md",
+    "policy": "policy.json",
+    "memory": ".memoharness/memory.md",
+    "playbook": ".memoharness/playbook.md"
+  },
+  "codex": {
+    "model": "gpt-5.4",
+    "reasoning_effort": "high",
+    "reasoning_summary": "none"
+  },
+  "updated_iteration": 9,
+  "distilled_patterns": [
+    {
+      "pattern_id": "llm-pattern-iter8-2",
+      "primary_dim": "D6",
+      "description": "D6 validator 'reward_check' conflicts with verifier: verifier reports valid=true, pass_rate=1.0 but reward < threshold, blocking progress despite functional correctness.",
+      "effect": "Align validator with verifier: use 'repo_checks' validator and track score improvement separately; decouple pass/fail from optimization reward.",
+      "evidence": [
+        "borden_source_inversion"
+      ],
+      "iteration_range": [
+        4,
+        8
+      ]
+    },
+    {
+      "pattern_id": "llm-pattern-iter8-3",
+      "primary_dim": "D5",
+      "description": "D5 memory policy drops pivot context: pivot_after=2 with switch_strategy but no evidence of hypothesis class change across iterations 6-8; summary_buffer may discard failed strategy signatures.",
+      "effect": "Increase history_keep to 10, add explicit pivot_log retention; enforce pivot_action guardrail in D5 strategy to record strategy switches.",
+      "evidence": [
+        "borden_source_inversion"
+      ],
+      "iteration_range": [
+        4,
+        8
+      ]
+    },
+    {
+      "pattern_id": "llm-pattern-iter9-1",
+      "primary_dim": "D4",
+      "description": "D4 agentic loop pivot mechanism fails to trigger: pivot_after=2 but identical config persists across 9 iterations with no strategy switch observed.",
+      "effect": "Agent repeats same failing strategy 9\u00d7; reward stuck at 0.07 vs 0.5 threshold. Add explicit pivot enforcement: after pivot_after failures, mutate D4.strategy and log pivot event.",
+      "evidence": [
+        "borden_source_inversion",
+        "borden_source_inversion"
+      ],
+      "iteration_range": [
+        5,
+        9
+      ]
+    },
+    {
+      "pattern_id": "llm-pattern-iter9-2",
+      "primary_dim": "D4",
+      "description": "D4/D6 reward-threshold disconnect: verifier reports valid=true with score~7 but normalized reward=0.07; stop_rule=reward_threshold never satisfied, causing infinite loop.",
+      "effect": "Loop cannot terminate successfully. Align reward normalization with verifier score (e.g., reward = score/100) or lower min_reward to 0.1; add reward-scale debug logging.",
+      "evidence": [
+        "borden_source_inversion",
+        "borden_source_inversion"
+      ],
+      "iteration_range": [
+        5,
+        9
+      ]
+    },
+    {
+      "pattern_id": "llm-pattern-iter9-3",
+      "primary_dim": "D5",
+      "description": "D5 memory policy drops pivot context: summary_buffer with history_keep=6 loses early failure signatures before pivot_after=2 triggers, preventing hypothesis-class switch.",
+      "effect": "Pivot guardrail unenforced. Increase history_keep to \u226510 or add dedicated pivot-state slot in memory; enforce D4 pivot_after guardrail in D5 strategy.",
+      "evidence": [
+        "borden_source_inversion",
+        "borden_source_inversion"
+      ],
+      "iteration_range": [
+        5,
+        9
+      ]
+    }
+  ]
+}
